@@ -82,6 +82,8 @@ export const rota = (fn: (req: Request, params: Record<string, string>) => Promi
   } catch (e) {
     if (e instanceof ErroApi) return Response.json({ erro: e.message, campos: e.campos }, { status: e.status });
     if (e instanceof z.ZodError) return Response.json({ erro: "Revise os campos destacados.", campos: Object.fromEntries(e.issues.map((i) => [i.path.join("."), i.message])) }, { status: 422 });
+    // caractere nulo não existe em texto do Postgres: é entrada inválida, não falha nossa
+    if (["22021", "22P05"].includes((e as { code?: string }).code ?? "")) return Response.json({ erro: "O texto enviado tem caracteres inválidos." }, { status: 400 });
     const id = crypto.randomUUID();
     console.error(JSON.stringify({ level: "error", id, rota: new URL(req.url).pathname, erro: (e as Error).stack }));
     return Response.json({ erro: "Erro interno. Tente novamente.", id }, { status: 500 });

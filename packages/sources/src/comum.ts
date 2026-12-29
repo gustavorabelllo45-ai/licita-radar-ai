@@ -1,7 +1,7 @@
 import type { RegistroColetado } from "@licita/core";
 import { z } from "zod";
 
-export interface Pagina { registros: RegistroColetado[]; invalidos: { indice: number; motivo: string }[]; totalPaginas: number; totalRegistros: number }
+export interface Pagina<T = RegistroColetado> { registros: T[]; invalidos: { indice: number; motivo: string }[]; totalPaginas: number; totalRegistros: number }
 
 /** As fontes informam horário de Brasília sem fuso; o Brasil não tem horário de verão desde 2019. */
 export function data(v: string | null | undefined): string | null {
@@ -26,12 +26,12 @@ export const str = z.union([z.string(), z.number()]).transform(String).nullish()
 export const num = z.coerce.number().nullish().transform((v) => v ?? null);
 export const bool = z.boolean().nullish().transform((v) => v ?? null);
 
-export function lerPagina(bruto: unknown, chave: "data" | "resultado", converter: (r: unknown) => RegistroColetado): Pagina {
+export function lerPagina<T = RegistroColetado>(bruto: unknown, chave: "data" | "resultado", converter: (r: unknown) => T): Pagina<T> {
   if (bruto === null) return { registros: [], invalidos: [], totalPaginas: 0, totalRegistros: 0 };
   // Envelope fora do esperado é erro, nunca "zero resultados".
   const env = z.object({ [chave]: z.array(z.unknown()), totalPaginas: z.coerce.number(), totalRegistros: z.coerce.number() }).parse(bruto) as unknown as
     { totalPaginas: number; totalRegistros: number } & Record<string, unknown[]>;
-  const p: Pagina = { registros: [], invalidos: [], totalPaginas: env.totalPaginas, totalRegistros: env.totalRegistros };
+  const p: Pagina<T> = { registros: [], invalidos: [], totalPaginas: env.totalPaginas, totalRegistros: env.totalRegistros };
   env[chave]!.forEach((r, indice) => {
     try { p.registros.push(converter(r)); }
     catch (e) { p.invalidos.push({ indice, motivo: e instanceof z.ZodError ? z.prettifyError(e) : String(e) }); }

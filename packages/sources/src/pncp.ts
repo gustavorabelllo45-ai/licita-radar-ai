@@ -1,6 +1,7 @@
-import type { Documento, Item, RegistroColetado } from "@licita/core";
+import type { Contrato, Documento, Item, Premio, RegistroColetado } from "@licita/core";
 import { z } from "zod";
 import { bool, data, dinheiro, lerPagina, linkHttp, linkPncp, num, situacao, str, type Pagina } from "./comum";
+import { itemComResultado, normalizarContrato, normalizarPremio, resultado } from "./contratos";
 import { HttpFonte, type HttpOpcoes } from "./http";
 
 /** Códigos de modalidade do PNCP. */
@@ -9,6 +10,7 @@ export const MODALIDADES: Record<number, string> = {
   6: "Pregão - Eletrônico", 7: "Pregão - Presencial", 8: "Dispensa", 9: "Inexigibilidade", 10: "Manifestação de Interesse",
   11: "Pré-qualificação", 12: "Credenciamento", 13: "Leilão - Presencial",
 };
+export type StreamContrato = "publicacao" | "atualizacao";
 export type StreamPncp = "proposta" | "publicacao" | "atualizacao";
 
 const contratacao = z.object({
@@ -72,6 +74,21 @@ export class PncpClient {
       codigoModalidadeContratacao: c.modalidade, uf: c.uf, pagina: c.pagina, tamanhoPagina: this.tamanhoPagina,
     });
     return lerPagina(bruto, "data", (r) => normalizarPncp(r, caminho));
+  }
+
+  /** Contratos publicados ou atualizados em um dia (AAAA-MM-DD). `ignorados` são os de receita. */
+  async contratos(stream: StreamContrato, dia: string, pagina: number) {
+    const bruto = await this.http.json(`/api/consulta/v1/contratos${stream === "atualizacao" ? "/atualizacao" : ""}`, { dataInicial: compacta(dia), dataFinal: compacta(dia), pagina, tamanhoPagina: 500 });
+    const p = lerPagina<Contrato | null>(bruto, "data", normalizarContrato), registros = p.registros.filter((c) => c !== null);
+    return { ...p, registros, ignorados: p.registros.length - registros.length };
+  }
+
+  /** Vencedores e preços unitários homologados, até `maxItens` itens por compra. */
+  async resultados(cnpj: string, ano: number, seq: number, maxItens: number): Promise<{ premios: Premio[]; parcial: boolean }> {
+    const base = this.base(cnpj, ano, seq), itens = (await this.todas(`${base}/itens`, itemComResultado)).filter((i) => i.temResultado), premios: Premio[] = [];
+    for (const i of itens.slice(0, maxItens))
+      for (const r of z.array(resultado).parse((await this.http.json(`${base}/itens/${i.numeroItem}/resultados`)) ?? [])) { const p = normalizarPremio(i, r); if (p) premios.push(p); }
+    return { premios, parcial: itens.length > maxItens };
   }
 
   private base(cnpj: string, ano: number, seq: number) {

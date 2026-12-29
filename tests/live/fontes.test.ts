@@ -1,5 +1,6 @@
 // Contrato com as APIs reais. Exige rede liberada para pncp.gov.br e dadosabertos.compras.gov.br.
 import { expect, it } from "vitest";
+import { lerControle } from "@licita/core";
 import { extrair } from "@licita/docs";
 import { ComprasClient, PncpClient } from "@licita/sources";
 
@@ -29,4 +30,16 @@ it("Compras.gov.br: registros legíveis e com número de controle do PNCP", asyn
   expect(p.registros.length).toBeGreaterThan(0);
   expect(p.invalidos).toEqual([]);
   expect(p.registros.some((r) => r.oportunidade.numeroControlePncp)).toBe(true);
+}, 400_000);
+
+it("PNCP: contratos do dia e resultados por item", async () => {
+  const p = await pncp.contratos("publicacao", dia(-14), 1);
+  expect(p.registros.length).toBeGreaterThan(0);
+  expect(p.invalidos).toEqual([]);
+  // nem todo contrato aponta para uma compra com resultado publicado
+  for (const c of p.registros.filter((x) => x.compraControle).slice(0, 15)) {
+    const k = lerControle(c.compraControle)!, { premios } = await pncp.resultados(k.cnpj, k.ano, k.sequencial, 2);
+    if (premios.length) { expect(premios[0]).toMatchObject({ valorHomologado: expect.any(Number), fornecedorNome: expect.any(String) }); return; }
+  }
+  throw new Error("Nenhum resultado em 15 compras");
 }, 400_000);

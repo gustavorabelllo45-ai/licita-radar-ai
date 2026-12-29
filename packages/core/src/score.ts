@@ -61,6 +61,21 @@ const INDICIO_FRACO = 0.5;
 /** Abaixo disso é termo amplo citado de passagem: ruído. */
 const MENCAO_MINIMA = 0.3;
 
+/** Ofertas da empresa reconhecidas no objeto, da mais para a menos aderente. `expressao` é o texto que casou. */
+function achar(oferta: string[], nucleo: string[], objeto: string[], texto: string[]) {
+  return oferta.flatMap((t) => {
+    const direto = { t, expressao: t, f: Math.max(aderenciaTermo(t, nucleo), aderenciaTermo(t, objeto) * 0.5, aderenciaTermo(t, texto) * 0.3), rotulo: t };
+    const outros = (equivalentes.get(termos(t).join(" ")) ?? []).map((e) => ({ t, expressao: e, f: aderenciaTermo(e, nucleo) * 0.9, rotulo: `${e} (equivale a ${t})` }));
+    const melhor = [direto, ...outros].reduce((m, x) => (x.f > m.f ? x : m));
+    return melhor.f >= MENCAO_MINIMA ? [melhor] : [];
+  }).sort((x, y) => y.f - x.f);
+}
+/** Expressões para buscar contratações semelhantes. Usa o mesmo reconhecimento da nota; menção fraca só entra se não houver outra. */
+export function termosDoObjeto(oferta: string[], objeto: string): string[] {
+  const o = termos(objeto), a = achar(oferta, nucleoDoObjeto(objeto), o, o), fortes = a.filter((x) => x.f > INDICIO_FRACO);
+  return [...new Set((fortes.length ? fortes : a).flatMap((x) => [x.expressao, x.t]))];
+}
+
 function servicos(p: Perfil, o: OportunidadeScore): Avaliacao {
   const oferta = [...new Set([...p.servicos, ...p.produtos, ...p.palavrasChave])];
   if (!oferta.length) return { fator: null, justificativa: "Cadastre serviços, produtos ou palavras-chave para avaliar." };
@@ -68,14 +83,8 @@ function servicos(p: Perfil, o: OportunidadeScore): Avaliacao {
   const excluido = p.termosExcluidos.find((t) => aderenciaTermo(t, texto) >= 0.7 || (termos(t).length === 1 && aderenciaTermo(t, texto) > 0));
   if (excluido) return { fator: 0, justificativa: `O objeto contém o termo excluído "${excluido}".` };
   const objeto = termos(o.objeto), nucleo = nucleoDoObjeto(o.objeto), compra = COMPRA.has(nucleo[0] ?? "");
-  const achados = oferta.flatMap((t) => {
-    // numa compra de bens, o serviço citado é a finalidade ou a entrega, não o que se contrata
-    if (compra && !p.produtos.includes(t) && !p.palavrasChave.includes(t)) return [];
-    const direto = { t, f: Math.max(aderenciaTermo(t, nucleo), aderenciaTermo(t, objeto) * 0.5, aderenciaTermo(t, texto) * 0.3), rotulo: t };
-    const outros = (equivalentes.get(termos(t).join(" ")) ?? []).map((e) => ({ t, f: aderenciaTermo(e, nucleo) * 0.9, rotulo: `${e} (equivale a ${t})` }));
-    const melhor = [direto, ...outros].reduce((m, x) => (x.f > m.f ? x : m));
-    return melhor.f >= MENCAO_MINIMA ? [melhor] : [];
-  }).sort((x, y) => y.f - x.f);
+  // numa compra de bens, o serviço citado é a finalidade ou a entrega, não o que se contrata
+  const achados = achar(oferta.filter((t) => !compra || p.produtos.includes(t) || p.palavrasChave.includes(t)), nucleo, objeto, texto);
   if (!achados.length) return { fator: 0, justificativa: "Nenhum serviço, produto ou palavra-chave seu é o foco do objeto." };
   const fator = achados[0]!.f, lista = achados.slice(0, 4).map((x) => x.rotulo).join(", ");
   return { fator, justificativa: fator > INDICIO_FRACO ? `Encontrado no objeto: ${lista}.` : `Indício fraco, por termo amplo ou atividade acessória: ${lista}. Confira o objeto.` };

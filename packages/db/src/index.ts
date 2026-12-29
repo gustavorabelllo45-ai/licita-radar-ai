@@ -7,3 +7,4 @@ export * from "./documentos";
 export * from "./alertas";
 export * from "./crm";
 export * from "./conta";
+export * from "./mercado";

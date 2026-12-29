@@ -8,3 +8,4 @@ export * from "./analise";
 export * from "./exigencias";
 export * from "./alertas";
 export * from "./crm";
+export * from "./mercado";

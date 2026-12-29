@@ -99,9 +99,10 @@ export const limparAlertas = async (pool: Pool) => {
   await pool.query("delete from deliveries where criado_em < now() - interval '180 days'");
 };
 /** Fontes sem nenhuma coleta concluída no período: silêncio aqui faria o cliente perder prazo. */
+// contratos fecham um dia por vez, então o limite deles é maior
 export const fontesParadas = async (pool: Pool, horas: number) => (await pool.query(
   `select source, max(finalizado_em) filter (where status='sucesso') as ultima from collection_runs group by source
-   having coalesce(max(finalizado_em) filter (where status='sucesso'), 'epoch') < now() - make_interval(hours => $1)`, [horas])).rows as { source: string; ultima: Date | null }[];
+   having coalesce(max(finalizado_em) filter (where status='sucesso'), 'epoch') < now() - make_interval(hours => case source when 'PNCP_CONTRATOS' then greatest($1, 36) else $1 end)`, [horas])).rows as { source: string; ultima: Date | null }[];
 
 // ---------- Web (sempre sob RLS da pessoa) ----------
 export const lerAlertas = async (db: Db, comScore: boolean, f: { naoLidos?: boolean; tipo?: TipoAlerta; pagina: number; porPagina: number }) => {

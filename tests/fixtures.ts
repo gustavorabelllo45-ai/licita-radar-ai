@@ -24,6 +24,13 @@ export const compras = (seq: number, mudar: Record<string, unknown> = {}) => ({
   situacaoCompraIdPncp: 1, valorTotalEstimado: 100000, contratacaoExcluida: false, dataPublicacaoPncp: emDias(0), dataAtualizacaoPncp: emDias(0), dataEncerramentoPropostaPncp: emDias(15), ...mudar,
 });
 
+export const contrato = (seq: number, mudar: Record<string, unknown> = {}) => ({
+  numeroControlePNCP: `00000000000191-2-${String(seq).padStart(6, "0")}/2026`, numeroControlePncpCompra: `00000000000191-1-${String(seq).padStart(6, "0")}/2026`, orgaoEntidade: { cnpj: "00000000000191", razaoSocial: "PREFEITURA FICTÍCIA DE TESTE" },
+  unidadeOrgao: { nomeUnidade: "Secretaria de Teste", ufSigla: "SP", municipioNome: "Campinas" }, tipoContrato: { id: 1, nome: "Contrato (termo inicial)" }, categoriaProcesso: { id: 8, nome: "Serviços" }, numeroContratoEmpenho: String(seq), receita: false,
+  tipoPessoa: "PJ", niFornecedor: "11222333000181", nomeRazaoSocialFornecedor: "TRANSPORTADORA FICTÍCIA LTDA", objetoContrato: `Serviço de transporte rodoviário de cargas ${seq}`, valorInicial: 1000 * seq, valorGlobal: 1000 * seq,
+  dataAssinatura: emDias(-20).slice(0, 10), dataVigenciaInicio: emDias(-200).slice(0, 10), dataVigenciaFim: emDias(60).slice(0, 10), dataPublicacaoPncp: emDias(-5), dataAtualizacaoGlobal: emDias(-5), dataAtualizacao: emDias(-5), ...mudar,
+});
+
 type Resposta = { status?: number; body?: unknown; headers?: Record<string, string>; atrasoMs?: number };
 export async function servidor(responder: (url: URL, n: number) => Resposta) {
   const chamadas: URL[] = [];
@@ -49,4 +56,4 @@ export const rapido = { intervaloMs: 0, esperaBaseMs: 1 };
 export const dono = () => new pg.Pool({ connectionString: URLS.owner, max: 2 });
 export const poolApp = () => criarPool(URLS.app, 4);
 export const poolWorker = () => criarPool(URLS.worker, 6);
-export const limparBanco = (p: pg.Pool | Pool) => p.query("truncate opportunities, collection_runs, collection_cursors, tenants, users cascade");
+export const limparBanco = (p: pg.Pool | Pool) => p.query("truncate opportunities, contracts, contract_days, awards, award_fetches, collection_runs, collection_cursors, tenants, users cascade");

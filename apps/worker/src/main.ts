@@ -4,6 +4,7 @@ import { Redis } from "ioredis";
 import { alvos, coletar, detalhar, type Alvo } from "./collect";
 import { avisarFontesParadas, enviarMensagem, varrerAlertas } from "./alertas";
 import { analisar, lerPendentes } from "./documentos";
+import { coletarContratos, coletarResultados } from "./mercado";
 import { ctx, env } from "./config";
 
 const u = new URL(env.REDIS_URL);
@@ -14,6 +15,7 @@ const scores = new Queue("scores", { connection, defaultJobOptions: padrao });
 const documentos = new Queue("documentos", { connection, defaultJobOptions: padrao });
 const analises = new Queue("analises", { connection, defaultJobOptions: { ...padrao, attempts: 3, backoff: { type: "exponential", delay: 60_000 } } });
 const alertas = new Queue("alertas", { connection, defaultJobOptions: padrao });
+const mercado = new Queue("mercado", { connection, defaultJobOptions: padrao });
 const redis = new Redis(connection);
 redis.on("error", () => {});
 const pedir = (oportunidade: string) => analises.add("analisar", { oportunidade }, { deduplication: { id: oportunidade } });
@@ -28,6 +30,8 @@ await coleta.upsertJobScheduler("detalhar", { every: 15 * 60_000 }, { name: "det
 // o critério de prazo muda com o tempo, então os scores são refeitos todo dia
 await scores.upsertJobScheduler("diario", { pattern: "10 4 * * *", tz: "America/Sao_Paulo" }, { name: "recalcular", data: {} });
 await documentos.upsertJobScheduler("ler", { every: 10 * 60_000 }, { name: "ler" });
+if (env.CONTRATOS_DIAS) await mercado.upsertJobScheduler("ciclo", { every: 20 * 60_000 }, { name: "ciclo" });
+else await mercado.removeJobScheduler("ciclo");
 await alertas.upsertJobScheduler("varrer", { every: 5 * 60_000 }, { name: "varrer" });
 await scores.upsertJobScheduler("testes", { every: 60 * 60_000 }, { name: "testes" });
 await alertas.upsertJobScheduler("fontes", { every: 60 * 60_000 }, { name: "fontes" });
@@ -47,6 +51,8 @@ const trabalhos = [
     if (ctx.ia) for (const id of new Set([...r.reanalisar, ...await pedidosAbertos(ctx.pool)])) await pedir(id);
     return r;
   }, { connection, concurrency: 1, lockDuration: 120_000 }),
+  // ciclos curtos: a carga inicial avança aos poucos sem atrasar a coleta de licitações
+  new Worker("mercado", async () => { try { await coletarContratos(ctx, env.CONTRATOS_DIAS, 5); } finally { await coletarResultados(ctx, 40); } }, { connection, concurrency: 1, lockDuration: 120_000 }),
   // a última tentativa encerra o pedido com aviso ao cliente e devolve a cota
   new Worker("analises", (job: Job<{ oportunidade: string }>) => analisar(ctx, job.data.oportunidade, job.attemptsMade + 1 >= (job.opts.attempts ?? 1)), { connection, concurrency: 3, lockDuration: 120_000 }),
   new Worker("alertas", (job: Job) => job.name === "fontes"
@@ -70,7 +76,7 @@ ctx.log.info({ cron: env.COLLECT_CRON, ufs: env.COLLECT_UFS.length ? env.COLLECT
 for (const s of ["SIGINT", "SIGTERM"] as const) process.once(s, async () => {
   clearInterval(batimento);
   await Promise.all(trabalhos.map((w) => w.close()));
-  await Promise.all([coleta, scores, documentos, analises, alertas].map((q) => q.close()));
+  await Promise.all([coleta, scores, documentos, analises, alertas, mercado].map((q) => q.close()));
   redis.disconnect();
   await ctx.pool.end();
   process.exit(0);

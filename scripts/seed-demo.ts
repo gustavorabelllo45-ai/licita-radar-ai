@@ -53,11 +53,26 @@ async function criarCrm(tenant: string) {
   }, usuario);
   return ops.length;
 }
+/** Contratos e preços fictícios para a tela de inteligência comercial. Sem CNPJ válido e sem link: nada aqui existe. */
+async function criarMercado() {
+  if ((await owner.query("select 1 from contracts where is_demo limit 1")).rowCount) return 0;
+  const contratos: unknown[] = [], precos: unknown[] = [], dia = (n: number) => iso(n).slice(0, 10), itens: [string, string, number][] = [["Transporte de cargas em caminhão truck", "KM", 7.8], ["Armazenagem de paletes em galpão coberto", "PALETE/MÊS", 62], ["Separação e expedição de pedidos", "PEDIDO", 9.5]];
+  for (let i = 0; i < 260; i++) {
+    const [uf, municipio] = LOCAIS[i % 3 ? (i * i + 3) % 5 : (i * 7) % LOCAIS.length]!, f = (i * i) % 11, inicio = -((i * 47) % 350) - 8, compra = `DEMO-C${i - (i % 5 === 1 ? 1 : 0)}`, orgao = `DEMOORGAO${String(LOCAIS.findIndex((l) => l[1] === municipio)).padStart(3, "0")}00`, orgaoNome = `Órgão Fictício de ${municipio} (demonstração)`, fornecedor = `Transportadora Fictícia ${String.fromCharCode(65 + f)} Ltda.`;
+    contratos.push({ numero_controle: `DEMO-K${i}`, compra_controle: compra, orgao_cnpj: orgao, orgao_nome: orgaoNome, uf, municipio, fornecedor_ni: `DEMOFORN${String(f).padStart(4, "0")}00`, fornecedor_nome: fornecedor, objeto: `${OBJETOS[i % 7]} [contrato fictício ${i}]`, valor: i % 17 ? 18_000 * (1 + ((i * 31) % 40)) : null, vigencia_inicio: dia(inicio), vigencia_fim: dia(inicio + (i % 4 ? 365 : 90)), publicado_em: iso(inicio) });
+    if (i % 2) { const [descricao, unidade, base] = itens[i % 3]!, est = Math.round(base * (1 + ((i * 13) % 50) / 100) * 100) / 100; precos.push({ compra_controle: compra, item: i, orgao_cnpj: orgao, orgao_nome: orgaoNome, uf, municipio, descricao: `${descricao} [item fictício ${i}]`, unidade, quantidade: 100 + ((i * 97) % 5000), valor_estimado: est, valor_homologado: Math.round(est * (0.72 + ((i * 7) % 25) / 100) * 100) / 100, fornecedor_ni: `DEMOFORN${String(f).padStart(4, "0")}00`, fornecedor_nome: fornecedor, resultado_em: dia(inicio - 5) }); }
+  }
+  await owner.query(`insert into contracts (numero_controle, is_demo, compra_controle, orgao_cnpj, orgao_nome, uf, municipio, fornecedor_tipo, fornecedor_ni, fornecedor_nome, objeto, tipo, valor, assinado_em, vigencia_inicio, vigencia_fim, publicado_em)
+    select numero_controle, true, compra_controle, orgao_cnpj, orgao_nome, uf, municipio, 'PJ', fornecedor_ni, fornecedor_nome, objeto, 'Fictício', valor, vigencia_inicio, vigencia_inicio, vigencia_fim, publicado_em from jsonb_populate_recordset(null::contracts, $1)`, [JSON.stringify(contratos)]);
+  await owner.query(`insert into awards (compra_controle, item, sequencial, is_demo, orgao_cnpj, orgao_nome, uf, municipio, descricao, unidade, quantidade, valor_estimado, valor_homologado, fornecedor_ni, fornecedor_nome, resultado_em)
+    select compra_controle, item, 1, true, orgao_cnpj, orgao_nome, uf, municipio, descricao, unidade, quantidade, valor_estimado, valor_homologado, fornecedor_ni, fornecedor_nome, resultado_em from jsonb_populate_recordset(null::awards, $1)`, [JSON.stringify(precos)]);
+  return contratos.length;
+}
 try {
   const arquivos = process.env.ARQUIVOS_DIR ?? "data/arquivos";
   const existente = (await owner.query("select t.id from users u join memberships m on m.user_id=u.id join tenants t on t.id=m.tenant_id where lower(u.email)=lower($1) and t.is_demo", [email])).rows[0];
   if (!existente && (await owner.query("select 1 from users where lower(email)=lower($1)", [email])).rowCount) throw new Error(`A conta ${email} já existe e não é de demonstração; nada foi alterado.`);
-  if (existente) console.log(`A conta já existe. Análises fictícias acrescentadas: ${await criarExemplos(owner, worker, existente.id, arquivos)}. Cartões no CRM: ${await criarCrm(existente.id)}. Alertas fictícios: ${await criarAlertas(existente.id)}.`);
+  if (existente) console.log(`A conta já existe. Análises fictícias acrescentadas: ${await criarExemplos(owner, worker, existente.id, arquivos)}. Contratos fictícios: ${await criarMercado()}. Cartões no CRM: ${await criarCrm(existente.id)}. Alertas fictícios: ${await criarAlertas(existente.id)}.`);
   else {
   const c = (await cadastrar(app, { email, senha, nome: "Usuário de demonstração", empresa: "Cadência Logística (demo)" }))!;
   // Só segmentos de interesse e SP. CNAE, certidões, capacidade e valores ficam vazios até a empresa informar.
@@ -74,6 +89,7 @@ try {
   await recalcular(worker, { tenantId: c.tenantId });
   await criarExemplos(owner, worker, c.tenantId, arquivos);
   await criarCrm(c.tenantId);
+  await criarMercado();
   await criarAlertas(c.tenantId);
   console.log(`Conta de demonstração criada.\n  E-mail: ${email}\n  Senha:  ${process.env.DEMO_SENHA ? "(a de DEMO_SENHA)" : senha}`);
   }

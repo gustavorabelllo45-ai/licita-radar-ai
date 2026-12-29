@@ -19,7 +19,7 @@ let falso: Promise<string> | undefined;
 
 export interface Sessao {
   user_id: string; tenant_id: string; papel: "owner" | "admin" | "analista" | "leitor"; nome: string; email: string; email_verificado: boolean;
-  empresa: string; plano: string; is_demo: boolean; limites: { score: boolean; usuarios: number; analises_mes?: number; whatsapp?: boolean; estados?: number; crm_cartoes?: number };
+  empresa: string; plano: string; is_demo: boolean; limites: { score: boolean; usuarios: number; analises_mes?: number; whatsapp?: boolean; estados?: number; crm_cartoes?: number; inteligencia?: boolean };
   assinatura: "teste" | "ativa" | "atrasada" | "encerrada"; periodo_ate: Date | null; admin: boolean; empresas: number;
 }
 export const DIAS_SESSAO = 14;

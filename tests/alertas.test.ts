@@ -121,11 +121,13 @@ describe("ciclo completo com SMTP e API da Meta locais", () => {
     expect((await varrerAlertas(ctx, meioDia)).enviados).toBe(0);
   });
   it("retificação de prazo e suspensão avisam quem acompanhava, mesmo com a nota cortada", async () => {
+    // um valor só: recalculado, mudaria na virada do segundo e contaria como outra alteração
+    const prazo = emDias(20);
     await coletar(1); await varrerAlertas(ctx, meioDia); emails.length = 0;
-    await coletar(1, { dataEncerramentoProposta: emDias(20), dataAtualizacao: emDias(0.01), dataAtualizacaoGlobal: emDias(0.01) });
+    await coletar(1, { dataEncerramentoProposta: prazo, dataAtualizacao: emDias(0.01), dataAtualizacaoGlobal: emDias(0.01) });
     await varrerAlertas(ctx, meioDia);
     expect(emails).toHaveLength(1); expect(texto(0)).toContain("Prazo alterado");
-    await coletar(1, { situacaoCompraId: "4", situacaoCompraNome: "Suspensa", dataEncerramentoProposta: emDias(20), dataAtualizacao: emDias(0.02), dataAtualizacaoGlobal: emDias(0.02) });
+    await coletar(1, { situacaoCompraId: "4", situacaoCompraNome: "Suspensa", dataEncerramentoProposta: prazo, dataAtualizacao: emDias(0.02), dataAtualizacaoGlobal: emDias(0.02) });
     await varrerAlertas(ctx, meioDia);
     expect(texto(1)).toContain("Suspensa");
     expect((await alertas()).itens.map((i) => i.tipo).sort()).toEqual(["alteracao", "nova", "situacao"]);

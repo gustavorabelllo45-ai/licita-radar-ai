@@ -10,7 +10,7 @@ Atualizado em 29/12/2026.
 | 5. Comercialização | CRM, equipe com convites, planos, limites, assinaturas, administração e métricas de uso prontos. Cobrança só preparada, por decisão do projeto |
 | 4. Automação | Alertas, preferências, e-mail, WhatsApp, consentimento e recuperação de senha prontos. **Nenhuma mensagem saiu por provedor real** (faltam SMTP e conta da Meta) |
 | Inteligência comercial | Mercado, fornecedores, contratos a vencer, preços homologados, comparação na licitação e planilhas prontos. **Histórico ainda curto:** a carga de 12 meses leva mais de um dia |
-| Preparo para publicar | Exportação e exclusão de conta, política de privacidade (rascunho), HTTPS, backup e restauração prontos. **Ainda não publicado** |
+| Preparo para publicar | Exportação e exclusão de conta, política de privacidade (rascunho), HTTPS, `www`, devoluções de e-mail, backup e restauração prontos. Versão candidata 1.0.0-rc.1 em [release-candidate.md](release-candidate.md). **Ainda não publicado** |
 
 ## Verificado com as APIs reais
 
@@ -22,7 +22,8 @@ Atualizado em 29/12/2026.
 
 ## Verificado localmente
 
-- `npm test`: 164 de 164. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 8 de 8, `tests/e2e/comercial.mjs` 10 de 10, `tests/e2e/inteligencia.mjs` 9 de 9 e `tests/e2e/privacidade.mjs` 9 de 9.
+- `npm test`: 182 de 182. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 8 de 8, `tests/e2e/comercial.mjs` 11 de 11, `tests/e2e/inteligencia.mjs` 9 de 9 e `tests/e2e/privacidade.mjs` 9 de 9.
+- `tests/e2e/seguranca.mjs` 13 de 13 e `tests/e2e/dominio.sh` 7 de 7.
 - Limites de usuários e de cartões testados com pedidos simultâneos; administração recusada pelo banco a quem não é administrador.
 - Alertas de ponta a ponta com servidor SMTP e API da Meta **locais**: confirmação de e-mail, código do WhatsApp, webhook assinado, SAIR, cancelamento com um clique, e-mail devolvido e troca de senha. A assinatura do Resend confere com o vetor público do padrão Svix.
 - `www` redireciona para o domínio principal, testado no Caddy com certificado local.
@@ -30,7 +31,7 @@ Atualizado em 29/12/2026.
 - Primeiras mudanças reais detectadas no PNCP (29/12/2026, pregões de SP): 5 suspensões, 1 revogação, 1 retomada, 5 de prazo e 7 de valor. Uma suspensão e a revogação foram conferidas na fonte.
 - Pedido de análise pela tela, fila, worker e resultado, com editais reais e um servidor de IA **simulado**: a citação verdadeira apontou a página certa e a inventada foi descartada. Os resultados simulados foram apagados.
 - Imagens Docker construídas e `docker compose` no ar (migração, web, worker, Postgres, Redis). O build usou uma variante temporária do Dockerfile com o certificado do proxy do ambiente de desenvolvimento.
-- Backup do banco local, restauração em banco temporário e em um servidor Postgres novo e vazio; cópia corrompida é recusada. Os scripts rodaram direto na máquina, não no container de backup.
+- Backup do banco local, restauração em banco temporário e em um servidor Postgres novo e vazio; cópia corrompida é recusada. Também dentro do container de backup.
 - Aplicação atrás do Caddy com HTTPS local: redirecionamento e cabeçalhos de segurança. Certificado público só com domínio real.
 
 ## Problemas que só os dados reais mostraram
@@ -48,7 +49,6 @@ Atualizado em 29/12/2026.
 
 - **Qualidade da análise por IA.** Nenhuma chamada ao modelo real foi feita. Antes de vender, comparar o resultado com a leitura humana de 10 a 20 editais e então escolher o modelo.
 - **Entrega real de e-mail e WhatsApp, e avisos reais de devolução do Resend.** O formato segue a documentação da Meta, mas parte dela não pôde ser aberta neste ambiente; conferir no primeiro envio.
-- Imagem Docker do worker com Poppler e Tesseract: o ambiente de desenvolvimento não alcança o repositório Debian.
 - Troca real de arquivo de edital: coberta por teste, ainda não observada na fonte.
 - Carga nacional completa. Só São Paulo foi coletado; estimativa de várias horas na primeira carga, pelo tempo de resposta do PNCP (cerca de 8 s por página de 50).
 - Coleta de dentro dos containers: o ambiente de desenvolvimento não dá saída de rede a eles.

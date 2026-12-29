@@ -8,6 +8,7 @@ export const POST = rota(async (req) => {
   await limitar(`login:${d.email.toLowerCase()}`, 10, 900);
   const s = await entrar(infra().pool, d.email, d.senha);
   if (!s) throw new ErroApi(401, "E-mail ou senha incorretos.");
+  if (s === "suspensa") throw new ErroApi(403, "O acesso desta empresa está suspenso. Fale com o suporte.");
   await gravarCookie(s.token);
   return Response.json({ ok: true });
 });

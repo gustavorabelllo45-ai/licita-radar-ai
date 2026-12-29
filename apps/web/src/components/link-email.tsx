@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PAPEIS, type Papel } from "@licita/core";
 import { api, type ErroForm } from "@/lib/api";
 
 const Moldura = ({ titulo, children }: { titulo: string; children: React.ReactNode }) => <main className="grid min-h-dvh place-items-center p-6"><div className="cartao w-full max-w-md space-y-4 p-6"><p className="font-semibold text-marca">Licita Radar AI</p><h1>{titulo}</h1>{children}</div></main>;
@@ -27,4 +28,15 @@ export function AcaoDoLink({ acao }: { acao: "confirmar" | "cancelar" }) {
   if (ok) return <Moldura titulo={c ? "E-mail confirmado" : "Pronto, sem mais e-mails"}><p>{c ? "Você já pode receber os alertas de licitações." : "Você não receberá mais alertas por e-mail. Eles continuam na plataforma, e dá para reativar nas preferências."}</p><Link className="botao" href="/alertas/preferencias">{c ? "Escolher meus alertas" : "Ver preferências"}</Link></Moldura>;
   return <Moldura titulo={c ? "Confirmar e-mail" : "Parar de receber e-mails"}><p>{t === "" ? "O link está incompleto. Abra direto do e-mail." : c ? "Confirme que este endereço é seu para receber os alertas." : "Você deixará de receber alertas de licitações por e-mail, inclusive avisos de prazo e suspensão."}</p><Erro e={erro} />
     {t !== "" && <button className="botao" disabled={!t} onClick={() => { setErro(null); api(c ? "/api/v1/auth/confirmar-email" : `/api/v1/alertas/cancelar?t=${encodeURIComponent(t!)}`, "POST", { token: t }).then(() => setOk(true), (e: ErroForm) => setErro(e)); }}>{c ? "Confirmar" : "Parar de receber"}</button>}</Moldura>;
+}
+export function AceitarConvite() {
+  const t = useToken(), [c, setC] = useState<{ empresa: string; email: string; papel: Papel; tem_conta: boolean } | null>(null), [erro, setErro] = useState<ErroForm | null>(null), [enviando, setEnviando] = useState(false);
+  useEffect(() => { if (t) api<NonNullable<typeof c>>("/api/v1/convite", "POST", { token: t }).then(setC, setErro); }, [t]);
+  if (!c) return <Moldura titulo="Convite"><Erro e={erro} />{t === "" ? <p>O link está incompleto. Abra direto do e-mail.</p> : !erro && <p role="status" className="text-suave">Carregando…</p>}</Moldura>;
+  return <Moldura titulo={`Entrar na equipe de ${c.empresa}`}><p>Você entrará como {PAPEIS[c.papel].toLowerCase()} com o e-mail <span className="break-all font-medium">{c.email}</span>.</p>
+    <form className="space-y-4" noValidate onSubmit={async (e) => { e.preventDefault(); const f = new FormData(e.currentTarget); setEnviando(true); setErro(null); try { await api("/api/v1/convite", "POST", { token: t, senha: f.get("senha"), ...(!c.tem_conta && { nome: f.get("nome"), termos: f.get("termos") === "on" }) }); window.location.assign("/painel"); } catch (x) { setErro(x as ErroForm); setEnviando(false); } }}>
+      <Erro e={erro} />{!c.tem_conta && <div><label className="rotulo" htmlFor="nome">Seu nome</label><input id="nome" name="nome" autoComplete="name" className="campo" /></div>}
+      <div><label className="rotulo" htmlFor="senha">{c.tem_conta ? "Sua senha atual" : "Crie uma senha"}</label><input id="senha" name="senha" type="password" autoComplete={c.tem_conta ? "current-password" : "new-password"} className="campo" aria-describedby="senha-d" /><p id="senha-d" className="mt-1 text-sm text-suave">{c.tem_conta ? "Você já tem conta com este e-mail." : "Ao menos 12 caracteres."}</p></div>
+      {!c.tem_conta && <label className="flex gap-2 text-sm"><input type="checkbox" name="termos" className="mt-0.5 size-4 accent-marca" />Concordo com o uso destes dados para criar e operar minha conta e enviar alertas de licitações por e-mail, que posso desligar (LGPD).</label>}
+      <button className="botao w-full" disabled={enviando}>Aceitar convite</button></form></Moldura>;
 }

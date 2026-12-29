@@ -7,8 +7,8 @@ Atualizado em 29/12/2026.
 | 1. Fundamentação | Concluída |
 | 2. Radar funcional | Concluída, com as limitações abaixo |
 | 3. Inteligência | Perfil, nota, leitura, OCR e versões prontos. Análise por IA implementada, **ainda não testada com o modelo real** (falta a chave) |
+| 5. Comercialização | CRM, equipe com convites, planos, limites, assinaturas, administração e métricas de uso prontos. Cobrança só preparada, por decisão do projeto |
 | 4. Automação | Alertas, preferências, e-mail, WhatsApp, consentimento e recuperação de senha prontos. **Nenhuma mensagem saiu por provedor real** (faltam SMTP e conta da Meta) |
-| 5. Comercialização | Parcial: isolamento por empresa pronto; limites de plano, CRM, administração e cobrança não iniciados |
 
 ## Verificado com as APIs reais
 
@@ -20,7 +20,8 @@ Atualizado em 29/12/2026.
 
 ## Verificado localmente
 
-- `npm test`: 118 de 118. Navegador: `tests/e2e/fluxo.mjs` 14 de 14 e `tests/e2e/alertas.mjs` 7 de 7.
+- `npm test`: 140 de 140. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 7 de 7 e `tests/e2e/comercial.mjs` 10 de 10.
+- Limites de usuários e de cartões testados com pedidos simultâneos; administração recusada pelo banco a quem não é administrador.
 - Alertas de ponta a ponta com servidor SMTP e API da Meta **locais**: confirmação de e-mail, código do WhatsApp, webhook assinado, SAIR, cancelamento com um clique e troca de senha.
 - Alertas de prazo gerados sobre licitações **reais** de São Paulo (26 e 11 em duas contas de teste) e entregues na caixa de correio local. Também surgiram, com dados reais, 5 alertas de nova oportunidade e 1 de valor alterado; alerta de suspensão só foi visto em teste.
 - Primeiras mudanças reais detectadas no PNCP (29/12/2026, pregões de SP): 5 suspensões, 1 revogação, 1 retomada, 5 de prazo e 7 de valor. Uma suspensão e a revogação foram conferidas na fonte.
@@ -51,7 +52,6 @@ Atualizado em 29/12/2026.
 - Detectar troca de arquivo exige baixar de novo, uma vez por dia, cada documento das licitações compatíveis.
 - O critério de serviços lê o texto do objeto, não o edital. Objetos vagos ou com vocabulário fora das equivalências podem ser subavaliados (ex.: "transporte e guarda de fitas de backup"). Palavras-chave no perfil contornam.
 - As equivalências cobrem só logística. Outros segmentos dependem das palavras-chave.
-- Sem convite de usuários: cada empresa tem um usuário até a Fase 5.
 - Quem confirma o e-mail ou o WhatsApp recebe só alertas criados a partir dali.
 - A varredura percorre as pessoas uma a uma a cada 5 minutos. Serve para centenas de clientes; medir antes de milhares.
 - Sem filtro por CNAE: as fontes não informam CNAE por licitação.

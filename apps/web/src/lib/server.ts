@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { Queue } from "bullmq";
 import { Redis } from "ioredis";
-import { comTenant, criarPool, criarToken, DIAS_SESSAO, lerSessao, type Sessao } from "@licita/db";
+import { comTenant, criarPool, criarToken, DIAS_SESSAO, lerSessao, type ResultadoEquipe, type Sessao } from "@licita/db";
 import { z } from "zod";
 
 function criar() {
@@ -99,3 +99,16 @@ export async function corpo(req: Request, max = 100_000): Promise<unknown> {
   if (t.length > max) throw new ErroApi(413, "Conteúdo grande demais.");
   try { return JSON.parse(t); } catch { throw new ErroApi(400, "JSON inválido."); }
 }
+export const gestor = (s: Sessao) => s.papel === "owner" || s.papel === "admin";
+export const LIMITE_CRM = "Seu plano chegou ao limite de licitações ativas no CRM. Encerre uma delas ou mude de plano.";
+export function podeEditar(s: Sessao) { if (s.papel === "leitor") throw new ErroApi(403, "Seu usuário só pode consultar. Peça acesso de analista ao administrador."); }
+export const idValido = (id: string | undefined, msg: string) => { if (!z.uuid().safeParse(id).success) throw new ErroApi(404, msg); return id!; };
+/** Cartão de outra empresa ou responsável fora da equipe: o banco recusa a referência. */
+export const erroDeReferencia = <T>(p: Promise<T>) => p.catch((e: { code?: string }) => { throw e.code === "23503" ? new ErroApi(404, "Cartão ou responsável não encontrado.") : e; });
+const EQUIPE: Record<Exclude<ResultadoEquipe, "ok">, [number, string]> = {
+  sem_permissao: [403, "Seu usuário não pode fazer esta alteração na equipe."], demonstracao: [403, "A conta de demonstração não convida pessoas."], membro: [409, "Esta pessoa já faz parte da equipe."],
+  limite: [403, "Seu plano não tem mais vagas de usuário."], inexistente: [404, "Pessoa não encontrada."], ultimo_dono: [409, "A conta precisa de ao menos um dono. Passe a função a outra pessoa antes."],
+};
+export function conferirEquipe(r: ResultadoEquipe) { if (r !== "ok") throw new ErroApi(...EQUIPE[r]); }
+/** 404 em vez de 403 para não revelar que a área existe. O banco confere de novo. */
+export const rotaAdmin = (fn: Parameters<typeof rotaPrivada>[0]) => rotaPrivada((s, req, p) => { if (!s.admin) throw new ErroApi(404, "Não encontrado."); return fn(s, req, p); });

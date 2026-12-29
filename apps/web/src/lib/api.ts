@@ -1,5 +1,5 @@
 /** Chamada da interface à API. Lança com `campos` quando há erro de validação. */
-export async function api<T = unknown>(url: string, metodo: "POST" | "PUT", dados?: unknown): Promise<T> {
+export async function api<T = unknown>(url: string, metodo: "POST" | "PUT" | "PATCH" | "DELETE", dados?: unknown): Promise<T> {
   let r: Response;
   try { r = await fetch(url, { method: metodo, headers: { "content-type": "application/json" }, body: JSON.stringify(dados ?? {}) }); }
   catch { throw Object.assign(new Error("Sem conexão. Verifique a internet e tente de novo."), { campos: {} }); }

@@ -1,6 +1,6 @@
 const TZ = "America/Sao_Paulo";
 export const brl = (v: number | null | undefined) => v == null ? "Não informado" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-export const brlCurto = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 });
+export const brlCurto = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 });
 export const numero = (v: number) => v.toLocaleString("pt-BR");
 export const data = (v: Date | string | null) => v ? new Date(v).toLocaleDateString("pt-BR", { timeZone: TZ }) : "Não informado";
 export const dataHora = (v: Date | string | null) => v ? new Date(v).toLocaleString("pt-BR", { timeZone: TZ, dateStyle: "short", timeStyle: "short" }) : "Não informado";

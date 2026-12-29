@@ -1,0 +1,28 @@
+"use client";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { PAPEIS, type Papel } from "@licita/core";
+import { api, type ErroForm } from "@/lib/api";
+import { data, dataHora } from "@/lib/format";
+
+type Membro = { user_id: string; nome: string; email: string; papel: Papel; ultimo_acesso: Date | null };
+type Convite = { id: string; email: string; papel: Papel; expira_em: Date; expirado: boolean };
+export function Equipe({ membros, convites, eu, papel, vagas, demo }: { membros: Membro[]; convites: Convite[]; eu: string; papel: Papel; vagas: number; demo: boolean }) {
+  const r = useRouter(), [erro, setErro] = useState(""), [aviso, setAviso] = useState(""), [link, setLink] = useState(""), [ocupado, setOcupado] = useState(false);
+  const dono = papel === "owner", gere = dono || papel === "admin", alcanca = (p: Papel) => dono || (papel === "admin" && (p === "analista" || p === "leitor"));
+  const fazer = async (url: string, metodo: "POST" | "PATCH" | "DELETE", d?: unknown) => { setOcupado(true); setErro(""); setAviso(""); setLink(""); try { const x = await api<{ link?: string }>(url, metodo, d); r.refresh(); return x; } catch (e) { const x = e as ErroForm; setErro(Object.values(x.campos)[0] ?? x.message); return null; } finally { setOcupado(false); } };
+  const opcoes = (lista: Papel[]) => lista.map((p) => <option key={p} value={p}>{PAPEIS[p]}</option>);
+  return <div className="space-y-6">{erro && <p role="alert" className="rounded-md bg-critico-claro px-3 py-2 text-sm text-critico">{erro}</p>}
+    <section className="cartao" aria-label="Pessoas"><h2 className="border-b border-linha px-4 py-3">Pessoas</h2><ul className="divide-y divide-linha">{membros.map((m) => <li key={m.user_id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+      <div className="min-w-56 flex-1"><p className="font-medium">{m.nome}{m.user_id === eu && <span className="font-normal text-suave"> (você)</span>}</p><p className="break-all text-sm text-suave">{m.email}</p></div>
+      <p className="text-sm text-suave">{m.ultimo_acesso ? `Último acesso em ${data(m.ultimo_acesso)}` : "Ainda não acessou"}</p>
+      {alcanca(m.papel) && m.user_id !== eu ? <select aria-label={`Função de ${m.nome}`} className="campo w-40" value={m.papel} disabled={ocupado} onChange={(e) => fazer(`/api/v1/equipe/${m.user_id}`, "PATCH", { papel: e.target.value })}>{opcoes(dono ? ["owner", "admin", "analista", "leitor"] : ["analista", "leitor"])}</select> : <span className="w-40 text-sm">{PAPEIS[m.papel]}</span>}
+      {!demo && (alcanca(m.papel) || m.user_id === eu) && <button className="link text-sm" disabled={ocupado} onClick={async () => { const meu = m.user_id === eu; if (confirm(meu ? "Sair desta empresa? Você perde o acesso na hora." : `Remover ${m.nome}? O acesso termina na hora. Comentários e histórico ficam.`) && await fazer(`/api/v1/equipe/${m.user_id}`, "DELETE") && meu) window.location.assign("/entrar"); }}>{m.user_id === eu ? "Sair da empresa" : "Remover"}</button>}</li>)}</ul></section>
+    {gere && <section className="cartao p-4" aria-label="Convites"><h2>Convidar</h2><p className="mt-1 text-sm text-suave">{demo ? "A conta de demonstração não convida pessoas." : vagas > 0 ? `${vagas} ${vagas === 1 ? "vaga livre" : "vagas livres"} no plano atual.` : "Todas as vagas do plano estão em uso."}</p>
+      {!demo && vagas > 0 && <form className="mt-3 flex flex-wrap items-end gap-3" noValidate onSubmit={async (e) => { e.preventDefault(); const f = e.currentTarget, d = Object.fromEntries(new FormData(f)), x = await fazer("/api/v1/equipe/convites", "POST", d); if (x) { f.reset(); if (x.link) setLink(x.link); else setAviso("Convite enviado por e-mail."); } }}>
+        <div className="min-w-60 flex-1"><label className="rotulo" htmlFor="email">E-mail</label><input id="email" name="email" type="email" className="campo" /></div><div className="w-44"><label className="rotulo" htmlFor="papel">Função</label><select id="papel" name="papel" className="campo" defaultValue="analista">{opcoes(dono ? ["admin", "analista", "leitor"] : ["analista", "leitor"])}</select></div><button className="botao" disabled={ocupado}>Convidar</button></form>}
+      <p role="status" className="mt-2 text-sm text-suave">{aviso}</p>
+      {link && <div className="mt-2"><label className="rotulo" htmlFor="link">O envio de e-mails não está configurado. Copie o link e entregue só a quem foi convidado; ele não aparece de novo.</label><input id="link" readOnly className="campo" value={link} onFocus={(e) => e.target.select()} /></div>}
+      {convites.length > 0 && <ul className="mt-4 divide-y divide-linha border-t border-linha">{convites.map((c) => <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-sm"><span className="min-w-56 flex-1 break-all">{c.email}</span><span>{PAPEIS[c.papel]}</span><span className={c.expirado ? "text-critico" : "text-suave"}>{c.expirado ? "Expirado" : `Vale até ${dataHora(c.expira_em)}`}</span>{alcanca(c.papel) && <button className="link" disabled={ocupado} onClick={() => fazer("/api/v1/equipe/convites", "DELETE", { id: c.id })}>Cancelar convite</button>}</li>)}</ul>}</section>}
+    <section className="cartao p-4"><h2>O que cada função pode fazer</h2><dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">{([["owner", "Tudo, inclusive pedir troca de plano e definir administradores."], ["admin", "Convida analistas e leitores e edita o perfil da empresa."], ["analista", "Trabalha no CRM e pede análises de edital."], ["leitor", "Só consulta."]] as [Papel, string][]).map(([p, t]) => <div key={p}><dt className="font-medium">{PAPEIS[p]}</dt><dd className="text-suave">{t}</dd></div>)}</dl></section></div>;
+}

@@ -40,5 +40,6 @@ Com Docker: defina `POSTGRES_PASSWORD`, `DB_APP_PASSWORD` e `DB_WORKER_PASSWORD`
 - [Arquitetura e banco](docs/arquitetura.md)
 - [Fontes oficiais e repositórios analisados](docs/fontes.md)
 - [Alertas, e-mail e WhatsApp](docs/notificacoes.md)
+- [Planos, assinaturas e administração](docs/comercial.md)
 - [Custos e riscos](docs/custos-e-riscos.md)
 - [Progresso por fase](docs/progresso.md)

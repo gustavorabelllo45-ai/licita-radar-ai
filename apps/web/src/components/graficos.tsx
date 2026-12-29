@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { brlCurto, numero } from "@/lib/format";
 
-type Grupo = { nome: string; total: number; valor: number };
+type Grupo = { nome: string; total: number; valor?: number };
 // posição aproximada de cada estado [linha, coluna]
 const MAPA: Record<string, [number, number]> = {
   RR: [1, 2], AP: [1, 4], AM: [2, 2], PA: [2, 3], MA: [2, 4], CE: [2, 5], RN: [2, 6], AC: [3, 1], RO: [3, 2], TO: [3, 3], PI: [3, 4], PE: [3, 5], PB: [3, 6],
@@ -18,7 +18,7 @@ export function MapaUf({ dados }: { dados: Grupo[] }) {
       const d = por.get(uf);
       const tom = d ? RAMPA[Math.min(4, Math.floor((d.total / max) * 4.999))] : "bg-fundo text-suave";
       return <li key={uf} style={{ gridRow: l, gridColumn: c }}>
-        <Link href={`/oportunidades?uf=${uf}`} title={d ? `${uf}: ${numero(d.total)} abertas, ${brlCurto(d.valor)}` : `${uf}: nenhuma aberta`} className={`flex h-11 flex-col items-center justify-center rounded text-xs leading-tight hover:outline-2 hover:outline-tinta ${tom}`}>
+        <Link href={`/oportunidades?uf=${uf}`} title={d ? `${uf}: ${numero(d.total)} abertas, ${brlCurto(d.valor ?? 0)}` : `${uf}: nenhuma aberta`} className={`flex h-11 flex-col items-center justify-center rounded text-xs leading-tight hover:outline-2 hover:outline-tinta ${tom}`}>
           <span className="font-semibold">{uf}</span><span>{numero(d?.total ?? 0)}</span></Link></li>;
     })}
   </ul>;
@@ -26,12 +26,12 @@ export function MapaUf({ dados }: { dados: Grupo[] }) {
 export function Barras({ dados, href }: { dados: Grupo[]; href?: (g: Grupo) => string }) {
   const max = Math.max(1, ...dados.map((d) => d.total));
   if (!dados.length) return <p className="text-sm text-suave">Sem dados no momento.</p>;
-  return <ul className="space-y-3">{dados.map((d) => <li key={d.nome} title={`${d.nome}: ${numero(d.total)} abertas, ${brlCurto(d.valor)}`}>
+  return <ul className="space-y-3">{dados.map((d) => <li key={d.nome} title={`${d.nome}: ${numero(d.total)}${d.valor == null ? "" : ` abertas, ${brlCurto(d.valor)}`}`}>
     <p className="truncate text-sm">{href ? <Link className="hover:text-marca hover:underline" href={href(d)}>{d.nome}</Link> : d.nome}</p>
-    <div className="mt-1 flex items-center gap-2"><div className="h-2.5 rounded-r bg-r4" style={{ width: `calc((100% - 3rem) * ${d.total / max})`, minWidth: 3 }} /><span className="text-sm font-semibold">{numero(d.total)}</span></div>
+    <div className="mt-1 flex items-center gap-2"><div className="h-2.5 rounded-r bg-r4" style={{ width: `calc((100% - 3rem) * ${d.total / max})`, minWidth: d.total ? 3 : 0 }} /><span className="text-sm font-semibold">{numero(d.total)}</span></div>
   </li>)}</ul>;
 }
-export function Evolucao({ dados }: { dados: { dia: string; total: number }[] }) {
+export function Evolucao({ dados, rotulo = "Publicadas" }: { dados: { dia: string; total: number }[]; rotulo?: string }) {
   const max = Math.max(1, ...dados.map((d) => d.total));
   const dia = (s: string) => `${s.slice(8, 10)}/${s.slice(5, 7)}`;
   return <figure>
@@ -43,6 +43,6 @@ export function Evolucao({ dados }: { dados: { dia: string; total: number }[] })
     </div>
     <div className="mt-1 flex justify-between text-xs text-suave" aria-hidden><span>{dados[0] && dia(dados[0].dia)}</span><span>Maior dia: {numero(Math.max(0, ...dados.map((d) => d.total)))}</span><span>Hoje</span></div>
     <details className="mt-3 text-sm"><summary className="text-suave">Ver em tabela</summary>
-      <table className="mt-2 w-full"><thead><tr className="text-left"><th scope="col">Dia</th><th scope="col" className="text-right">Publicadas</th></tr></thead><tbody>{[...dados].reverse().map((d) => <tr key={d.dia} className="border-t border-linha"><td className="py-1">{dia(d.dia)}</td><td className="text-right">{numero(d.total)}</td></tr>)}</tbody></table></details>
+      <table className="mt-2 w-full"><thead><tr className="text-left"><th scope="col">Dia</th><th scope="col" className="text-right">{rotulo}</th></tr></thead><tbody>{[...dados].reverse().map((d) => <tr key={d.dia} className="border-t border-linha"><td className="py-1">{dia(d.dia)}</td><td className="text-right">{numero(d.total)}</td></tr>)}</tbody></table></details>
   </figure>;
 }

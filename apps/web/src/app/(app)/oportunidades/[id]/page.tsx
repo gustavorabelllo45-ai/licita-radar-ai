@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CAMPOS_MUDANCA, conferirDocumentos, diaBrasilia, mostrarValor, type Resultado } from "@licita/core";
-import { alertasDaOportunidade, detalharOportunidade, lerAnalise, lerPerfil } from "@licita/db";
+import { alertasDaOportunidade, cartaoDaOportunidade, detalharOportunidade, lerAnalise, lerPerfil } from "@licita/db";
 import { z } from "zod";
 import { Clausulas, Documentos, DocumentosExigidos, PainelAnalise } from "@/components/analise";
+import { Acompanhar } from "@/components/crm";
 import { MarcarLidos } from "@/components/alertas";
 import { Nota, Selo } from "@/components/oportunidade";
 import { brl, CLASSES, data, dataHora, FONTES, numero, restante } from "@/lib/format";
@@ -16,8 +17,8 @@ export default async function Detalhe({ params }: { params: Promise<{ id: string
   const s = await exigirSessao();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
-  const [{ o, analise, certidoes, naoLidos }, ativa] = await Promise.all([comSessao(s, async (db) => ({
-    o: await detalharOportunidade(db, id, s.limites.score), analise: await lerAnalise(db, id, s.tenant_id), naoLidos: await alertasDaOportunidade(db, id), certidoes: (await lerPerfil(db, s.tenant_id)).dados.certidoes ?? [] })), iaAtiva()]);
+  const [{ o, cartao, analise, certidoes, naoLidos }, ativa] = await Promise.all([comSessao(s, async (db) => ({
+    o: await detalharOportunidade(db, id, s.limites.score), analise: await lerAnalise(db, id, s.tenant_id), cartao: await cartaoDaOportunidade(db, id), naoLidos: await alertasDaOportunidade(db, id), certidoes: (await lerPerfil(db, s.tenant_id)).dados.certidoes ?? [] })), iaAtiva()]);
   if (!o) notFound();
   const ate = diaBrasilia(new Date(Math.max(Date.now(), o.encerramento_propostas?.getTime() ?? 0)));
   const aberta = !o.encerramento_propostas || o.encerramento_propostas > new Date();
@@ -32,7 +33,7 @@ export default async function Detalhe({ params }: { params: Promise<{ id: string
       <div className="flex flex-wrap items-center gap-2 text-sm text-suave"><span>{[o.municipio, o.uf].filter(Boolean).join("/")}</span><span>{o.modalidade}</span>
         {o.situacao !== "divulgada" && <span className="rounded bg-critico-claro px-1.5 py-0.5 text-xs font-semibold capitalize text-critico">{o.situacao}</span>}</div>
       <h1 className="max-w-4xl">{o.objeto}</h1><p className="text-suave">{o.orgao_nome}</p>
-      <div className="flex flex-wrap items-center gap-3">{o.link_oficial && <a className="botao" href={o.link_oficial} target="_blank" rel="noopener noreferrer">Abrir no PNCP</a>}
+      <div className="flex flex-wrap items-center gap-3"><Acompanhar oportunidade={o.id} cartao={cartao ?? null} edita={s.papel !== "leitor"} />{o.link_oficial && <a className="botao-2" href={o.link_oficial} target="_blank" rel="noopener noreferrer">Abrir no PNCP</a>}
         {o.link_sistema_origem && <a className="botao-2" href={o.link_sistema_origem} target="_blank" rel="noopener noreferrer">Sistema de origem</a>}<span className={r.urgente ? "font-semibold text-critico" : "text-suave"}>{r.texto}</span></div>
     </header>
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">

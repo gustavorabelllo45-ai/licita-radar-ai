@@ -34,7 +34,7 @@ flowchart LR
 - **Públicas:** `opportunities`, `opportunity_sources` (conteúdo original e datas de coleta), `opportunity_changes`, `opportunity_documents`, `opportunity_items`, `collection_runs`, `collection_cursors`.
 - **Do cliente (RLS):** `tenants`, `memberships`, `company_profiles`, `opportunity_matches`, `audit_logs`. `users` e `sessions` só são acessíveis por funções específicas.
 - **Da pessoa (RLS por empresa e usuário):** `notifications`, `notification_preferences`, `deliveries`, `user_whatsapp`. `consents` e `auth_tokens` só por funções.
-- **Previstas:** Fase 5: `crm_cards`, `crm_comments`, `crm_tasks`, `usage_counters`, `subscriptions`.
+- **Comercial (RLS por empresa):** `subscriptions`, `plan_requests`, `invites`, `crm_cards`, `crm_comments`, `crm_tasks`, `crm_activities`. A função da pessoa também é conferida no banco: leitor não grava. `daily_access` só por funções.
 
 ## Coleta
 

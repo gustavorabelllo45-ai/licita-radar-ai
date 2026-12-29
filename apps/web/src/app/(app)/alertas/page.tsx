@@ -21,7 +21,8 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<R
     <section className="cartao" aria-label="Alertas">{itens.length ? <ul className="divide-y divide-linha">{itens.map((a) => { const r = restante(a.encerramento_propostas); return <li key={a.id} className={`relative flex gap-4 px-4 py-4 hover:bg-[#f8faf9] ${a.lida_em ? "" : "bg-[#f7fbf9]"}`}>
       <Nota score={a.score} classe={a.classificacao} />
       <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-x-3 gap-y-1"><SeloAlerta a={a} />{!a.lida_em && <span className="text-xs font-semibold text-marca">Não lido</span>}<span className="text-xs text-suave">{dataHora(a.criado_em)}</span></div>
-        <Link href={`/oportunidades/${a.opportunity_id}`} className={`mt-1 line-clamp-2 after:absolute after:inset-0 hover:text-marca ${a.lida_em ? "" : "font-semibold"}`}>{a.objeto}</Link>
+        <Link href={a.dados.cartao ? `/crm/${a.dados.cartao}` : `/oportunidades/${a.opportunity_id}`} className={`mt-1 line-clamp-2 after:absolute after:inset-0 hover:text-marca ${a.lida_em ? "" : "font-semibold"}`}>{a.dados.titulo ?? a.objeto}</Link>
+        {a.dados.titulo && <p className="mt-1 text-sm">Vence em {a.dados.vence?.split("-").reverse().join("/")}. {a.objeto}</p>}
         {a.dados.campos && descreverMudanca(a.dados.campos).map((m) => <p key={m} className="mt-1 break-words text-sm">{m}</p>)}
         <p className="mt-1 text-sm text-suave">{a.orgao_nome}{a.uf ? `, ${[a.municipio, a.uf].filter(Boolean).join("/")}` : ""}</p>
         <p className="mt-1 flex flex-wrap gap-x-3 text-sm"><span>{a.valor_estimado == null ? "Valor não informado" : brl(a.valor_estimado)}</span><span className={r.urgente ? "font-semibold text-critico" : "text-suave"}>{r.texto}</span></p></div></li>; })}</ul>

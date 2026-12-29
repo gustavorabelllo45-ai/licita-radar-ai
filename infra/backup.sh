@@ -9,7 +9,8 @@ mkdir -p "$BACKUP_DIR"
 nome="licita-$(date -u +%Y%m%dT%H%M%SZ)"
 trap 'rm -f "$BACKUP_DIR/$nome".*.parcial' EXIT
 pg_dump --format=custom --no-owner --file="$BACKUP_DIR/$nome.dump.parcial" "$DATABASE_OWNER_URL"
-pg_restore --list "$BACKUP_DIR/$nome.dump.parcial" | grep -q "TABLE DATA public tenants" || { echo "cópia sem os dados esperados" >&2; exit 1; }
+# sem -q: o grep sairia no primeiro acerto, derrubaria o pg_restore e uma cópia boa pareceria ruim
+pg_restore --list "$BACKUP_DIR/$nome.dump.parcial" | grep "TABLE DATA public tenants" > /dev/null || { echo "cópia sem os dados esperados" >&2; exit 1; }
 if [[ -n "${ARQUIVOS_DIR:-}" && -d "$ARQUIVOS_DIR" ]]; then
   # editais são nomeados pelo conteúdo e nunca mudam: basta copiar os novos
   mkdir -p "$BACKUP_DIR/arquivos"

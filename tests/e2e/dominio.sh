@@ -12,6 +12,6 @@ conferir "http do domínio vai para https" "http://$D/a?b=1" "308 https://$D/a?b
 conferir "www em https vai para o canônico, permanente, com caminho e busca" "https://www.$D/a?b=1" "301 https://$D/a?b=1"
 conferir "www em http vai direto ao canônico, num salto" "http://www.$D/a?b=1" "301 https://$D/a?b=1"
 conferir "domínio canônico responde em https" "https://$D/entrar" "200 "
-pedir -I https://$D/entrar | grep -qi '^strict-transport-security: max-age=31536000' && echo "ok   HSTS no domínio" || { echo "FALHA HSTS"; exit 1; }
-pedir -I https://www.$D/ | grep -qi '^strict-transport-security' && echo "ok   HSTS no www" || { echo "FALHA HSTS no www"; exit 1; }
+pedir -I https://$D/entrar | grep -i '^strict-transport-security: max-age=31536000' >/dev/null && echo "ok   HSTS no domínio" || { echo "FALHA HSTS"; exit 1; }
+pedir -I https://www.$D/ | grep -i '^strict-transport-security' >/dev/null && echo "ok   HSTS no www" || { echo "FALHA HSTS no www"; exit 1; }
 r=$(head -c 5000000 /dev/zero | pedir -o /dev/null -w '%{http_code}' -X POST -H "content-type: application/json" --data-binary @- https://$D/api/v1/webhooks/whatsapp); case $r in 4??|5??) echo "ok   corpo acima de 4 MB recusado ($r)";; *) echo "FALHA corpo gigante: $r"; exit 1;; esac

@@ -249,7 +249,7 @@ describe("ciclo completo com SMTP e API da Meta locais", () => {
     expect((await owner.query("select count(*) n from consents")).rows[0].n).toBe(1);
   });
   it("recuperar senha: uso único, expira, derruba sessões e não revela quem tem conta", async () => {
-    const s = (await db.entrar(app, "b@teste.invalid", "senha-de-teste-2"))!;
+    const s = (await db.entrar(app, "b@teste.invalid", "senha-de-teste-2")) as { token: string };
     expect(await db.criarToken(app, "ninguem@teste.invalid", "senha")).toBeNull();
     const t1 = (await db.criarToken(app, "B@teste.invalid", "senha"))!, t2 = (await db.criarToken(app, "b@teste.invalid", "senha"))!;
     expect(await db.redefinirSenha(app, t1.token, "outra-senha-boa-1")).toBe(false);
@@ -258,7 +258,7 @@ describe("ciclo completo com SMTP e API da Meta locais", () => {
     expect(await db.redefinirSenha(app, t2.token, "outra-senha-boa-2")).toBe(false);
     expect(await db.lerSessao(app, s.token)).toBeNull();
     expect(await db.entrar(app, "b@teste.invalid", "senha-de-teste-2")).toBeNull();
-    expect(await db.lerSessao(app, (await db.entrar(app, "b@teste.invalid", "outra-senha-boa-1"))!.token)).toMatchObject({ email_verificado: true });
+    expect(await db.lerSessao(app, ((await db.entrar(app, "b@teste.invalid", "outra-senha-boa-1")) as { token: string }).token)).toMatchObject({ email_verificado: true });
     const t3 = (await db.criarToken(app, "b@teste.invalid", "senha"))!; await owner.query("update auth_tokens set expira_em=now()");
     expect(await db.redefinirSenha(app, t3.token, "outra-senha-boa-3")).toBe(false);
     expect((await owner.query("select encode(token_hash,'escape') t from auth_tokens")).rows.some((r) => r.t.includes(t3.token))).toBe(false);

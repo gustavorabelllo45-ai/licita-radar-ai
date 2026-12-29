@@ -5,3 +5,5 @@ export * from "./queries";
 export * from "./auth";
 export * from "./documentos";
 export * from "./alertas";
+export * from "./crm";
+export * from "./conta";

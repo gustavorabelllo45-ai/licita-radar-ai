@@ -1,5 +1,5 @@
 import { Queue, Worker, type Job } from "bullmq";
-import { pedidosAbertos, recalcular } from "@licita/db";
+import { encerrarTestes, pedidosAbertos, recalcular } from "@licita/db";
 import { Redis } from "ioredis";
 import { alvos, coletar, detalhar, type Alvo } from "./collect";
 import { avisarFontesParadas, enviarMensagem, varrerAlertas } from "./alertas";
@@ -29,6 +29,7 @@ await coleta.upsertJobScheduler("detalhar", { every: 15 * 60_000 }, { name: "det
 await scores.upsertJobScheduler("diario", { pattern: "10 4 * * *", tz: "America/Sao_Paulo" }, { name: "recalcular", data: {} });
 await documentos.upsertJobScheduler("ler", { every: 10 * 60_000 }, { name: "ler" });
 await alertas.upsertJobScheduler("varrer", { every: 5 * 60_000 }, { name: "varrer" });
+await scores.upsertJobScheduler("testes", { every: 60 * 60_000 }, { name: "testes" });
 await alertas.upsertJobScheduler("fontes", { every: 60 * 60_000 }, { name: "fontes" });
 await coleta.add("agendar", {}, { deduplication: { id: "agendar-inicial" } });
 
@@ -53,7 +54,12 @@ const trabalhos = [
     : varrerAlertas(ctx), { connection, concurrency: 1, lockDuration: 120_000 }),
   // códigos e links de acesso, pedidos pela web: não esperam a varredura
   new Worker("mensagens", (job: Job) => enviarMensagem(ctx, job.data), { connection, concurrency: 5 }),
-  new Worker("scores", (job: Job<{ tenantId?: string }>) => recalcular(ctx.pool, job.data), { connection, concurrency: 2 }),
+  new Worker("scores", async (job: Job<{ tenantId?: string }>) => {
+    if (job.name !== "testes") return recalcular(ctx.pool, job.data);
+    const n = await encerrarTestes(ctx.pool);
+    if (n) ctx.log.info({ empresas: n }, "períodos de teste encerrados");
+    return n;
+  }, { connection, concurrency: 2 }),
 ];
 for (const w of trabalhos) {
   w.on("failed", (job, e) => ctx.log.error({ fila: w.name, job: job?.name, dados: w.name === "mensagens" ? undefined : job?.data, erro: e.message }, "tarefa falhou"));

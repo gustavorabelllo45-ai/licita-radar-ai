@@ -63,7 +63,7 @@ describe("isolamento entre empresas (RLS no banco)", () => {
 
 describe("autenticação", () => {
   it("entra, lê sessão e sai; senha errada e e-mail desconhecido falham igual", async () => {
-    const s = (await entrar(app, "A@teste.invalid", "senha-de-teste-1"))!;
+    const s = (await entrar(app, "A@teste.invalid", "senha-de-teste-1")) as { token: string };
     expect(await lerSessao(app, s.token)).toMatchObject({ papel: "owner", empresa: "Empresa A", tenant_id: a.tenantId });
     await sair(app, s.token);
     expect(await lerSessao(app, s.token)).toBeNull();

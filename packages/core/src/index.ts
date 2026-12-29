@@ -7,3 +7,4 @@ export * from "./filters";
 export * from "./analise";
 export * from "./exigencias";
 export * from "./alertas";
+export * from "./crm";

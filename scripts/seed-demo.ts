@@ -2,9 +2,9 @@
 // Contas demo só enxergam registros demo (política no banco), então nada se mistura aos dados reais.
 import { randomBytes } from "node:crypto";
 import pg from "pg";
-import { perfilSchema, type Oportunidade, type RegistroColetado } from "@licita/core";
+import { perfilSchema, type Etapa, type Oportunidade, type RegistroColetado } from "@licita/core";
 import { criarExemplos } from "./exemplo-analise";
-import { destinatarios, gerarAlertas, cadastrar, criarPool, ingerir, recalcular } from "@licita/db";
+import { alterarCartao, comentar, comTenant, criarCartao, criarTarefa, destinatarios, gerarAlertas, cadastrar, criarPool, ingerir, recalcular } from "@licita/db";
 
 const { DATABASE_OWNER_URL, DATABASE_URL, DATABASE_WORKER_URL } = process.env;
 if (!DATABASE_OWNER_URL || !DATABASE_URL || !DATABASE_WORKER_URL) throw new Error("Defina DATABASE_OWNER_URL, DATABASE_URL e DATABASE_WORKER_URL");
@@ -36,11 +36,28 @@ async function criarAlertas(tenant: string) {
   for (const d of await destinatarios(worker)) if (d.tenant_id === tenant && d.is_demo) n += await gerarAlertas(worker, d);
   return n;
 }
+/** Cartões fictícios em várias etapas, pelo mesmo caminho que a tela usa. */
+async function criarCrm(tenant: string) {
+  if ((await owner.query("select 1 from crm_cards where tenant_id=$1", [tenant])).rowCount) return 0;
+  const usuario = (await owner.query("select user_id from memberships where tenant_id=$1 limit 1", [tenant])).rows[0].user_id as string, q = { tenant_id: tenant, user_id: usuario };
+  const ops = (await owner.query("select o.id, o.valor_estimado from opportunities o join opportunity_matches m on m.opportunity_id=o.id and m.tenant_id=$1 where o.is_demo and o.situacao='divulgada' order by m.score desc, o.id limit 14", [tenant])).rows as { id: string; valor_estimado: number | null }[];
+  const etapas: Etapa[] = ["nova", "nova", "analise", "analise", "aprovada", "documentacao", "documentacao", "preparando", "enviada", "julgamento", "vencida", "vencida", "perdida", "descartada"], dia = (n: number) => iso(n).slice(0, 10);
+  await comTenant(app, tenant, async (db) => {
+    for (const [i, o] of ops.entries()) {
+      const c = await criarCartao(db, q, o.id), etapa = etapas[i]!;
+      if (c === "limite") return;
+      await alterarCartao(db, q, c.id, { etapa, ...(i >= 7 && o.valor_estimado && { valorProposta: Math.round(o.valor_estimado * 0.94) }), ...(etapa === "perdida" && { motivo: "Exemplo fictício: outra empresa ofertou menor preço" }) });
+      if (etapa === "documentacao") for (const [n, titulo] of ["Emitir certidão negativa federal", "Separar atestado de capacidade técnica"].entries()) await criarTarefa(db, q, c.id, { titulo: `${titulo} [fictício]`, venceEm: dia(n ? 3 : i === 5 ? -1 : 1), responsavel: usuario, lembreteDias: 1 });
+      if (etapa === "analise") await comentar(db, q, c.id, "Comentário fictício: conferir a exigência de frota própria antes de aprovar.");
+    }
+  }, usuario);
+  return ops.length;
+}
 try {
   const arquivos = process.env.ARQUIVOS_DIR ?? "data/arquivos";
   const existente = (await owner.query("select t.id from users u join memberships m on m.user_id=u.id join tenants t on t.id=m.tenant_id where lower(u.email)=lower($1) and t.is_demo", [email])).rows[0];
   if (!existente && (await owner.query("select 1 from users where lower(email)=lower($1)", [email])).rowCount) throw new Error(`A conta ${email} já existe e não é de demonstração; nada foi alterado.`);
-  if (existente) console.log(`A conta já existe. Análises fictícias acrescentadas: ${await criarExemplos(owner, worker, existente.id, arquivos)}. Alertas fictícios: ${await criarAlertas(existente.id)}.`);
+  if (existente) console.log(`A conta já existe. Análises fictícias acrescentadas: ${await criarExemplos(owner, worker, existente.id, arquivos)}. Cartões no CRM: ${await criarCrm(existente.id)}. Alertas fictícios: ${await criarAlertas(existente.id)}.`);
   else {
   const c = (await cadastrar(app, { email, senha, nome: "Usuário de demonstração", empresa: "Cadência Logística (demo)" }))!;
   // Só segmentos de interesse e SP. CNAE, certidões, capacidade e valores ficam vazios até a empresa informar.
@@ -56,6 +73,7 @@ try {
   }
   await recalcular(worker, { tenantId: c.tenantId });
   await criarExemplos(owner, worker, c.tenantId, arquivos);
+  await criarCrm(c.tenantId);
   await criarAlertas(c.tenantId);
   console.log(`Conta de demonstração criada.\n  E-mail: ${email}\n  Senha:  ${process.env.DEMO_SENHA ? "(a de DEMO_SENHA)" : senha}`);
   }

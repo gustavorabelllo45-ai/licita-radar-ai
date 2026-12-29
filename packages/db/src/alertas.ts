@@ -6,6 +6,8 @@ export interface Destinatario {
   tenant_id: string; user_id: string; nome: string; is_demo: boolean; limites: { score: boolean; whatsapp?: boolean }; prefs: Preferencias; alertas_desde: Date; token_cancelamento: string;
   /** Nulo quando o canal não pode ser usado: sem confirmação, sem consentimento, fora do plano ou conta demo. */
   email: string | null; email_desde: Date | null; telefone: string | null; whatsapp_desde: Date | null;
+  /** Estados que o plano deixa monitorar; nulo quando não há limite. */
+  monitorados: string[] | null;
 }
 export const destinatarios = async (pool: Pool, usuario?: { user_id: string; tenant_id: string }): Promise<Destinatario[]> =>
   (await pool.query("select * from app.destinatarios($1,$2)", [usuario?.user_id ?? null, usuario?.tenant_id ?? null])).rows.map(({ dados, ...r }) => ({ ...r, prefs: preferenciasSchema.catch(preferenciasSchema.parse({})).parse(dados) }));
@@ -17,7 +19,10 @@ const FILTRO = "(cardinality($4::text[])=0 or o.uf = any($4)) and (cardinality($
 
 /** Cria os alertas internos de uma pessoa. A chave única impede repetição, então pode rodar quantas vezes for preciso. */
 export async function gerarAlertas(pool: Pool, d: Destinatario): Promise<number> {
-  const p = d.prefs, base = [d.tenant_id, d.user_id, p.scoreMinimo, p.estados, p.modalidades, p.valorMinimo];
+  const p = d.prefs;
+  let estados: string[] = d.monitorados ? d.monitorados.filter((u) => !p.estados.length || p.estados.includes(u as never)) : p.estados;
+  if (d.monitorados && !estados.length) estados = ["--"]; // plano limitado sem estado escolhido: nada a monitorar
+  const base = [d.tenant_id, d.user_id, p.scoreMinimo, estados, p.modalidades, p.valorMinimo];
   const quer = (t: TipoAlerta) => p.tipos.includes(t);
   let n = 0;
   const rodar = async (sql: string, v: unknown[]) => { n += (await pool.query(`${NOTIFICAR} ${sql} on conflict do nothing`, v)).rowCount ?? 0; };
@@ -38,15 +43,20 @@ export async function gerarAlertas(pool: Pool, d: Destinatario): Promise<number>
      where c.detectado_em >= greatest($7::timestamptz, now() - interval '3 days') and c.tipo = any($8) and o.is_demo=$9 and (o.encerramento_propostas is null or o.encerramento_propostas > now() - interval '1 day')
      and ((coalesce((m.detalhes->>'notaSemSituacao')::int, m.score, 0) >= $3 and ${FILTRO})
        or exists (select 1 from notifications x where x.tenant_id=$1 and x.user_id=$2 and x.opportunity_id=o.id)
+       or exists (select 1 from crm_cards k where k.tenant_id=$1 and k.responsavel_id=$2 and k.opportunity_id=o.id and k.etapa not in ('perdida','descartada'))
        or exists (select 1 from analysis_requests r where r.tenant_id=$1 and r.user_id=$2 and r.opportunity_id=o.id)) limit 500`, [...base, d.alertas_desde, tipos, d.is_demo]);
   if (quer("analise")) await rodar(
     `select $1, $2, r.opportunity_id, 'analise', 'analise:'||a.id, '{}'::jsonb from analysis_requests r join opportunity_analyses a on a.opportunity_id=r.opportunity_id and a.status='concluida'
      where r.tenant_id=$1 and r.user_id=$2 and r.status='concluida' and a.concluido_em > greatest($3::timestamptz, now() - interval '3 days')`, [d.tenant_id, d.user_id, d.alertas_desde]);
+  if (quer("tarefa")) await rodar(
+    `select $1, $2, c.opportunity_id, 'tarefa', 'tarefa:'||t.id||':'||t.vence_em, jsonb_build_object('titulo', t.titulo, 'vence', t.vence_em, 'cartao', c.id) from crm_tasks t join crm_cards c on c.id=t.card_id
+     where t.tenant_id=$1 and t.responsavel_id=$2 and t.concluida_em is null and c.etapa not in ('perdida','descartada')
+     and t.vence_em between (now() at time zone 'America/Sao_Paulo')::date - 7 and (now() at time zone 'America/Sao_Paulo')::date + t.lembrete_dias`, [d.tenant_id, d.user_id]);
   return n;
 }
 
 export interface ItemAlerta {
-  id: string; tipo: TipoAlerta; dados: { mudanca?: string; campos?: Record<string, { de: unknown; para: unknown }> }; criado_em: Date; lida_em: Date | null;
+  id: string; tipo: TipoAlerta; dados: { titulo?: string; vence?: string; cartao?: string; mudanca?: string; campos?: Record<string, { de: unknown; para: unknown }> }; criado_em: Date; lida_em: Date | null;
   opportunity_id: string; objeto: string; orgao_nome: string; uf: string | null; municipio: string | null; modalidade: string; valor_estimado: number | null; encerramento_propostas: Date | null; situacao: string; score: number | null; classificacao: string | null;
 }
 const ITEM = `n.id, n.tipo, n.dados, n.criado_em, n.lida_em, n.opportunity_id, o.objeto, o.orgao_nome, o.uf, o.municipio, o.modalidade, o.valor_estimado, o.encerramento_propostas, o.situacao, m.score, m.classificacao
@@ -55,7 +65,7 @@ const ITEM = `n.id, n.tipo, n.dados, n.criado_em, n.lida_em, n.opportunity_id, o
 /** Ainda não enviados por este canal, não lidos na tela e que ainda servem. */
 export const pendentesDeEnvio = async (pool: Pool, d: Destinatario, canal: Canal) => (await pool.query(
   `select ${ITEM} where n.tenant_id=$1 and n.user_id=$2 and n.${canal}_id is null and n.lida_em is null and n.criado_em >= greatest($3::timestamptz, now() - interval '4 days')
-   and (n.tipo in ('situacao','analise') or o.encerramento_propostas is null or o.encerramento_propostas > now()) and (n.tipo not in ('nova','urgencia') or o.situacao='divulgada')
+   and (n.tipo in ('situacao','analise','tarefa') or o.encerramento_propostas is null or o.encerramento_propostas > now()) and (n.tipo not in ('nova','urgencia') or o.situacao='divulgada')
    order by m.score desc nulls last, o.encerramento_propostas limit 500`, [d.tenant_id, d.user_id, canal === "email" ? d.email_desde : d.whatsapp_desde])).rows as ItemAlerta[];
 export const resumoFeito = async (pool: Pool, d: Destinatario, canal: Canal, dia: string) =>
   ((await pool.query("select 1 from deliveries where tenant_id=$1 and user_id=$2 and canal=$3 and chave=$4", [d.tenant_id, d.user_id, canal, `resumo:${dia}`])).rowCount ?? 0) > 0;

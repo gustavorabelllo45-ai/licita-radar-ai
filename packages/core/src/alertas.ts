@@ -3,7 +3,7 @@ import type { TipoMudanca } from "./changes";
 import { ufSchema } from "./profile";
 
 const hora = z.number().int().min(0).max(24);
-export const TIPOS_ALERTA = { nova: "Nova oportunidade compatível", urgencia: "Prazo perto do fim", alteracao: "Alteração ou retificação", situacao: "Suspensão ou cancelamento", analise: "Análise de edital pronta" } as const;
+export const TIPOS_ALERTA = { nova: "Nova oportunidade compatível", urgencia: "Prazo perto do fim", alteracao: "Alteração ou retificação", situacao: "Suspensão ou cancelamento", analise: "Análise de edital pronta", tarefa: "Tarefa do CRM perto do prazo" } as const;
 export type TipoAlerta = keyof typeof TIPOS_ALERTA;
 
 export const preferenciasSchema = z.object({
@@ -34,7 +34,7 @@ export function agoraLocal(d: Date) {
   return { dia: `${p.year}-${p.month}-${p.day}`, hora: Number(p.hour), fimDeSemana: p.weekday === "Sat" || p.weekday === "Sun" };
 }
 type Pendente = { tipo: TipoAlerta; dados: { mudanca?: string } };
-export const urgente = (n: Pendente) => n.tipo === "urgencia" || n.tipo === "situacao" || n.dados.mudanca === "prazo";
+export const urgente = (n: Pendente) => n.tipo === "urgencia" || n.tipo === "situacao" || n.tipo === "tarefa" || n.dados.mudanca === "prazo";
 /** O que sai agora: tudo no resumo do dia, só os urgentes fora dele, ou nada. */
 export function decidirEnvio<T extends Pendente>(p: Preferencias, pendentes: T[], agora: Date, resumoFeitoHoje: boolean): { itens: T[]; resumo: boolean } {
   const l = agoraLocal(agora), nada = { itens: [], resumo: false };

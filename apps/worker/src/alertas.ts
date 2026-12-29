@@ -1,6 +1,6 @@
 import { agoraLocal, decidirEnvio } from "@licita/core";
 import * as db from "@licita/db";
-import { emailAlertas, emailConfirmacao, emailOperador, emailSenha, EnvioErro, whatsappAlertas, type Email, type WhatsApp } from "@licita/notify";
+import { emailAlertas, emailConfirmacao, emailConvite, emailOperador, emailSenha, EnvioErro, whatsappAlertas, type Email, type WhatsApp } from "@licita/notify";
 import type { Logger } from "pino";
 
 export interface ContextoAlertas { pool: db.Pool; log: Logger; origem: string; email: Pick<Email, "enviar"> | null; whatsapp: Pick<WhatsApp, "alerta" | "codigo"> | null; whatsappMaxDia: number }
@@ -51,11 +51,11 @@ export async function varrerAlertas(ctx: ContextoAlertas, agora = new Date()) {
   return r;
 }
 
-export type MensagemAvulsa = { tipo: "senha" | "email"; para: string; nome: string; token: string } | { tipo: "codigo"; para: string; codigo: string };
+export type MensagemAvulsa = { tipo: "senha" | "email"; para: string; nome: string; token: string } | { tipo: "convite"; para: string; empresa: string; quem: string; token: string } | { tipo: "codigo"; para: string; codigo: string };
 export async function enviarMensagem(ctx: ContextoAlertas, m: MensagemAvulsa) {
   try {
     if (m.tipo === "codigo") { if (!ctx.whatsapp) throw new EnvioErro("WhatsApp não configurado", false); await ctx.whatsapp.codigo(m.para, m.codigo); }
-    else { if (!ctx.email) throw new EnvioErro("E-mail não configurado", false); await ctx.email.enviar(m.para, (m.tipo === "senha" ? emailSenha : emailConfirmacao)(m.nome, ctx.origem, m.token)); }
+    else { if (!ctx.email) throw new EnvioErro("E-mail não configurado", false); await ctx.email.enviar(m.para, m.tipo === "convite" ? emailConvite(m.empresa, m.quem, ctx.origem, m.token) : (m.tipo === "senha" ? emailSenha : emailConfirmacao)(m.nome, ctx.origem, m.token)); }
   } catch (e) {
     if (e instanceof EnvioErro && !e.repetir) { ctx.log.error({ tipo: m.tipo, erro: e.message }, "mensagem não enviada"); return "falha"; }
     throw e;

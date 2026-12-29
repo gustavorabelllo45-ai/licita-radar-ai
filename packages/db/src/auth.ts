@@ -14,12 +14,13 @@ export async function conferirSenha(senha: string, guardado: string) {
   const esperado = Buffer.from(chave!, "base64");
   return timingSafeEqual(await derivar(senha, Buffer.from(sal!, "base64"), Number(n)), esperado);
 }
-const hashToken = (t: string) => createHash("sha256").update(t).digest();
+export const hashToken = (t: string) => createHash("sha256").update(t).digest();
 let falso: Promise<string> | undefined;
 
 export interface Sessao {
   user_id: string; tenant_id: string; papel: "owner" | "admin" | "analista" | "leitor"; nome: string; email: string; email_verificado: boolean;
-  empresa: string; plano: string; is_demo: boolean; limites: { score: boolean; usuarios: number; analises_mes?: number; whatsapp?: boolean };
+  empresa: string; plano: string; is_demo: boolean; limites: { score: boolean; usuarios: number; analises_mes?: number; whatsapp?: boolean; estados?: number; crm_cartoes?: number };
+  assinatura: "teste" | "ativa" | "atrasada" | "encerrada"; periodo_ate: Date | null; admin: boolean; empresas: number;
 }
 export const DIAS_SESSAO = 14;
 
@@ -43,10 +44,34 @@ export async function entrar(pool: Pool, email: string, senha: string) {
   const u = (await pool.query("select * from app.auth_user($1)", [email])).rows[0];
   // confere um hash mesmo sem usuário, para o tempo de resposta não revelar quais e-mails existem
   const ok = await conferirSenha(senha, u?.senha_hash ?? (await (falso ??= gerarHash("inexistente"))));
-  return u && ok ? abrirSessao(pool, u.user_id, u.tenant_id) : null;
+  if (!u || !ok) return null;
+  return u.suspensa ? "suspensa" as const : abrirSessao(pool, u.user_id, u.tenant_id);
 }
-export const lerSessao = async (pool: Pool, token: string): Promise<Sessao | null> =>
-  (await pool.query("select * from app.auth_session($1)", [hashToken(token)])).rows[0] ?? null;
+export async function lerSessao(pool: Pool, token: string): Promise<Sessao | null> {
+  const r = (await pool.query("select * from app.auth_session($1)", [hashToken(token)])).rows[0];
+  if (!r) return null;
+  const { acesso_hoje, ...s } = r;
+  // uma gravação por pessoa por dia: base das métricas de uso
+  if (!acesso_hoje) await pool.query("select app.registrar_acesso($1,$2)", [s.tenant_id, s.user_id]);
+  return s;
+}
+export const trocarEmpresa = async (pool: Pool, token: string, tenant: string) => (await pool.query("select app.auth_trocar_empresa($1,$2) as ok", [hashToken(token), tenant])).rows[0].ok as boolean;
+
+export const novoToken = () => { const token = randomBytes(32).toString("base64url"); return { token, hash: hashToken(token) }; };
+export const verConvite = async (pool: Pool, token: string) => ((await pool.query("select * from app.convite_ver($1)", [hashToken(token)])).rows[0] ?? null) as { empresa: string; email: string; papel: Sessao["papel"]; tem_conta: boolean } | null;
+/** Quem já tem conta prova com a senha atual; quem não tem cria a senha aqui. */
+export async function aceitarConvite(pool: Pool, token: string, d: { senha: string; nome?: string }) {
+  const c = await verConvite(pool, token);
+  if (!c) return "invalido" as const;
+  let usuario: string | null = null;
+  if (c.tem_conta) {
+    const u = (await pool.query("select * from app.auth_user($1)", [c.email])).rows[0];
+    if (!u || !(await conferirSenha(d.senha, u.senha_hash))) return "senha" as const;
+    usuario = u.user_id;
+  }
+  const r = (await pool.query("select * from app.convite_aceitar($1,$2,$3,$4)", [hashToken(token), usuario, d.nome ?? null, usuario ? null : await gerarHash(d.senha)])).rows[0] as { resultado: "ok" | "invalido" | "limite" | "conta_existe"; user_id: string; tenant_id: string };
+  return r.resultado === "ok" ? abrirSessao(pool, r.user_id, r.tenant_id) : r.resultado;
+}
 export const sair = (pool: Pool, token: string) => pool.query("select app.auth_logout($1)", [hashToken(token)]);
 
 /** Token de uso único enviado por e-mail; o banco guarda só o hash. null se não houver a quem enviar. */

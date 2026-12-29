@@ -1,0 +1,45 @@
+{
+  "name": "licita-radar-ai",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:migrate": "tsx --env-file-if-exists=.env packages/db/src/migrate.ts",
+    "db:seed-demo": "tsx --env-file-if-exists=.env scripts/seed-demo.ts",
+    "dev:web": "npm run dev -w @licita/web",
+    "dev:worker": "tsx watch --env-file-if-exists=.env apps/worker/src/main.ts",
+    "collect": "tsx --env-file-if-exists=.env apps/worker/src/cli.ts",
+    "build": "npm run build -w @licita/worker && npm run build -w @licita/web",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+    "test": "vitest run --exclude 'tests/live/**' --exclude '**/node_modules/**'",
+    "test:live": "vitest run tests/live"
+  },
+  "dependencies": {
+    "bullmq": "^6.9.3",
+    "ioredis": "^6.2.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

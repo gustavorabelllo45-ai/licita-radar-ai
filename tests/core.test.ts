@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import { aderenciaTermo, calcularScore, cnpjValido, detectarMudancas, filtrosSchema, perfilSchema, termos, type Oportunidade } from "@licita/core";
+import { normalizarPncp } from "@licita/sources";
+import { pncp } from "./fixtures";
+
+const hoje = new Date("2026-06-01T12:00:00Z");
+const op = (m: Partial<Oportunidade> = {}) => ({
+  objeto: "Serviço de transporte rodoviário de cargas", informacaoComplementar: null, uf: "SP", municipio: "Campinas", valorEstimado: 500_000,
+  encerramentoPropostas: "2026-06-20T12:00:00Z", situacao: "divulgada" as const, ...m });
+const perfil = (m = {}) => perfilSchema.parse({ servicos: ["Transporte rodoviário de cargas"], estados: ["SP"], maiorContratoExecutado: 1e6, valorMinimo: 1e5, valorMaximo: 2e6, ...m });
+
+describe("score", () => {
+  it("pesos somam 100 e explicam cada critério", () => {
+    const r = calcularScore(perfil(), op(), hoje);
+    expect(r.criterios.reduce((s, c) => s + c.maximo, 0)).toBe(100);
+    expect(r).toMatchObject({ score: 90, classificacao: "alta", confianca: 80 });
+    expect(r.criterios.find((c) => c.id === "documental")!.estado).toBe("sem_informacao");
+    expect(r.criterios.every((c) => c.justificativa.length > 5)).toBe(true);
+  });
+  it("objeto incompatível nunca passa de baixa", () => {
+    expect(calcularScore(perfil(), op({ objeto: "Aquisição de merenda" }), hoje)).toMatchObject({ classificacao: "baixa", score: 39 });
+  });
+  it("termo excluído zera serviços", () => {
+    const r = calcularScore(perfil({ servicos: ["Transporte"], termosExcluidos: ["transporte escolar"] }), op({ objeto: "Transporte escolar de alunos" }), hoje);
+    expect(r.criterios[0]).toMatchObject({ pontos: 0, estado: "nao_atendido" });
+  });
+  it("poucos dados não resultam em alta compatibilidade", () => {
+    const r = calcularScore(perfilSchema.parse({ servicos: ["transporte rodoviário"], atendeBrasil: true }), op({ valorEstimado: null }), hoje);
+    expect(r.confianca).toBe(55);
+    expect(r.score).toBeLessThan(80);
+  });
+  it("suspensa, revogada ou encerrada fica limitada a 39", () => {
+    for (const m of [{ situacao: "suspensa" as const }, { situacao: "revogada" as const }, { encerramentoPropostas: "2026-05-01T00:00:00Z" }])
+      expect(calcularScore(perfil(), op(m), hoje).score).toBeLessThanOrEqual(39);
+  });
+  it("CNAE isolado não altera a pontuação", () => {
+    expect(calcularScore(perfil({ cnaePrincipal: "4930202" }), op(), hoje).score).toBe(calcularScore(perfil(), op(), hoje).score);
+  });
+  it("certidão vencida reduz o critério documental", () => {
+    const r = calcularScore(perfil({ certidoes: [{ nome: "CND Federal", validade: "2026-05-31" }] }), op(), hoje);
+    expect(r.criterios.find((c) => c.id === "documental")).toMatchObject({ estado: "parcial", pontos: 5 });
+  });
+  it("casa plural, gênero e acento; palavra genérica vale metade", () => {
+    expect(aderenciaTermo("transporte rodoviário de carga", termos("TRANSPORTES RODOVIARIOS DE CARGAS"))).toBe(1);
+    expect(aderenciaTermo("logística reversa", termos("logística integrada de frota e coleta reversa"))).toBe(0.7);
+    expect(aderenciaTermo("distribuição", termos("distribuição de energia elétrica"))).toBe(0.5);
+    expect(aderenciaTermo("armazenagem", termos("compra de pneus"))).toBe(0);
+  });
+});
+
+describe("validação e mudanças", () => {
+  it("valida CNPJ numérico e alfanumérico", () => {
+    expect(cnpjValido("00.000.000/0001-91")).toBe(true);
+    expect(cnpjValido("12.ABC.345/01DE-35")).toBe(true);
+    expect(cnpjValido("00.000.000/0001-92")).toBe(false);
+    expect(cnpjValido("11111111111111")).toBe(false);
+  });
+  it("filtros rejeitam entradas inválidas e aceitam campos vazios", () => {
+    expect(filtrosSchema.parse({ uf: "SP,RJ", q: "", valorMin: "" })).toMatchObject({ uf: ["SP", "RJ"], situacao: "abertas", pagina: 1 });
+    for (const f of [{ uf: "XX" }, { pagina: "0" }, { porPagina: "5000" }, { ordem: "id;drop" }]) expect(filtrosSchema.safeParse(f).success).toBe(false);
+  });
+  it("classifica prazo, valor, retificação e suspensão", () => {
+    const a = normalizarPncp(pncp(1), "/x").oportunidade;
+    expect(detectarMudancas(a, { ...a, encerramentoPropostas: a.encerramentoPropostas!.replace("Z", "+00:00") })).toEqual([]);
+    const tipos = detectarMudancas(a, { ...a, situacao: "suspensa", encerramentoPropostas: "2027-01-01T00:00:00Z", valorEstimado: 5, objeto: "novo" }).map((m) => m.tipo);
+    expect(tipos).toEqual(["suspensao", "prazo", "valor", "retificacao"]);
+  });
+  it("interpreta datas da fonte como horário de Brasília", () => {
+    expect(normalizarPncp(pncp(1, { dataEncerramentoProposta: "2026-06-10T09:00:00" }), "/x").oportunidade.encerramentoPropostas).toBe("2026-06-10T12:00:00.000Z");
+  });
+});

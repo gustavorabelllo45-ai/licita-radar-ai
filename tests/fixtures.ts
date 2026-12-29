@@ -5,7 +5,9 @@ import { criarPool, type Pool } from "@licita/db";
 import { URLS } from "./setup";
 
 // DADOS FICTÍCIOS. Imitam o formato das APIs; órgãos, CNPJs e valores não existem.
-export const emDias = (n: number) => new Date(Date.now() + n * 864e5 - 3 * 36e5).toISOString().slice(0, 19);
+// instante único por execução: recalcular a cada chamada mudaria as datas na virada do segundo e simularia uma alteração
+const AGORA = Date.now();
+export const emDias = (n: number) => new Date(AGORA + n * 864e5 - 3 * 36e5).toISOString().slice(0, 19);
 
 export const pncp = (seq: number, mudar: Record<string, unknown> = {}) => ({
   numeroControlePNCP: `00000000000191-1-${String(seq).padStart(6, "0")}/2026`, anoCompra: 2026, sequencialCompra: seq,

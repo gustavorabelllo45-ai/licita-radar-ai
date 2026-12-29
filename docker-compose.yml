@@ -9,6 +9,7 @@ x-worker: &worker
     DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD}
     REDIS_URL: redis://redis:6379
     COLLECT_UFS: ${COLLECT_UFS:-}
+    CONTRATOS_DIAS: ${CONTRATOS_DIAS:-365}
     IA_API_KEY: ${IA_API_KEY:-}
     IA_MODELO: ${IA_MODELO:-claude-opus-5-6}
     APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
@@ -47,6 +48,9 @@ services:
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0}
       WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
       WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      RESPONSAVEL_NOME: ${RESPONSAVEL_NOME:-}
+      RESPONSAVEL_CNPJ: ${RESPONSAVEL_CNPJ:-}
+      PRIVACIDADE_EMAIL: ${PRIVACIDADE_EMAIL:-}
     volumes: ["arquivos:/dados:ro"]
     ports: ["127.0.0.1:3000:3000"]
     depends_on: { migrate: { condition: service_completed_successfully } }

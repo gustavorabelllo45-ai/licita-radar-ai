@@ -1,0 +1,25 @@
+# Servidor único com HTTPS e backup diário. Passo a passo em docs/publicacao.md
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { DOMINIO: "${DOMINIO:?defina}" }
+    volumes: ["./infra/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [web]
+  web:
+    environment: { APP_ORIGIN: "https://${DOMINIO}", TRUSTED_PROXIES: "1" }
+  migrate:
+    environment: { APP_ORIGIN: "https://${DOMINIO}" }
+  worker:
+    environment: { APP_ORIGIN: "https://${DOMINIO}" }
+  db: { restart: unless-stopped }
+  redis: { restart: unless-stopped }
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { DATABASE_OWNER_URL: "postgres://postgres:${POSTGRES_PASSWORD}@db:5432/licita", BACKUP_DIR: /backups, BACKUP_DIAS: "${BACKUP_DIAS:-14}", ARQUIVOS_DIR: /dados }
+    volumes: ["./infra:/infra:ro", "./backups:/backups", "arquivos:/dados:ro"]
+    command: ["bash", "-c", "while true; do bash /infra/backup.sh || echo 'BACKUP FALHOU' >&2; sleep 86400; done"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+volumes: { caddy: {} }

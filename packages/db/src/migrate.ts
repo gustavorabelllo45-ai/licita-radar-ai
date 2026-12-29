@@ -45,6 +45,9 @@ if (process.argv[1] && /migrate\.(ts|js)$/.test(process.argv[1])) {
   const { DATABASE_OWNER_URL, DB_APP_PASSWORD, DB_WORKER_PASSWORD } = process.env;
   if (!DATABASE_OWNER_URL || !DB_APP_PASSWORD || !DB_WORKER_PASSWORD)
     throw new Error("Defina DATABASE_OWNER_URL, DB_APP_PASSWORD e DB_WORKER_PASSWORD");
+  // em produção (https), senha de exemplo ou curta não passa
+  if (process.env.APP_ORIGIN?.startsWith("https:") && [DB_APP_PASSWORD, DB_WORKER_PASSWORD].some((s) => s === "troque-esta-senha" || s.length < 20))
+    throw new Error("Em produção, DB_APP_PASSWORD e DB_WORKER_PASSWORD precisam ter ao menos 20 caracteres e não podem ser as do exemplo");
   const novas = await migrate(DATABASE_OWNER_URL, { app: DB_APP_PASSWORD, worker: DB_WORKER_PASSWORD });
   console.log(novas.length ? `Aplicadas: ${novas.join(", ")}` : "Banco já atualizado.");
 }

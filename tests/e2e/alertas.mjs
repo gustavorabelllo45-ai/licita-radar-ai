@@ -1,6 +1,6 @@
 // Alertas de ponta a ponta com caixa de correio e API da Meta LOCAIS. Nada sai para a internet.
 // Worker: SMTP_URL=smtp://127.0.0.1:2525 EMAIL_DE="Licita <alertas@licita.test>" WHATSAPP_TOKEN=x WHATSAPP_NUMERO_ID=1 WHATSAPP_API_URL=http://127.0.0.1:2526
-// Web: WHATSAPP_APP_SECRET=segredo-e2e WHATSAPP_VERIFY_TOKEN=verifica-e2e
+// Web: WHATSAPP_APP_SECRET=segredo-e2e WHATSAPP_VERIFY_TOKEN=verifica-e2e RESEND_WEBHOOK_SECRET=whsec_c2VncmVkby1lMmU=
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import http from "node:http";
@@ -38,5 +38,11 @@ try {
   await q.goto(troca); await q.fill("#senha", "curta"); await q.click("button.botao"); await q.getByText("Use ao menos 12").waitFor(); await q.fill("#senha", "nova-senha-longa-2"); await q.click("button.botao"); await q.getByText("Senha alterada").waitFor();
   await p.goto(`${base}/painel`); assert.match(p.url(), /entrar/); await q.goto(`${base}/entrar`); await q.goto(troca); await q.fill("#senha", "nova-senha-longa-3"); await q.click("button.botao"); await q.getByText("já foi usado").waitFor();
   await q.goto(`${base}/entrar`); await q.fill("#email", email); await q.fill("#senha", "nova-senha-longa-2"); await q.click("button.botao"); await q.waitForURL("**/painel"); ok("recuperação de senha: resposta igual para todos, uso único e sessões encerradas");
+  const aviso = JSON.stringify({ type: "email.bounced", created_at: new Date().toISOString(), data: { to: [email], bounce: { type: "Permanent", subType: "General", message: "x" } } }), hora = String(Math.floor(Date.now() / 1000));
+  const devolver = (s) => ctx.request.post(`${base}/api/v1/webhooks/resend`, { data: aviso, headers: { "content-type": "application/json", "svix-id": "msg_1", "svix-timestamp": hora, "svix-signature": `v1,${createHmac("sha256", s).update(`msg_1.${hora}.${aviso}`).digest("base64")}` } }).then((r) => r.status());
+  await q.goto(`${base}/alertas/preferencias`); assert.equal(await devolver("outro"), 401); await q.reload(); await q.getByText("Confirmado", { exact: true }).waitFor();
+  assert.equal(await devolver("segredo-e2e"), 200); await q.goto(`${base}/alertas`); await q.getByText("devolveu nossas mensagens").waitFor(); await q.getByRole("link", { name: "Resolver nas preferências" }).click(); await q.getByText("Devolvido", { exact: true }).waitFor(); if (dir) await q.screenshot({ path: `${dir}/email-devolvido.png` });
+  const antes = meus("/confirmar-email#t=").length; await q.getByRole("button", { name: "Enviar link de confirmação" }).click(); await esperar(() => meus("/confirmar-email#t=").length > antes, "novo link");
+  await q.goto(meus("/confirmar-email#t=").at(-1).texto.match(/http\S+\/confirmar-email#t=[\w-]+/)[0]); await q.getByRole("button", { name: "Confirmar" }).click(); await q.getByRole("heading", { name: "E-mail confirmado" }).waitFor(); await q.goto(`${base}/alertas`); assert.equal(await q.getByText("devolveu nossas mensagens").count(), 0); ok("devolução assinada para os alertas, avisa a pessoa e nova confirmação resolve");
   assert.deepEqual(erros, []);
 } finally { await b.close(); smtp.close(); meta.close(); }

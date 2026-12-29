@@ -19,6 +19,20 @@ Regras: nada sai fora do horário escolhido nem no fim de semana sem autorizaç�
 
 Só recebe quem confirmou o endereço. Todo alerta traz cancelamento com um clique.
 
+### Devoluções e spam (Resend)
+
+No painel do Resend, crie um webhook para `https://SEU-DOMINIO/api/v1/webhooks/resend` com os eventos `email.bounced`, `email.complained` e `email.suppressed`. Copie o segredo (`whsec_...`) para `RESEND_WEBHOOK_SECRET`. Sem ele, o endereço responde 404.
+
+| Aviso | O que o sistema faz |
+|---|---|
+| Devolução definitiva ou endereço bloqueado pelo Resend | Desfaz a confirmação do e-mail. Os alertas por e-mail param, e a pessoa vê o aviso em Alertas |
+| Devolução passageira (caixa cheia, servidor fora) | Nada: o Resend tenta de novo |
+| Marcado como spam | Desliga os alertas por e-mail e registra em `consents` |
+
+A pessoa volta a receber quando confirma o e-mail de novo. O Resend mantém o endereço bloqueado depois da devolução: se o link não chegar, remova-o da lista de bloqueio (Suppressions) no painel. Recusa imediata do SMTP não desfaz a confirmação, porque também pode ser erro de configuração do nosso domínio.
+
+Outro provedor exige uma rota própria, porque cada um tem seu formato.
+
 ## WhatsApp
 
 1. Na Meta, crie o app com WhatsApp, verifique a empresa e registre um número dedicado.

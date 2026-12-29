@@ -127,3 +127,5 @@ export const removerWhatsapp = (db: Db) => db.query("select app.whatsapp_remover
 export const pararWhatsapp = async (pool: Pool, quem: { telefone?: string; bsuid?: string; mensagem?: string }) => (await pool.query("select app.whatsapp_parar($1,$2,$3) n", [quem.telefone ?? null, quem.bsuid ?? null, quem.mensagem ?? null])).rows[0].n as number;
 export const statusWhatsapp = (pool: Pool, id: string, status: "entregue" | "lida" | "falha", erro: string | null, bsuid: string | null) => pool.query("select app.whatsapp_status($1,$2,$3,$4)", [id, status, erro, bsuid]);
 export const cancelarEmail = async (pool: Pool, token: string) => (await pool.query("select app.email_cancelar($1) r", [token])).rows[0].r as boolean;
+export const emailDevolvido = async (pool: Pool, a: { email: string; tipo: "devolucao" | "denuncia"; em: Date; mensagem: string | null }) => (await pool.query("select app.email_devolvido($1,$2,$3,$4) r", [a.email, a.tipo, a.em, a.mensagem])).rows[0].r as boolean;
+export const meuEmailDevolvido = async (db: Db) => (await db.query("select app.meu_email_devolvido() r")).rows[0].r as boolean;

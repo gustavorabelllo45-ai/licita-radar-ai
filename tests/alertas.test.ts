@@ -8,6 +8,7 @@ import { celular, decidirEnvio, descreverMudanca, perfilSchema, preferenciasSche
 import * as db from "@licita/db";
 import { Email, emailAlertas, EnvioErro, parametro, WhatsApp } from "@licita/notify";
 import { normalizarPncp } from "@licita/sources";
+import { assinaturaValida, lerEvento } from "../apps/web/src/lib/resend";
 import { avisarFontesParadas, enviarMensagem, varrerAlertas, type ContextoAlertas } from "../apps/worker/src/alertas";
 import { dono, emDias, limparBanco, pncp, poolApp, poolWorker } from "./fixtures";
 
@@ -40,6 +41,24 @@ describe("regras de envio", () => {
   it("descreve a mudança em português", () => {
     expect(descreverMudanca({ valorEstimado: { de: 10, para: 20 } })[0]).toMatch(/^Valor estimado: de R\$\s10,00 para R\$\s20,00$/);
     expect(descreverMudanca({ encerramentoPropostas: { de: null, para: "2026-12-29T12:00:00Z" } })[0]).toBe("Encerramento: 29/12/2026, 09:00");
+  });
+});
+
+describe("webhook do Resend", () => {
+  // vetor público da especificação Svix/Standard Webhooks
+  const segredo = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw", corpo = '{"test": 2432232314}', hora = 1614265330;
+  const h = (x: Record<string, string> = {}) => new Headers({ "svix-id": "msg_p5jXN8AQM9LWM0D4loKWxJek", "svix-timestamp": String(hora), "svix-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=", ...x });
+  it("aceita a assinatura certa e recusa corpo, segredo ou horário diferentes", () => {
+    const ok = (c = corpo, s = segredo, x = h(), t = hora) => assinaturaValida(s, x, c, t * 1000);
+    expect(ok()).toBe(true); expect(ok(corpo, segredo, h({ "svix-signature": `v1,errada ${h().get("svix-signature")}` }))).toBe(true);
+    expect(ok(corpo + " ")).toBe(false); expect(ok(corpo, "whsec_AAAA")).toBe(false); expect(ok(corpo, "whsec_")).toBe(false);
+    expect(ok(corpo, segredo, h(), hora + 301)).toBe(false); expect(ok(corpo, segredo, new Headers())).toBe(false);
+  });
+  it("só o definitivo conta", () => {
+    const e = (type: string, bounce?: string) => lerEvento({ type, created_at: "2026-12-29T12:00:00Z", data: { to: ["a@b.c"], ...(bounce ? { bounce: { type: bounce } } : {}) } })?.tipo ?? null;
+    expect([e("email.bounced", "Permanent"), e("email.suppressed"), e("email.complained")]).toEqual(["devolucao", "devolucao", "denuncia"]);
+    expect([e("email.bounced", "Transient"), e("email.bounced", "Undetermined"), e("email.bounced"), e("email.delivered")]).toEqual([null, null, null, null]);
+    expect(lerEvento(null as never)).toBeNull(); expect(lerEvento({ type: "email.suppressed", created_at: "x", data: { to: ["a"] } })).toBeNull();
   });
 });
 
@@ -163,6 +182,28 @@ describe("ciclo completo com SMTP e API da Meta locais", () => {
     await Promise.all([1, 2, 3, 4].map(() => varrerAlertas(ctx, meioDia)));
     expect(emails).toHaveLength(1);
     expect((await alertas()).total).toBe(5);
+  });
+  it("devolução definitiva para os alertas até nova confirmação; aviso antigo não conta", async () => {
+    await coletar(1); await salvar({ frequencia: "imediato" }); await varrerAlertas(ctx, meioDia); expect(emails).toHaveLength(1);
+    const envio = async () => (await owner.query("select status, provider_id from deliveries order by criado_em limit 1")).rows[0], avisar = (em: Date, email = "A@teste.invalid") => envio().then((e) => db.emailDevolvido(app, { email, tipo: "devolucao", em, mensagem: e.provider_id }));
+    const devolvido = () => eu(a, (c) => db.meuEmailDevolvido(c));
+    expect(await avisar(new Date(Date.now() - 36e5))).toBe(true); expect(await devolvido()).toBe(false);
+    expect(await avisar(new Date(), "ninguem@teste.invalid")).toBe(false);
+    await avisar(new Date()); await avisar(new Date());
+    expect(await devolvido()).toBe(true); expect((await envio()).status).toBe("falha"); expect(await eu(b, (c) => db.meuEmailDevolvido(c))).toBe(false);
+    await coletar(2); expect(await varrerAlertas(ctx, meioDia)).toMatchObject({ criados: 1, enviados: 0 });
+    expect((await app.query("select * from app.auth_token_criar('a@teste.invalid','email',$1,60)", [hash("t")])).rowCount).toBe(1);
+    expect((await app.query("select app.auth_confirmar_email($1) r", [hash("t")])).rows[0].r).toBe(true);
+    expect(await devolvido()).toBe(false);
+    await coletar(3); expect((await varrerAlertas(ctx, meioDia)).enviados).toBe(1);
+  });
+  it("denúncia de spam desliga só o e-mail, uma vez, com registro; o worker não pode avisar", async () => {
+    const d = { email: "a@teste.invalid", tipo: "denuncia" as const, em: new Date(Date.now() + 1000), mensagem: null };
+    await db.emailDevolvido(app, d); await db.emailDevolvido(app, d);
+    expect((await eu(a, (c) => db.lerPreferencias(c))).prefs.email).toBe(false); expect((await eu(b, (c) => db.lerPreferencias(c))).prefs.email).toBe(true);
+    expect((await owner.query("select acao, origem from consents where canal='email'")).rows).toEqual([{ acao: "revogado", origem: "denúncia de spam" }]);
+    await coletar(1); expect(await varrerAlertas(ctx, meioDia)).toMatchObject({ criados: 1, enviados: 0 });
+    await expect(db.emailDevolvido(worker, d)).rejects.toThrow(/permission denied/);
   });
   it("falha passageira do e-mail é repetida depois; recusa definitiva não", async () => {
     await coletar(1); recusarSmtp = 451;

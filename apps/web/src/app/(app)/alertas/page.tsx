@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { descreverMudanca, TIPOS_ALERTA, type TipoAlerta } from "@licita/core";
-import { lerAlertas } from "@licita/db";
+import { lerAlertas, meuEmailDevolvido } from "@licita/db";
 import { LerTodos } from "@/components/alertas";
 import { Nota } from "@/components/oportunidade";
 import { SeloAlerta } from "@/components/selo-alerta";
@@ -12,11 +12,12 @@ const POR_PAGINA = 30;
 export default async function Pagina({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const s = await exigirSessao(), q = await searchParams;
   const tipo = typeof q.tipo === "string" && q.tipo in TIPOS_ALERTA ? q.tipo as TipoAlerta : undefined, naoLidos = q.naoLidos === "true", pagina = Math.min(1000, Math.max(1, Number.parseInt(String(q.pagina ?? 1), 10) || 1));
-  const { total, itens } = await comSessao(s, (db) => lerAlertas(db, s.limites.score, { tipo, naoLidos, pagina, porPagina: POR_PAGINA }));
+  const [{ total, itens }, devolvido] = await comSessao(s, async (db) => [await lerAlertas(db, s.limites.score, { tipo, naoLidos, pagina, porPagina: POR_PAGINA }), await meuEmailDevolvido(db)] as const);
   const url = (m: { tipo?: string; naoLidos?: boolean; pagina?: number }) => { const x = { tipo, naoLidos, ...m }, u = new URLSearchParams(); if (x.tipo) u.set("tipo", x.tipo); if (x.naoLidos) u.set("naoLidos", "true"); if (x.pagina && x.pagina > 1) u.set("pagina", String(x.pagina)); return `/alertas${u.size ? `?${u}` : ""}`; };
   const filtro = (t: string, h: string, a: boolean) => <Link key={t} href={h} aria-current={a ? "true" : undefined} className={`whitespace-nowrap rounded-md border px-3 py-1.5 text-sm font-medium ${a ? "border-marca bg-marca text-white" : "border-linha bg-papel hover:bg-fundo"}`}>{t}</Link>;
   return <div className="space-y-6">
     <div className="flex flex-wrap items-center justify-between gap-3"><h1>Alertas</h1><div className="flex flex-wrap items-start gap-2">{itens.some((i) => !i.lida_em) && <LerTodos />}<Link className="botao-2" href="/alertas/preferencias">Preferências</Link></div></div>
+    {devolvido && <p role="alert" className="rounded-md bg-alerta-claro px-3 py-2 text-sm text-alerta">Seu e-mail devolveu nossas mensagens, e os alertas por e-mail estão parados. <Link className="link" href="/alertas/preferencias">Resolver nas preferências</Link></p>}
     <nav aria-label="Filtrar alertas" className="flex gap-2 overflow-x-auto pb-1">{filtro("Todos", url({ tipo: undefined, naoLidos: false }), !tipo && !naoLidos)}{filtro("Não lidos", url({ naoLidos: !naoLidos }), naoLidos)}{(Object.entries(TIPOS_ALERTA) as [TipoAlerta, string][]).map(([k, t]) => filtro(t, url({ tipo: tipo === k ? undefined : k }), tipo === k))}</nav>
     <section className="cartao" aria-label="Alertas">{itens.length ? <ul className="divide-y divide-linha">{itens.map((a) => { const r = restante(a.encerramento_propostas); return <li key={a.id} className={`relative flex gap-4 px-4 py-4 hover:bg-[#f8faf9] ${a.lida_em ? "" : "bg-[#f7fbf9]"}`}>
       <Nota score={a.score} classe={a.classificacao} />

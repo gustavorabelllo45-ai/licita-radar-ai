@@ -22,7 +22,7 @@ const bloco = (t: string, d: string, filhos: React.ReactNode) => <section classN
 const horas = (de: number, ate: number) => Array.from({ length: ate - de + 1 }, (_, i) => de + i);
 type Zap = { telefone: string; confirmado: boolean; aguardando: boolean } | null;
 
-export function FormAlertas({ inicial, email, whatsapp, canais, demo, planoWhatsapp, comScore }: { inicial: Preferencias; email: { endereco: string; confirmado: boolean }; whatsapp: Zap; canais: { email: boolean; whatsapp: boolean }; demo: boolean; planoWhatsapp: boolean; comScore: boolean }) {
+export function FormAlertas({ inicial, email, whatsapp, canais, demo, planoWhatsapp, comScore }: { inicial: Preferencias; email: { endereco: string; confirmado: boolean; devolvido: boolean }; whatsapp: Zap; canais: { email: boolean; whatsapp: boolean }; demo: boolean; planoWhatsapp: boolean; comScore: boolean }) {
   const [p, setP] = useState(inicial), [erro, setErro] = useState<ErroForm | null>(null), [estado, setEstado] = useState<"" | "salvando" | "salvo">("");
   const muda = (x: Partial<Preferencias>) => { setP({ ...p, ...x }); setEstado(""); };
   const alterna = <T,>(l: T[], v: T) => l.includes(v) ? l.filter((x) => x !== v) : [...l, v];
@@ -54,9 +54,10 @@ export function FormAlertas({ inicial, email, whatsapp, canais, demo, planoWhats
 }
 
 const Situacao = ({ ok, t }: { ok: boolean; t: string }) => <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${ok ? "bg-marca-clara text-marca-escura" : "bg-alerta-claro text-alerta"}`}>{t}</span>;
-function ContatoEmail({ endereco, confirmado, disponivel, demo }: { endereco: string; confirmado: boolean; disponivel: boolean; demo: boolean }) {
+function ContatoEmail({ endereco, confirmado, devolvido, disponivel, demo }: { endereco: string; confirmado: boolean; devolvido: boolean; disponivel: boolean; demo: boolean }) {
   const [m, setM] = useState<{ t: string; erro?: boolean } | null>(null);
-  return <div><p className="flex flex-wrap items-center gap-2"><span className="font-medium">E-mail</span><span className="break-all">{endereco}</span><Situacao ok={confirmado} t={confirmado ? "Confirmado" : "Não confirmado"} /></p>
+  return <div><p className="flex flex-wrap items-center gap-2"><span className="font-medium">E-mail</span><span className="break-all">{endereco}</span><Situacao ok={confirmado} t={confirmado ? "Confirmado" : devolvido ? "Devolvido" : "Não confirmado"} /></p>
+    {devolvido && <p className="mt-1 text-sm text-critico">Este endereço devolveu nossas mensagens, então paramos de enviar alertas para ele. Confira se a caixa existe e peça um novo link. Se o link não chegar, fale com o suporte.</p>}
     {!confirmado && !demo && (disponivel ? <button type="button" className="botao-2 mt-2" onClick={() => api("/api/v1/auth/reenviar-confirmacao", "POST").then(() => setM({ t: "Enviamos o link. Confira também a caixa de spam." }), (e: Error) => setM({ t: e.message, erro: true }))}>Enviar link de confirmação</button> : <p className="mt-1 text-sm text-suave">O envio de e-mails ainda não foi configurado nesta instalação.</p>)}
     <p role="status" className={`mt-1 text-sm ${m?.erro ? "text-critico" : "text-suave"}`}>{m?.t}</p></div>;
 }

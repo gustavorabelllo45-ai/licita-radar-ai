@@ -22,9 +22,10 @@ Atualizado em 29/12/2026.
 
 ## Verificado localmente
 
-- `npm test`: 160 de 160. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 7 de 7, `tests/e2e/comercial.mjs` 10 de 10, `tests/e2e/inteligencia.mjs` 9 de 9 e `tests/e2e/privacidade.mjs` 9 de 9.
+- `npm test`: 164 de 164. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 8 de 8, `tests/e2e/comercial.mjs` 10 de 10, `tests/e2e/inteligencia.mjs` 9 de 9 e `tests/e2e/privacidade.mjs` 9 de 9.
 - Limites de usuários e de cartões testados com pedidos simultâneos; administração recusada pelo banco a quem não é administrador.
-- Alertas de ponta a ponta com servidor SMTP e API da Meta **locais**: confirmação de e-mail, código do WhatsApp, webhook assinado, SAIR, cancelamento com um clique e troca de senha.
+- Alertas de ponta a ponta com servidor SMTP e API da Meta **locais**: confirmação de e-mail, código do WhatsApp, webhook assinado, SAIR, cancelamento com um clique, e-mail devolvido e troca de senha. A assinatura do Resend confere com o vetor público do padrão Svix.
+- `www` redireciona para o domínio principal, testado no Caddy com certificado local.
 - Alertas de prazo gerados sobre licitações **reais** de São Paulo (26 e 11 em duas contas de teste) e entregues na caixa de correio local. Também surgiram, com dados reais, 5 alertas de nova oportunidade e 1 de valor alterado; alerta de suspensão só foi visto em teste.
 - Primeiras mudanças reais detectadas no PNCP (29/12/2026, pregões de SP): 5 suspensões, 1 revogação, 1 retomada, 5 de prazo e 7 de valor. Uma suspensão e a revogação foram conferidas na fonte.
 - Pedido de análise pela tela, fila, worker e resultado, com editais reais e um servidor de IA **simulado**: a citação verdadeira apontou a página certa e a inventada foi descartada. Os resultados simulados foram apagados.
@@ -46,7 +47,7 @@ Atualizado em 29/12/2026.
 ## Ainda não verificado
 
 - **Qualidade da análise por IA.** Nenhuma chamada ao modelo real foi feita. Antes de vender, comparar o resultado com a leitura humana de 10 a 20 editais e então escolher o modelo.
-- **Entrega real de e-mail e WhatsApp.** O formato segue a documentação da Meta, mas parte dela não pôde ser aberta neste ambiente; conferir no primeiro envio.
+- **Entrega real de e-mail e WhatsApp, e avisos reais de devolução do Resend.** O formato segue a documentação da Meta, mas parte dela não pôde ser aberta neste ambiente; conferir no primeiro envio.
 - Imagem Docker do worker com Poppler e Tesseract: o ambiente de desenvolvimento não alcança o repositório Debian.
 - Troca real de arquivo de edital: coberta por teste, ainda não observada na fonte.
 - Carga nacional completa. Só São Paulo foi coletado; estimativa de várias horas na primeira carga, pelo tempo de resposta do PNCP (cerca de 8 s por página de 50).

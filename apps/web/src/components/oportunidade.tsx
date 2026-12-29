@@ -9,7 +9,7 @@ export function Nota({ score, classe, grande }: { score: number | null; classe: 
 }
 export const Selo = ({ tipo }: { tipo: string }) => {
   const ruim = ["suspensao", "revogacao", "anulacao", "exclusao"].includes(tipo);
-  return <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${ruim ? "bg-critico-claro text-critico" : "bg-alerta-claro text-alerta"}`}>{MUDANCAS[tipo] ?? tipo}</span>;
+  return <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${ruim ? "bg-critico-claro text-critico" : "bg-alerta-claro text-alerta"}`}>{MUDANCAS[tipo as keyof typeof MUDANCAS] ?? tipo}</span>;
 };
 export function Linha({ o }: { o: ResumoOportunidade }) {
   const r = restante(o.encerramento_propostas);

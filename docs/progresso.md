@@ -7,7 +7,7 @@ Atualizado em 29/12/2026.
 | 1. Fundamentação | Concluída |
 | 2. Radar funcional | Concluída, com as limitações abaixo |
 | 3. Inteligência | Perfil, nota, leitura, OCR e versões prontos. Análise por IA implementada, **ainda não testada com o modelo real** (falta a chave) |
-| 4. Automação | Parcial: coleta contínua e detecção de mudanças prontas; WhatsApp, e-mail e alertas não iniciados |
+| 4. Automação | Alertas, preferências, e-mail, WhatsApp, consentimento e recuperação de senha prontos. **Nenhuma mensagem saiu por provedor real** (faltam SMTP e conta da Meta) |
 | 5. Comercialização | Parcial: isolamento por empresa pronto; limites de plano, CRM, administração e cobrança não iniciados |
 
 ## Verificado com as APIs reais
@@ -20,7 +20,8 @@ Atualizado em 29/12/2026.
 
 ## Verificado localmente
 
-- `npm test`: 89 de 89. Navegador (`tests/e2e/fluxo.mjs`): 13 de 13.
+- `npm test`: 118 de 118. Navegador: `tests/e2e/fluxo.mjs` 14 de 14 e `tests/e2e/alertas.mjs`.
+- Alertas de ponta a ponta com servidor SMTP e API da Meta **locais**: confirmação de e-mail, código do WhatsApp, webhook assinado, SAIR, cancelamento com um clique e troca de senha.
 - Pedido de análise pela tela, fila, worker e resultado, com editais reais e um servidor de IA **simulado**: a citação verdadeira apontou a página certa e a inventada foi descartada. Os resultados simulados foram apagados.
 - Imagens Docker construídas e `docker compose` no ar (migração, web, worker, Postgres, Redis). O build usou uma variante temporária do Dockerfile com o certificado do proxy do ambiente de desenvolvimento.
 
@@ -35,6 +36,7 @@ Atualizado em 29/12/2026.
 ## Ainda não verificado
 
 - **Qualidade da análise por IA.** Nenhuma chamada ao modelo real foi feita. Antes de vender, comparar o resultado com a leitura humana de 10 a 20 editais e então escolher o modelo.
+- **Entrega real de e-mail e WhatsApp.** O formato segue a documentação da Meta, mas parte dela não pôde ser aberta neste ambiente; conferir no primeiro envio.
 - Imagem Docker do worker com Poppler e Tesseract: o ambiente de desenvolvimento não alcança o repositório Debian.
 - Troca real de arquivo ou retificação publicada: coberta por teste, ainda não observada na fonte.
 - Carga nacional completa. Só São Paulo foi coletado; estimativa de várias horas na primeira carga, pelo tempo de resposta do PNCP (cerca de 8 s por página de 50).
@@ -48,5 +50,7 @@ Atualizado em 29/12/2026.
 - Detectar troca de arquivo exige baixar de novo, uma vez por dia, cada documento das licitações compatíveis.
 - O critério de serviços lê o texto do objeto, não o edital. Objetos vagos ou com vocabulário fora das equivalências podem ser subavaliados (ex.: "transporte e guarda de fitas de backup"). Palavras-chave no perfil contornam.
 - As equivalências cobrem só logística. Outros segmentos dependem das palavras-chave.
-- Sem recuperação de senha, verificação de e-mail e convite de usuários.
+- Sem convite de usuários: cada empresa tem um usuário até a Fase 5.
+- Quem confirma o e-mail ou o WhatsApp recebe só alertas criados a partir dali.
+- A varredura percorre as pessoas uma a uma a cada 5 minutos. Serve para centenas de clientes; medir antes de milhares.
 - Sem filtro por CNAE: as fontes não informam CNAE por licitação.

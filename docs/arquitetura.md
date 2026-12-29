@@ -24,7 +24,7 @@ flowchart LR
 ## Decisões
 
 1. **Licitações compartilhadas, clientes isolados.** Cada licitação é coletada uma vez para todos. O custo de coleta não cresce com o número de clientes.
-2. **Autenticação própria em Postgres, compatível com Supabase.** O Supabase entra como Postgres gerenciado. O tenant vem de `app.tenant_id`, fixado por transação. Evita depender de um fornecedor e permite testar o isolamento localmente. Falta: recuperação de senha e verificação de e-mail (Fase 4, dependem de envio de e-mail).
+2. **Autenticação própria em Postgres, compatível com Supabase.** O Supabase entra como Postgres gerenciado. O tenant vem de `app.tenant_id`, fixado por transação. Evita depender de um fornecedor e permite testar o isolamento localmente. Recuperação de senha e confirmação de e-mail usam token de uso único, guardado só em hash.
 3. **Três papéis no banco.** Dono (só migração), `licita_app` (sempre sob RLS, sem acesso a senhas ou sessões) e `licita_worker` (sem acesso a usuários).
 4. **Demo separado de real no banco.** Uma política RLS e uma restrição `CHECK` impedem a mistura.
 5. **PDF e OCR sem serviço Python.** Poppler e Tesseract são chamados pelo worker como processos isolados, com tempo limite e sem acesso às credenciais. **n8n** e **MCP** não são necessários ao funcionamento; o MCP pode ser acrescentado sobre a API.
@@ -33,7 +33,8 @@ flowchart LR
 
 - **Públicas:** `opportunities`, `opportunity_sources` (conteúdo original e datas de coleta), `opportunity_changes`, `opportunity_documents`, `opportunity_items`, `collection_runs`, `collection_cursors`.
 - **Do cliente (RLS):** `tenants`, `memberships`, `company_profiles`, `opportunity_matches`, `audit_logs`. `users` e `sessions` só são acessíveis por funções específicas.
-- **Previstas:** Fase 4: `notification_preferences`, `notifications`, `consents`. Fase 5: `crm_cards`, `crm_comments`, `crm_tasks`, `usage_counters`, `subscriptions`.
+- **Da pessoa (RLS por empresa e usuário):** `notifications`, `notification_preferences`, `deliveries`, `user_whatsapp`. `consents` e `auth_tokens` só por funções.
+- **Previstas:** Fase 5: `crm_cards`, `crm_comments`, `crm_tasks`, `usage_counters`, `subscriptions`.
 
 ## Coleta
 

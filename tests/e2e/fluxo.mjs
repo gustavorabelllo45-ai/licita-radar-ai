@@ -27,6 +27,7 @@ await p.locator("#analise summary").first().click(); await p.locator("#analise b
 assert.equal((await ctx.request.post(`${base}/api/v1/oportunidades/${comAnalise}/analise`, { headers: { origin: base } })).status() >= 400, true);
 const versao = (await (await ctx.request.get(`${base}/api/v1/oportunidades/${comAnalise}`)).json()).documentos[0].versoes[0].id, copia = await ctx.request.get(`${base}/api/v1/documentos/${versao}`);
 assert.match(copia.headers()["content-disposition"], /^attachment/); assert.match(await copia.text(), /DOCUMENTO FICTÍCIO/); await p.goto(volta); ok("cópia do documento baixa como anexo");
+await p.goto(`${base}/alertas`); await p.getByRole("heading", { name: "Alertas" }).waitFor(); assert.ok(await p.locator("section[aria-label=Alertas] li").count() > 0); await foto("alertas"); await p.goto(`${base}/alertas/preferencias`); await p.getByText("não envia mensagens").waitFor(); await foto("alertas-preferencias"); await p.goto(volta); ok("alertas na tela e envio bloqueado na conta demo");
 const id = p.url().split("/").at(-1), nota = async () => (await (await ctx.request.get(`${base}/api/v1/oportunidades/${id}`)).json()).score, antes = await nota();
 await p.goto(`${base}/perfil`); await foto("perfil");
 await p.fill("#cnpj", "123"); await p.click("button:text('Salvar perfil')"); await p.getByText("CNPJ inválido").waitFor(); await p.fill("#cnpj", ""); ok("perfil valida CNPJ");
@@ -35,7 +36,7 @@ let depois = antes; for (let i = 0; i < 40 && depois === antes; i++) { await p.w
 await p.fill("#valorMinimo", minimo); await p.click("button:text('Salvar perfil')"); await p.waitForTimeout(500);
 await p.goto(`${base}/fontes`); await foto("fontes");
 await p.setViewportSize({ width: 390, height: 844 });
-for (const r of ["painel", "oportunidades", `oportunidades/${id}`, `oportunidades/${comAnalise}`, "perfil", "fontes"]) { await p.goto(`${base}/${r}`); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `estouro em ${r}`); if (r === "painel" || r === "oportunidades") await foto(`${r}-celular`, false); } ok("sem rolagem lateral no celular");
+for (const r of ["painel", "oportunidades", `oportunidades/${id}`, `oportunidades/${comAnalise}`, "alertas", "alertas/preferencias", "perfil", "fontes"]) { await p.goto(`${base}/${r}`); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `estouro em ${r}`); if (r === "painel" || r === "oportunidades") await foto(`${r}-celular`, false); } ok("sem rolagem lateral no celular");
 await p.locator("button:text('Sair'):visible").click(); await p.waitForURL("**/entrar");
 await p.goto(`${base}/cadastro`); await p.fill("#nome", "Teste"); await p.fill("#empresa", "Empresa E2E"); await p.fill("#email", `e2e-${Date.now()}@teste.invalid`); await p.fill("#senha", "senha-bem-longa-1"); await p.check("[name=termos]"); await p.click("button.botao"); await p.waitForURL("**/perfil");
 const r = await (await ctx.request.get(`${base}/api/v1/oportunidades?situacao=todas&porPagina=100`)).json(); assert.ok(r.itens.every((i) => !i.is_demo)); assert.equal((await ctx.request.get(`${base}/api/v1/oportunidades/${id}`)).status(), 404); assert.equal((await ctx.request.get(`${base}/api/v1/documentos/${versao}`)).status(), 404); ok("conta real não enxerga dados fictícios");

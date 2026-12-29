@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { lerPerfil, painel } from "@licita/db";
+import { lerAlertas, lerPerfil, painel } from "@licita/db";
 import { Barras, Evolucao, MapaUf } from "@/components/graficos";
+import { SeloAlerta } from "@/components/selo-alerta";
 import { Linha, Selo } from "@/components/oportunidade";
 import { brlCurto, dataHora, numero } from "@/lib/format";
 import { comSessao, exigirSessao } from "@/lib/server";
@@ -8,7 +9,7 @@ export const metadata = { title: "Painel" };
 
 export default async function Painel() {
   const s = await exigirSessao();
-  const { p, perfil } = await comSessao(s, async (db) => ({ p: await painel(db, s.limites.score), perfil: await lerPerfil(db, s.tenant_id) }));
+  const { p, perfil, alertas } = await comSessao(s, async (db) => ({ p: await painel(db, s.limites.score), perfil: await lerPerfil(db, s.tenant_id), alertas: (await lerAlertas(db, s.limites.score, { naoLidos: true, pagina: 1, porPagina: 5 })).itens }));
   const k = p.kpis;
   const semPerfil = !perfil.dados.servicos?.length && !perfil.dados.palavrasChave?.length;
   const kpis = [
@@ -29,9 +30,12 @@ export default async function Painel() {
       <section className="cartao"><div className="flex items-center justify-between border-b border-linha px-4 py-3"><h2>Melhores oportunidades abertas</h2><Link className="link text-sm" href="/oportunidades">Ver todas</Link></div>
         {p.destaques.length ? <ul className="divide-y divide-linha">{p.destaques.map((o) => <Linha key={o.id} o={o} />)}</ul>
           : <p className="p-4 text-suave">{s.limites.score ? "Nenhuma oportunidade avaliada ainda. As notas aparecem depois da primeira coleta e do perfil preenchido." : "As notas de compatibilidade fazem parte do plano Pro."}</p>}</section>
+      <div className="space-y-6"><section className="cartao"><div className="flex items-center justify-between border-b border-linha px-4 py-3"><h2>Alertas não lidos</h2><Link className="link text-sm" href="/alertas">Ver todos</Link></div>
+        {alertas.length ? <ul className="divide-y divide-linha">{alertas.map((a) => <li key={a.id} className="relative px-4 py-3 hover:bg-[#f8faf9]"><div className="flex items-center justify-between gap-2"><SeloAlerta a={a} /><span className="text-xs text-suave">{dataHora(a.criado_em)}</span></div>
+          <Link href={`/oportunidades/${a.opportunity_id}`} className="mt-1 line-clamp-2 text-sm after:absolute after:inset-0">{a.objeto}</Link></li>)}</ul> : <p className="p-4 text-suave">Nenhum alerta novo.</p>}</section>
       <section className="cartao"><h2 className="border-b border-linha px-4 py-3">Alterações recentes</h2>
         {p.mudancas.length ? <ul className="divide-y divide-linha">{p.mudancas.map((m, i) => <li key={i} className="relative px-4 py-3 hover:bg-[#f8faf9]"><div className="flex items-center justify-between gap-2"><Selo tipo={m.tipo} /><span className="text-xs text-suave">{dataHora(m.detectado_em)}</span></div>
-          <Link href={`/oportunidades/${m.id}`} className="mt-1 line-clamp-2 text-sm after:absolute after:inset-0">{m.objeto}</Link></li>)}</ul> : <p className="p-4 text-suave">Nenhuma retificação, suspensão ou mudança de prazo detectada.</p>}</section>
+          <Link href={`/oportunidades/${m.id}`} className="mt-1 line-clamp-2 text-sm after:absolute after:inset-0">{m.objeto}</Link></li>)}</ul> : <p className="p-4 text-suave">Nenhuma retificação, suspensão ou mudança de prazo detectada.</p>}</section></div>
     </div>
     <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-[minmax(0,3fr)_minmax(0,2.5fr)_minmax(0,2.5fr)]">
       <section className="cartao p-4 xl:row-span-2"><h2 className="mb-4">Abertas por estado</h2><MapaUf dados={p.porUf} /></section>

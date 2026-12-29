@@ -10,7 +10,7 @@ Estimativas para planejamento. Preços de hospedagem são ordem de grandeza e **
 | E-mail | US$ 0 | US$ 20 |
 | **Infraestrutura por mês** | **US$ 35–60** | **US$ 120–250** |
 
-WhatsApp é cobrado por mensagem pela Meta; consultar a tabela vigente antes de definir o preço do plano.
+WhatsApp é cobrado por mensagem entregue. Fontes de terceiros que citam a tabela da Meta de 1º/10/2026 indicam, para o Brasil, R$ 0,035 em utilidade e autenticação e R$ 0,32 em marketing (não conferido na tabela oficial). Com o teto padrão de 5 por dia e 22 dias úteis, o máximo por pessoa seria cerca de R$ 4 por mês em utilidade ou R$ 35 em marketing. A categoria é decidida pela Meta ao aprovar o modelo, então confirme antes de definir o preço do plano.
 
 ## Análise de edital por IA
 

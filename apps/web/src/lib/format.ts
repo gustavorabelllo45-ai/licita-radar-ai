@@ -13,7 +13,5 @@ export function restante(v: Date | null) {
   return { texto: `${d} ${d === 1 ? "dia restante" : "dias restantes"}`, urgente: d < 5 };
 }
 export const CLASSES: Record<string, string> = { alta: "Alta compatibilidade", boa: "Boa oportunidade", analisar: "Necessita análise", baixa: "Baixa compatibilidade" };
-export const MUDANCAS: Record<string, string> = {
-  retificacao: "Retificação", prazo: "Prazo alterado", valor: "Valor alterado", suspensao: "Suspensa", revogacao: "Revogada", anulacao: "Anulada", exclusao: "Excluída", reativacao: "Retomada", documento: "Novo documento", documento_alterado: "Documento alterado",
-};
+export { MUDANCAS } from "@licita/core";
 export const FONTES: Record<string, string> = { PNCP: "PNCP", COMPRAS_GOV: "Compras.gov.br", DEMO: "Dados fictícios" };

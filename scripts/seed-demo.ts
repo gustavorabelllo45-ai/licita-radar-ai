@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import pg from "pg";
 import { perfilSchema, type Oportunidade, type RegistroColetado } from "@licita/core";
 import { criarExemplos } from "./exemplo-analise";
-import { cadastrar, criarPool, ingerir, recalcular } from "@licita/db";
+import { destinatarios, gerarAlertas, cadastrar, criarPool, ingerir, recalcular } from "@licita/db";
 
 const { DATABASE_OWNER_URL, DATABASE_URL, DATABASE_WORKER_URL } = process.env;
 if (!DATABASE_OWNER_URL || !DATABASE_URL || !DATABASE_WORKER_URL) throw new Error("Defina DATABASE_OWNER_URL, DATABASE_URL e DATABASE_WORKER_URL");
@@ -29,11 +29,18 @@ function ficticia(i: number): RegistroColetado {
     atualizadoNaFonte: iso(-2), linkOficial: null, linkSistemaOrigem: null };
   return { fonte: "DEMO", externalId: `DEMO-${i}`, endpoint: "scripts/seed-demo.ts", payload: { ficticio: true, ...o }, oportunidade: o };
 }
+/** Alertas sobre as licitações fictícias, só na tela: a conta demo nunca envia mensagens. */
+async function criarAlertas(tenant: string) {
+  await owner.query("update notification_preferences set alertas_desde = now() - interval '30 days' where tenant_id=$1", [tenant]);
+  let n = 0;
+  for (const d of await destinatarios(worker)) if (d.tenant_id === tenant && d.is_demo) n += await gerarAlertas(worker, d);
+  return n;
+}
 try {
   const arquivos = process.env.ARQUIVOS_DIR ?? "data/arquivos";
   const existente = (await owner.query("select t.id from users u join memberships m on m.user_id=u.id join tenants t on t.id=m.tenant_id where lower(u.email)=lower($1) and t.is_demo", [email])).rows[0];
   if (!existente && (await owner.query("select 1 from users where lower(email)=lower($1)", [email])).rowCount) throw new Error(`A conta ${email} já existe e não é de demonstração; nada foi alterado.`);
-  if (existente) console.log(`A conta já existe. Análises fictícias acrescentadas: ${await criarExemplos(owner, worker, existente.id, arquivos)}.`);
+  if (existente) console.log(`A conta já existe. Análises fictícias acrescentadas: ${await criarExemplos(owner, worker, existente.id, arquivos)}. Alertas fictícios: ${await criarAlertas(existente.id)}.`);
   else {
   const c = (await cadastrar(app, { email, senha, nome: "Usuário de demonstração", empresa: "Cadência Logística (demo)" }))!;
   // Só segmentos de interesse e SP. CNAE, certidões, capacidade e valores ficam vazios até a empresa informar.
@@ -49,6 +56,7 @@ try {
   }
   await recalcular(worker, { tenantId: c.tenantId });
   await criarExemplos(owner, worker, c.tenantId, arquivos);
+  await criarAlertas(c.tenantId);
   console.log(`Conta de demonstração criada.\n  E-mail: ${email}\n  Senha:  ${process.env.DEMO_SENHA ? "(a de DEMO_SENHA)" : senha}`);
   }
 } finally { await Promise.all([owner.end(), app.end(), worker.end()]); }

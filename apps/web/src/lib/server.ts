@@ -1,10 +1,11 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { Queue } from "bullmq";
 import { Redis } from "ioredis";
-import { comTenant, criarPool, DIAS_SESSAO, lerSessao, type Sessao } from "@licita/db";
+import { comTenant, criarPool, criarToken, DIAS_SESSAO, lerSessao, type Sessao } from "@licita/db";
 import { z } from "zod";
 
 function criar() {
@@ -17,7 +18,10 @@ function criar() {
   scores.on("error", () => {});
   const analises = new Queue("analises", { connection: scores.opts.connection, defaultJobOptions: { attempts: 3, backoff: { type: "exponential", delay: 60_000 }, removeOnComplete: 500, removeOnFail: 1000 } });
   analises.on("error", () => {});
-  return { pool: criarPool(url), redis, scores, analises };
+  // guardam códigos e links de acesso: somem do Redis assim que processadas
+  const mensagens = new Queue("mensagens", { connection: scores.opts.connection, defaultJobOptions: { attempts: 3, backoff: { type: "exponential", delay: 20_000 }, removeOnComplete: true, removeOnFail: true } });
+  mensagens.on("error", () => {});
+  return { pool: criarPool(url), redis, scores, analises, mensagens };
 }
 const g = globalThis as { __licita?: ReturnType<typeof criar> };
 export const infra = () => (g.__licita ??= criar());
@@ -31,7 +35,7 @@ export const sessao = cache(async (): Promise<Sessao | null> => {
   return t ? lerSessao(infra().pool, t) : null;
 });
 export async function exigirSessao() { return (await sessao()) ?? redirect("/entrar"); }
-export const comSessao = <T>(s: Sessao, fn: Parameters<typeof comTenant<T>>[2]) => comTenant(infra().pool, s.tenant_id, fn);
+export const comSessao = <T>(s: Sessao, fn: Parameters<typeof comTenant<T>>[2]) => comTenant(infra().pool, s.tenant_id, fn, s.user_id);
 
 export class ErroApi extends Error { constructor(readonly status: number, message: string, readonly campos?: Record<string, string>) { super(message); } }
 
@@ -48,6 +52,18 @@ export async function limitar(chave: string, max: number, segundos = 60) {
 }
 /** O worker renova este sinal enquanto tiver IA configurada; a web nunca recebe a chave. */
 export const iaAtiva = async () => (await infra().redis.exists("licita:ia").catch(() => 0)) === 1;
+export async function canaisAtivos() {
+  const [email, whatsapp] = await infra().redis.mget("licita:email", "licita:whatsapp").catch(() => [null, null]);
+  return { email: !!email, whatsapp: !!whatsapp };
+}
+/** Cria e envia o link depois da resposta, para o tempo não revelar se o e-mail tem conta. */
+export const enviarLink = (email: string, tipo: "senha" | "email") => after(async () => {
+  try {
+    if (!(await canaisAtivos()).email) return console.error(JSON.stringify({ level: "error", msg: "link de acesso não enviado: e-mail não configurado", tipo }));
+    const t = await criarToken(infra().pool, email, tipo);
+    if (t) await infra().mensagens.add("link", { tipo, para: t.email, nome: t.nome, token: t.token });
+  } catch (e) { console.error(JSON.stringify({ level: "error", msg: "link de acesso não enviado", tipo, erro: (e as Error).message })); }
+});
 export async function ip() {
   // X-Forwarded-For é forjável; só vale o trecho escrito pelos proxies confiáveis
   const n = Number(process.env.TRUSTED_PROXIES ?? 0);

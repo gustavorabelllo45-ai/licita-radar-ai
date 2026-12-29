@@ -1,7 +1,8 @@
+import { contarNaoLidos } from "@licita/db";
 import { Nav, Sair } from "@/components/nav";
-import { exigirSessao } from "@/lib/server";
+import { comSessao, exigirSessao } from "@/lib/server";
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  const s = await exigirSessao();
+  const s = await exigirSessao(), alertas = await comSessao(s, contarNaoLidos);
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[15rem_minmax(0,1fr)]">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-papel focus:p-3">Ir para o conteúdo</a>
@@ -11,7 +12,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <p className="truncate text-sm text-[#c3ddd6] lg:mt-1">{s.empresa}</p>
           <div className="lg:hidden"><Sair /></div>
         </div>
-        <Nav />
+        <Nav alertas={alertas} />
         <div className="mt-auto hidden lg:block"><p className="truncate px-3 text-sm text-[#c3ddd6]">{s.nome}</p><Sair /></div>
       </header>
       <div className="min-w-0">

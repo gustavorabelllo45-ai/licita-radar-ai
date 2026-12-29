@@ -1,24 +1,23 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { conferirDocumentos, diaBrasilia, type Resultado } from "@licita/core";
-import { detalharOportunidade, lerAnalise, lerPerfil } from "@licita/db";
+import { CAMPOS_MUDANCA, conferirDocumentos, diaBrasilia, mostrarValor, type Resultado } from "@licita/core";
+import { alertasDaOportunidade, detalharOportunidade, lerAnalise, lerPerfil } from "@licita/db";
 import { z } from "zod";
 import { Clausulas, Documentos, DocumentosExigidos, PainelAnalise } from "@/components/analise";
+import { MarcarLidos } from "@/components/alertas";
 import { Nota, Selo } from "@/components/oportunidade";
 import { brl, CLASSES, data, dataHora, FONTES, numero, restante } from "@/lib/format";
 import { comSessao, exigirSessao, iaAtiva } from "@/lib/server";
 export const metadata = { title: "Licitação" };
 
 const ESTADO = { atendido: ["Atendido", "text-marca"], parcial: ["Parcial", "text-alerta"], nao_atendido: ["Não atendido", "text-critico"], sem_informacao: ["Sem informação", "text-suave"] } as const;
-const CAMPO: Record<string, string> = { encerramentoPropostas: "Encerramento", aberturaPropostas: "Abertura", valorEstimado: "Valor estimado", objeto: "Objeto", informacaoComplementar: "Informação complementar", situacao: "Situação", modalidade: "Modalidade", modoDisputa: "Modo de disputa", documento: "Documento", srp: "Registro de preços", municipio: "Município", uf: "Estado" };
-const mostrar = (c: string, v: unknown) => v == null ? "não informado" : c.endsWith("Propostas") ? dataHora(String(v)) : c === "valorEstimado" ? brl(Number(v)) : typeof v === "boolean" ? (v ? "sim" : "não") : String(v);
 
 export default async function Detalhe({ params }: { params: Promise<{ id: string }> }) {
   const s = await exigirSessao();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
-  const [{ o, analise, certidoes }, ativa] = await Promise.all([comSessao(s, async (db) => ({
-    o: await detalharOportunidade(db, id, s.limites.score), analise: await lerAnalise(db, id, s.tenant_id), certidoes: (await lerPerfil(db, s.tenant_id)).dados.certidoes ?? [] })), iaAtiva()]);
+  const [{ o, analise, certidoes, naoLidos }, ativa] = await Promise.all([comSessao(s, async (db) => ({
+    o: await detalharOportunidade(db, id, s.limites.score), analise: await lerAnalise(db, id, s.tenant_id), naoLidos: await alertasDaOportunidade(db, id), certidoes: (await lerPerfil(db, s.tenant_id)).dados.certidoes ?? [] })), iaAtiva()]);
   if (!o) notFound();
   const ate = diaBrasilia(new Date(Math.max(Date.now(), o.encerramento_propostas?.getTime() ?? 0)));
   const aberta = !o.encerramento_propostas || o.encerramento_propostas > new Date();
@@ -27,6 +26,7 @@ export default async function Detalhe({ params }: { params: Promise<{ id: string
   const fatos = [["Encerramento das propostas", dataHora(o.encerramento_propostas)], ["Abertura das propostas", dataHora(o.abertura_propostas)], ["Valor estimado", brl(o.valor_estimado)], ["Publicação", data(o.publicado_em)],
     ["Modalidade", o.modalidade], ["Modo de disputa", o.modo_disputa ?? "Não informado"], ["Registro de preços", o.srp == null ? "Não informado" : o.srp ? "Sim" : "Não"], ["Unidade", o.unidade_nome ?? "Não informado"], ["Processo", o.processo ?? "Não informado"], ["Controle PNCP", o.numero_controle_pncp ?? "Não informado"]];
   return <div className="space-y-6">
+    {naoLidos.length > 0 && <MarcarLidos ids={naoLidos} />}
     <Link href="/oportunidades" className="link text-sm">Voltar às oportunidades</Link>
     <header className="space-y-3">
       <div className="flex flex-wrap items-center gap-2 text-sm text-suave"><span>{[o.municipio, o.uf].filter(Boolean).join("/")}</span><span>{o.modalidade}</span>
@@ -57,7 +57,7 @@ export default async function Detalhe({ params }: { params: Promise<{ id: string
         <section className="cartao p-4"><h2>Dados da licitação</h2><dl className="mt-2 divide-y divide-linha text-sm">{fatos.map(([t, v]) => <div key={t} className="flex justify-between gap-4 py-2"><dt className="shrink-0 text-suave">{t}</dt><dd className="min-w-0 break-words text-right font-medium">{v}</dd></div>)}</dl></section>
         <Documentos documentos={o.documentos} detalhado={!!o.detalhado_em} />
         <section className="cartao p-4"><h2>Histórico de alterações</h2>{o.mudancas.length ? <ul className="mt-2 divide-y divide-linha text-sm">{o.mudancas.map((m: any, i: number) => <li key={i} className="space-y-1 py-3"><p className="flex items-center justify-between"><Selo tipo={m.tipo} /><span className="text-suave">{dataHora(m.detectado_em)}</span></p>
-          {Object.entries(m.campos as Record<string, { de: unknown; para: unknown }>).map(([c, x]) => <p key={c} className="break-words"><span className="text-suave">{CAMPO[c] ?? c}: </span>{x.de != null && <><del className="text-suave">{mostrar(c, x.de)}</del> </>}<ins className="font-medium no-underline">{mostrar(c, x.para)}</ins></p>)}</li>)}</ul> : <p className="mt-2 text-sm text-suave">Nenhuma alteração desde a primeira coleta.</p>}</section>
+          {Object.entries(m.campos as Record<string, { de: unknown; para: unknown }>).map(([c, x]) => <p key={c} className="break-words"><span className="text-suave">{CAMPOS_MUDANCA[c] ?? c}: </span>{x.de != null && <><del className="text-suave">{mostrarValor(c, x.de)}</del> </>}<ins className="font-medium no-underline">{mostrarValor(c, x.para)}</ins></p>)}</li>)}</ul> : <p className="mt-2 text-sm text-suave">Nenhuma alteração desde a primeira coleta.</p>}</section>
         <section className="cartao p-4"><h2>Origem dos dados</h2><ul className="mt-2 space-y-2 text-sm">{o.fontes.map((f: any) => <li key={f.source}><p className="font-medium">{FONTES[f.source]}</p><p className="text-suave">Primeira coleta em {dataHora(f.primeira_coleta)}, última em {dataHora(f.ultima_coleta)}</p></li>)}</ul></section>
       </div>
     </div>

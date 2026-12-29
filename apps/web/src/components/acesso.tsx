@@ -44,8 +44,9 @@ export function Acesso({ modo }: { modo: "entrar" | "cadastro" }) {
               {(msg || (novo && n === "senha")) && <p id={`${n}-d`} className={`mt-1 text-sm ${msg ? "text-critico" : "text-suave"}`}>{msg ?? "Ao menos 12 caracteres."}</p>}
             </div>;
           })}
-          {novo && <div><label className="flex gap-2 text-sm"><input type="checkbox" name="termos" className="mt-0.5 size-4 accent-marca" />Concordo com o uso destes dados para criar e operar minha conta (LGPD).</label>
+          {novo && <div><label className="flex gap-2 text-sm"><input type="checkbox" name="termos" className="mt-0.5 size-4 accent-marca" />Concordo com o uso destes dados para criar e operar minha conta e enviar alertas de licitações por e-mail, que posso desligar (LGPD).</label>
             {erro?.campos.termos && <p className="mt-1 text-sm text-critico">{erro.campos.termos}</p>}</div>}
+          {!novo && <p className="text-sm"><Link className="link" href="/recuperar-senha">Esqueci minha senha</Link></p>}
           <button className="botao w-full" disabled={enviando}>{enviando ? "Aguarde…" : novo ? "Criar conta" : "Entrar"}</button>
           <p className="text-sm text-suave">{novo ? <>Já tem conta? <Link className="link" href="/entrar">Entrar</Link></> : <>Ainda não tem conta? <Link className="link" href="/cadastro">Criar conta</Link></>}</p>
         </form>

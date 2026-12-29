@@ -10,6 +10,7 @@ Atualizado em 29/12/2026.
 | 5. Comercialização | CRM, equipe com convites, planos, limites, assinaturas, administração e métricas de uso prontos. Cobrança só preparada, por decisão do projeto |
 | 4. Automação | Alertas, preferências, e-mail, WhatsApp, consentimento e recuperação de senha prontos. **Nenhuma mensagem saiu por provedor real** (faltam SMTP e conta da Meta) |
 | Inteligência comercial | Mercado, fornecedores, contratos a vencer, preços homologados, comparação na licitação e planilhas prontos. **Histórico ainda curto:** a carga de 12 meses leva mais de um dia |
+| Preparo para publicar | Exportação e exclusão de conta, política de privacidade (rascunho), HTTPS, backup e restauração prontos. **Ainda não publicado** |
 
 ## Verificado com as APIs reais
 
@@ -21,13 +22,15 @@ Atualizado em 29/12/2026.
 
 ## Verificado localmente
 
-- `npm test`: 154 de 154. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 7 de 7, `tests/e2e/comercial.mjs` 10 de 10 e `tests/e2e/inteligencia.mjs` 9 de 9.
+- `npm test`: 160 de 160. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 7 de 7, `tests/e2e/comercial.mjs` 10 de 10, `tests/e2e/inteligencia.mjs` 9 de 9 e `tests/e2e/privacidade.mjs` 9 de 9.
 - Limites de usuários e de cartões testados com pedidos simultâneos; administração recusada pelo banco a quem não é administrador.
 - Alertas de ponta a ponta com servidor SMTP e API da Meta **locais**: confirmação de e-mail, código do WhatsApp, webhook assinado, SAIR, cancelamento com um clique e troca de senha.
 - Alertas de prazo gerados sobre licitações **reais** de São Paulo (26 e 11 em duas contas de teste) e entregues na caixa de correio local. Também surgiram, com dados reais, 5 alertas de nova oportunidade e 1 de valor alterado; alerta de suspensão só foi visto em teste.
 - Primeiras mudanças reais detectadas no PNCP (29/12/2026, pregões de SP): 5 suspensões, 1 revogação, 1 retomada, 5 de prazo e 7 de valor. Uma suspensão e a revogação foram conferidas na fonte.
 - Pedido de análise pela tela, fila, worker e resultado, com editais reais e um servidor de IA **simulado**: a citação verdadeira apontou a página certa e a inventada foi descartada. Os resultados simulados foram apagados.
 - Imagens Docker construídas e `docker compose` no ar (migração, web, worker, Postgres, Redis). O build usou uma variante temporária do Dockerfile com o certificado do proxy do ambiente de desenvolvimento.
+- Backup do banco local, restauração em banco temporário e em um servidor Postgres novo e vazio; cópia corrompida é recusada. Os scripts rodaram direto na máquina, não no container de backup.
+- Aplicação atrás do Caddy com HTTPS local: redirecionamento e cabeçalhos de segurança. Certificado público só com domínio real.
 
 ## Problemas que só os dados reais mostraram
 

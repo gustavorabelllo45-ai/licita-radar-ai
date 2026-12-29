@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { api } from "@/lib/api";
-const ITENS = [["/painel", "Painel"], ["/oportunidades", "Oportunidades"], ["/alertas", "Alertas"], ["/crm", "CRM"], ["/inteligencia", "Inteligência comercial"], ["/perfil", "Perfil da empresa"], ["/equipe", "Equipe"], ["/plano", "Plano e uso"], ["/fontes", "Fontes e coleta"]] as const;
+const ITENS = [["/painel", "Painel"], ["/oportunidades", "Oportunidades"], ["/alertas", "Alertas"], ["/crm", "CRM"], ["/inteligencia", "Inteligência comercial"], ["/perfil", "Perfil da empresa"], ["/equipe", "Equipe"], ["/plano", "Plano e uso"], ["/fontes", "Fontes e coleta"], ["/conta", "Minha conta"]] as const;
 export function Nav({ alertas, admin }: { alertas: number; admin: boolean }) {
   const p = usePathname();
   return <nav aria-label="Principal" className="flex gap-1 overflow-x-auto lg:flex-col">

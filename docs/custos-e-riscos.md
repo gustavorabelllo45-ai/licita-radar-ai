@@ -39,4 +39,5 @@ Contratos do país ocupam cerca de 1 a 1,4 KB cada, com índices. A 9 mil por di
 | IA inventar exigência ou obedecer a texto do edital | Citação obrigatória conferida contra o documento; sem ferramentas; conteúdo tratado como não confiável |
 | Vazamento entre clientes | RLS testado, papéis mínimos |
 | Recálculo de notas com muitos clientes | Hoje cerca de 8 s por cliente com 75 mil abertas; antes de ~100 clientes, pré-filtrar por texto e UF |
-| LGPD | Consentimento registrado e auditoria; faltam política de privacidade, exportação e exclusão de conta |
+| LGPD | Consentimento registrado e auditoria; exportação e exclusão de conta pela própria pessoa. Falta revisão jurídica da política e escrever os termos de uso |
+| Perda do servidor | Backup diário com restauração testada; **o envio da cópia para fora do servidor depende de quem opera** |

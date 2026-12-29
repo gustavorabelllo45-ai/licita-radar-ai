@@ -32,6 +32,7 @@ Com Docker: defina `POSTGRES_PASSWORD`, `DB_APP_PASSWORD` e `DB_WORKER_PASSWORD`
 | `npm run test:live` | Contrato com as APIs reais (precisa de rede) |
 | `DEMO_SENHA=... node tests/e2e/fluxo.mjs` | Fluxo no navegador, com web e worker no ar |
 | `DEMO_SENHA=... node tests/e2e/inteligencia.mjs` | Inteligência comercial no navegador |
+| `DEMO_SENHA=... node tests/e2e/privacidade.mjs` | Exportação e exclusão de conta no navegador |
 | `npx tsx scripts/bench.ts` | Desempenho com 100 mil licitações |
 
 `npm test` recria o banco `licita_test`. Nunca aponte `TEST_OWNER_URL` para produção.
@@ -43,5 +44,6 @@ Com Docker: defina `POSTGRES_PASSWORD`, `DB_APP_PASSWORD` e `DB_WORKER_PASSWORD`
 - [Alertas, e-mail e WhatsApp](docs/notificacoes.md)
 - [Planos, assinaturas e administração](docs/comercial.md)
 - [Inteligência comercial](docs/inteligencia.md)
+- [Publicação, backup e privacidade](docs/publicacao.md)
 - [Custos e riscos](docs/custos-e-riscos.md)
 - [Progresso por fase](docs/progresso.md)

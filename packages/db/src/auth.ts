@@ -47,6 +47,11 @@ export async function entrar(pool: Pool, email: string, senha: string) {
   if (!u || !ok) return null;
   return u.suspensa ? "suspensa" as const : abrirSessao(pool, u.user_id, u.tenant_id);
 }
+/** Reconfirma a senha antes de uma ação sem volta. */
+export async function senhaConfere(pool: Pool, email: string, senha: string) {
+  const u = (await pool.query("select senha_hash from app.auth_user($1)", [email])).rows[0];
+  return !!u && conferirSenha(senha, u.senha_hash);
+}
 export async function lerSessao(pool: Pool, token: string): Promise<Sessao | null> {
   const r = (await pool.query("select * from app.auth_session($1)", [hashToken(token)])).rows[0];
   if (!r) return null;

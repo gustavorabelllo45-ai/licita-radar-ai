@@ -1,5 +1,5 @@
 import { Queue, Worker, type Job } from "bullmq";
-import { encerrarTestes, pedidosAbertos, recalcular } from "@licita/db";
+import { encerrarTestes, limparVencidos, pedidosAbertos, recalcular } from "@licita/db";
 import { Redis } from "ioredis";
 import { alvos, coletar, detalhar, type Alvo } from "./collect";
 import { avisarFontesParadas, enviarMensagem, varrerAlertas } from "./alertas";
@@ -34,6 +34,7 @@ if (env.CONTRATOS_DIAS) await mercado.upsertJobScheduler("ciclo", { every: 20 * 
 else await mercado.removeJobScheduler("ciclo");
 await alertas.upsertJobScheduler("varrer", { every: 5 * 60_000 }, { name: "varrer" });
 await scores.upsertJobScheduler("testes", { every: 60 * 60_000 }, { name: "testes" });
+await scores.upsertJobScheduler("limpeza", { pattern: "40 3 * * *", tz: "America/Sao_Paulo" }, { name: "limpeza" });
 await alertas.upsertJobScheduler("fontes", { every: 60 * 60_000 }, { name: "fontes" });
 await coleta.add("agendar", {}, { deduplication: { id: "agendar-inicial" } });
 
@@ -61,6 +62,7 @@ const trabalhos = [
   // códigos e links de acesso, pedidos pela web: não esperam a varredura
   new Worker("mensagens", (job: Job) => enviarMensagem(ctx, job.data), { connection, concurrency: 5 }),
   new Worker("scores", async (job: Job<{ tenantId?: string }>) => {
+    if (job.name === "limpeza") return limparVencidos(ctx.pool);
     if (job.name !== "testes") return recalcular(ctx.pool, job.data);
     const n = await encerrarTestes(ctx.pool);
     if (n) ctx.log.info({ empresas: n }, "períodos de teste encerrados");

@@ -34,3 +34,12 @@ export const adminResumo = (db: Db): Promise<ResumoAdmin> => uma(db, "app.admin_
 export const adminEmpresas = async (db: Db, f: { busca?: string; status?: StatusAssinatura; pagina: number; porPagina: number }) => (await db.query("select * from app.admin_empresas($1,$2,$3,$4)", [f.busca || null, f.status ?? null, f.porPagina, (f.pagina - 1) * f.porPagina])).rows as EmpresaAdmin[];
 export const adminAssinatura = (db: Db, empresa: string, a: { plano: string; status: StatusAssinatura; ate: string | null }): Promise<boolean> => uma(db, "app.admin_assinatura($1,$2,$3,(($4::date + 1)::timestamp at time zone 'America/Sao_Paulo') - interval '1 second')", [empresa, a.plano, a.status, a.ate]);
 export const adminPlano = (db: Db, code: string, p: { preco: number | null; usuarios: number; analises: number; cartoes: number | null }): Promise<boolean> => uma(db, "app.admin_plano($1,$2,$3,$4,$5)", [code, p.preco, p.usuarios, p.analises, p.cartoes]);
+
+// ---------- LGPD ----------
+export type ResultadoExclusao = "ok" | "sem_permissao" | "demonstracao" | "ultimo_dono";
+export const exportarPessoa = (db: Db): Promise<Record<string, unknown>> => uma(db, "app.exportar_pessoa()", []);
+/** null se a pessoa não for dona. */
+export const exportarEmpresa = (db: Db): Promise<Record<string, unknown> | null> => uma(db, "app.exportar_empresa()", []);
+export const excluirPessoa = (db: Db): Promise<ResultadoExclusao> => uma(db, "app.excluir_pessoa()", []);
+export const excluirEmpresa = (db: Db): Promise<ResultadoExclusao> => uma(db, "app.excluir_empresa()", []);
+export const limparVencidos = (pool: Pool): Promise<number> => uma(pool, "app.limpar_vencidos()", []);

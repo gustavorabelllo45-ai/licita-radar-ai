@@ -20,8 +20,9 @@ Atualizado em 29/12/2026.
 
 ## Verificado localmente
 
-- `npm test`: 118 de 118. Navegador: `tests/e2e/fluxo.mjs` 14 de 14 e `tests/e2e/alertas.mjs`.
+- `npm test`: 118 de 118. Navegador: `tests/e2e/fluxo.mjs` 14 de 14 e `tests/e2e/alertas.mjs` 7 de 7.
 - Alertas de ponta a ponta com servidor SMTP e API da Meta **locais**: confirmação de e-mail, código do WhatsApp, webhook assinado, SAIR, cancelamento com um clique e troca de senha.
+- Alertas de prazo gerados sobre licitações **reais** de São Paulo (26 e 11 em duas contas de teste) e entregues na caixa de correio local. Alerta de nova oportunidade e de retificação: cobertos por teste automatizado, ainda não observados com dado real.
 - Pedido de análise pela tela, fila, worker e resultado, com editais reais e um servidor de IA **simulado**: a citação verdadeira apontou a página certa e a inventada foi descartada. Os resultados simulados foram apagados.
 - Imagens Docker construídas e `docker compose` no ar (migração, web, worker, Postgres, Redis). O build usou uma variante temporária do Dockerfile com o certificado do proxy do ambiente de desenvolvimento.
 

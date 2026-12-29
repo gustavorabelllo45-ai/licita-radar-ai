@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans";
+@theme {
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-fundo: #f3f5f4; --color-papel: #ffffff; --color-tinta: #13211d; --color-suave: #55645f; --color-linha: #dce3e0;
+  --color-marca: #0b6654; --color-marca-escura: #0a3d34; --color-marca-clara: #e3f0ec;
+  --color-critico: #b3261e; --color-critico-claro: #fbeae8; --color-alerta: #8a5300; --color-alerta-claro: #fdf1dc;
+  --color-r1: #cfe6df; --color-r2: #9accbe; --color-r3: #5fab99; --color-r4: #2b8573; --color-r5: #0b6654;
+}
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-fundo text-tinta font-sans antialiased; font-variant-numeric: tabular-nums; }
+  h1 { @apply text-2xl font-semibold tracking-tight text-balance; }
+  h2 { @apply text-base font-semibold; }
+  :focus-visible { outline: 2px solid var(--color-marca); outline-offset: 2px; }
+  button, summary { cursor: pointer; }
+  /* itens de grade podem encolher; sem isso, texto longo estoura a tela no celular */
+  .grid > * { min-width: 0; }
+}
+@layer components {
+  .cartao { @apply rounded-lg border border-linha bg-papel; }
+  .campo { @apply w-full rounded-md border border-[#8b9994] bg-papel px-3 py-2 text-sm min-h-10; }
+  .campo[aria-invalid="true"] { @apply border-critico; }
+  .rotulo { @apply mb-1 block text-sm font-medium; }
+  .botao { @apply inline-flex min-h-10 items-center justify-center rounded-md bg-marca px-4 py-2 text-sm font-semibold text-white hover:bg-marca-escura disabled:opacity-60; }
+  .botao-2 { @apply inline-flex min-h-10 items-center justify-center rounded-md border border-[#8b9994] bg-papel px-4 py-2 text-sm font-semibold hover:bg-fundo; }
+  .link { @apply font-medium text-marca underline underline-offset-2 hover:text-marca-escura; }
+  .tracejado { background: repeating-linear-gradient(45deg, #c4cecb 0 2px, #eef2f0 2px 5px); }
+}

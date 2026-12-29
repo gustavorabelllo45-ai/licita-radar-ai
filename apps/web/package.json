@@ -1,2 +1,1 @@
-{ "name": "@licita/web", "version": "0.1.0", "private": true, "type": "module",
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" } }
+{"name":"@licita/web","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"@fontsource-variable/public-sans":"^6.0.1"}}

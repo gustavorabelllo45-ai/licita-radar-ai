@@ -72,10 +72,12 @@ export async function painel(db: Db, comScore: boolean) {
      from opportunities o left join opportunity_matches m on m.opportunity_id=o.id where ${aberta}`)).rows[0] as Record<string, number>;
   const grupo = async (col: string, limite: number) => (await db.query(
     `select ${col} as nome, count(*) as total, coalesce(sum(o.valor_estimado),0) as valor from opportunities o where ${aberta} and ${col} is not null group by 1 order by 2 desc, 1 limit ${limite}`)).rows as { nome: string; total: number; valor: number }[];
+  // agrega antes de juntar com o calendário; juntar por intervalo direto custava mais de 1 s com 100 mil linhas
   const evolucao = (await db.query(
-    `select d::date as dia, count(o.id) as total from generate_series((now() at time zone 'America/Sao_Paulo')::date - 29, (now() at time zone 'America/Sao_Paulo')::date, interval '1 day') d
-     left join opportunities o on o.publicado_em >= d::timestamp at time zone 'America/Sao_Paulo' and o.publicado_em < (d + interval '1 day')::timestamp at time zone 'America/Sao_Paulo'
-     group by 1 order by 1`)).rows as { dia: string; total: number }[];
+    `with dias as (select ((now() at time zone 'America/Sao_Paulo')::date - n) as dia from generate_series(0, 29) n),
+     porDia as (select (publicado_em at time zone 'America/Sao_Paulo')::date as dia, count(*) as total from opportunities
+       where publicado_em >= ${hoje} - interval '29 days' and publicado_em < ${hoje} + interval '1 day' group by 1)
+     select d.dia, coalesce(p.total, 0) as total from dias d left join porDia p using (dia) order by 1`)).rows as { dia: string; total: number }[];
   const mudancas = (await db.query(
     `select c.tipo, c.campos, c.detectado_em, o.id, o.objeto, o.orgao_nome from opportunity_changes c join opportunities o on o.id=c.opportunity_id
      left join opportunity_matches m on m.opportunity_id=o.id order by (m.score >= 60) desc nulls last, c.id desc limit 6`)).rows as

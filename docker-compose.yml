@@ -1,0 +1,41 @@
+# Ambiente local ou servidor único. Em produção, prefira Postgres gerenciado com backup automático.
+x-worker: &worker
+  build: { context: ., target: worker }
+  environment: &env
+    DATABASE_OWNER_URL: postgres://postgres:${POSTGRES_PASSWORD:?defina}@db:5432/licita
+    DATABASE_URL: postgres://licita_app:${DB_APP_PASSWORD:?defina}@db:5432/licita
+    DATABASE_WORKER_URL: postgres://licita_worker:${DB_WORKER_PASSWORD:?defina}@db:5432/licita
+    DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+    DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD}
+    REDIS_URL: redis://redis:6379
+    COLLECT_UFS: ${COLLECT_UFS:-}
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: licita }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 5s, retries: 20 }
+  redis:
+    image: redis:7
+    command: redis-server --appendonly yes --maxmemory-policy noeviction
+    volumes: [redis:/data]
+  migrate:
+    <<: *worker
+    command: ["node", "apps/worker/dist/migrate.js"]
+    depends_on: { db: { condition: service_healthy } }
+  worker:
+    <<: *worker
+    restart: unless-stopped
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_started } }
+  web:
+    build: { context: ., target: web }
+    restart: unless-stopped
+    # a web não recebe a credencial do dono nem a do worker
+    environment:
+      DATABASE_URL: postgres://licita_app:${DB_APP_PASSWORD}@db:5432/licita
+      REDIS_URL: redis://redis:6379
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+volumes: { db: {}, redis: {} }

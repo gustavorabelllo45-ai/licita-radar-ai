@@ -1,0 +1,81 @@
+import "server-only";
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
+import { Queue } from "bullmq";
+import { Redis } from "ioredis";
+import { comTenant, criarPool, DIAS_SESSAO, lerSessao, type Sessao } from "@licita/db";
+import { z } from "zod";
+
+function criar() {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("DATABASE_URL não definida");
+  const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379", { maxRetriesPerRequest: 1, enableOfflineQueue: true, commandTimeout: 2000 });
+  redis.on("error", (e: Error) => console.error(JSON.stringify({ level: "error", msg: "redis", erro: e.message })));
+  const u = new URL(process.env.REDIS_URL ?? "redis://localhost:6379");
+  const scores = new Queue("scores", { connection: { host: u.hostname, port: Number(u.port || 6379), username: u.username || undefined, password: decodeURIComponent(u.password) || undefined, tls: u.protocol === "rediss:" ? {} : undefined, enableOfflineQueue: false } });
+  scores.on("error", () => {});
+  return { pool: criarPool(url), redis, scores };
+}
+const g = globalThis as { __licita?: ReturnType<typeof criar> };
+export const infra = () => (g.__licita ??= criar());
+
+export const COOKIE = "licita_sessao";
+export async function gravarCookie(token: string) {
+  (await cookies()).set(COOKIE, token, { httpOnly: true, secure: (process.env.APP_ORIGIN ?? "").startsWith("https:"), sameSite: "lax", path: "/", maxAge: DIAS_SESSAO * 86400 });
+}
+export const sessao = cache(async (): Promise<Sessao | null> => {
+  const t = (await cookies()).get(COOKIE)?.value;
+  return t ? lerSessao(infra().pool, t) : null;
+});
+export async function exigirSessao() { return (await sessao()) ?? redirect("/entrar"); }
+export const comSessao = <T>(s: Sessao, fn: Parameters<typeof comTenant<T>>[2]) => comTenant(infra().pool, s.tenant_id, fn);
+
+export class ErroApi extends Error { constructor(readonly status: number, message: string, readonly campos?: Record<string, string>) { super(message); } }
+
+/** Janela fixa por minuto. Se o Redis cair, deixa passar e registra: indisponibilidade não pode bloquear clientes. */
+export async function limitar(chave: string, max: number, segundos = 60) {
+  const k = `rl:${chave}:${Math.floor(Date.now() / (segundos * 1000))}`;
+  try {
+    const r = await infra().redis.multi().incr(k).expire(k, segundos).exec();
+    if (Number(r?.[0]?.[1]) > max) throw new ErroApi(429, "Muitas tentativas. Aguarde um pouco e tente de novo.");
+  } catch (e) {
+    if (e instanceof ErroApi) throw e;
+    console.error(JSON.stringify({ level: "error", msg: "rate limit indisponível", erro: (e as Error).message }));
+  }
+}
+export async function ip() {
+  // X-Forwarded-For é forjável; só vale o trecho escrito pelos proxies confiáveis
+  const n = Number(process.env.TRUSTED_PROXIES ?? 0);
+  return (n > 0 && (await headers()).get("x-forwarded-for")?.split(",").at(-n)?.trim()) || "direto";
+}
+
+type Ctx = { params: Promise<Record<string, string>> };
+/** Envolve as rotas: origem (CSRF), erros padronizados e log sem dados sensíveis. */
+export const rota = (fn: (req: Request, params: Record<string, string>) => Promise<Response>) => async (req: Request, ctx: Ctx) => {
+  try {
+    if (req.method !== "GET") {
+      const origem = req.headers.get("origin");
+      if (origem !== (process.env.APP_ORIGIN ?? "http://localhost:3000")) throw new ErroApi(403, "Origem não permitida.");
+    }
+    return await fn(req, await ctx.params);
+  } catch (e) {
+    if (e instanceof ErroApi) return Response.json({ erro: e.message, campos: e.campos }, { status: e.status });
+    if (e instanceof z.ZodError) return Response.json({ erro: "Revise os campos destacados.", campos: Object.fromEntries(e.issues.map((i) => [i.path.join("."), i.message])) }, { status: 422 });
+    const id = crypto.randomUUID();
+    console.error(JSON.stringify({ level: "error", id, rota: new URL(req.url).pathname, erro: (e as Error).stack }));
+    return Response.json({ erro: "Erro interno. Tente novamente.", id }, { status: 500 });
+  }
+};
+/** Rota que exige sessão, com limite por usuário. */
+export const rotaPrivada = (fn: (s: Sessao, req: Request, params: Record<string, string>) => Promise<Response>) => rota(async (req, params) => {
+  const s = await sessao();
+  if (!s) throw new ErroApi(401, "Entre para continuar.");
+  await limitar(`api:${s.user_id}`, 120);
+  return fn(s, req, params);
+});
+export async function corpo(req: Request, max = 100_000): Promise<unknown> {
+  const t = await req.text();
+  if (t.length > max) throw new ErroApi(413, "Conteúdo grande demais.");
+  try { return JSON.parse(t); } catch { throw new ErroApi(400, "JSON inválido."); }
+}

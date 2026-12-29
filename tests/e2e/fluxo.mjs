@@ -1,0 +1,35 @@
+// Fluxo completo no navegador. Requer web e worker no ar e a conta demo criada.
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const base = process.env.APP_ORIGIN ?? "http://localhost:3000", dir = process.env.SCREENSHOTS;
+const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1440, height: 1000 }, locale: "pt-BR" }), p = await ctx.newPage();
+const erros = [];
+p.on("pageerror", (e) => erros.push(e.message));
+p.on("console", (m) => m.type() === "error" && !/40[13]|409|422/.test(m.text()) && erros.push(m.text()));
+const foto = async (n, full = true) => { if (dir) await p.screenshot({ path: `${dir}/${n}.png`, fullPage: full }); };
+const ok = (t) => console.log("ok  ", t);
+
+await p.goto(`${base}/painel`); assert.match(p.url(), /entrar/); await foto("entrar"); ok("sem sessão, vai para a entrada");
+for (const [u, s] of [["/api/v1/painel", 401], ["/api/v1/oportunidades", 401]]) assert.equal((await ctx.request.get(base + u)).status(), s);
+assert.equal((await ctx.request.post(`${base}/api/v1/auth/entrar`, { data: {}, headers: { origin: "https://malicioso.example" } })).status(), 403); ok("API exige sessão e recusa outra origem");
+await p.fill("#email", process.env.DEMO_EMAIL ?? "demo@cadencia.example"); await p.fill("#senha", "senha-errada"); await p.click("button.botao"); await p.getByText("E-mail ou senha incorretos").waitFor();
+await p.fill("#senha", process.env.DEMO_SENHA); await p.click("button.botao"); await p.waitForURL("**/painel"); await p.getByText("Conta de demonstração.").waitFor(); await foto("painel"); ok("entra e abre o painel");
+const cookie = (await ctx.cookies()).find((c) => c.name === "licita_sessao"); assert.ok(cookie.httpOnly && cookie.sameSite === "Lax"); ok("cookie protegido");
+await p.goto(`${base}/oportunidades`); await foto("oportunidades");
+await p.fill("#q", "logistica reversa"); await p.selectOption("#uf", "SP"); await p.click("button:text('Filtrar')"); await p.waitForURL(/q=logistica/);
+const nomes = await p.locator("section[aria-label=Resultados] li a").allTextContents(); assert.ok(nomes.length && nomes.every((n) => /logística reversa/i.test(n))); assert.equal(await p.inputValue("#q"), "logistica reversa"); ok(`busca sem acento filtra (${nomes.length})`);
+await p.locator("section[aria-label=Resultados] li a").first().click(); await p.getByRole("heading", { name: "Compatibilidade" }).waitFor(); await foto("detalhe"); ok("detalhe explica a nota");
+const id = p.url().split("/").at(-1), nota = async () => (await (await ctx.request.get(`${base}/api/v1/oportunidades/${id}`)).json()).score, antes = await nota();
+await p.goto(`${base}/perfil`); await foto("perfil");
+await p.fill("#cnpj", "123"); await p.click("button:text('Salvar perfil')"); await p.getByText("CNPJ inválido").waitFor(); await p.fill("#cnpj", ""); ok("perfil valida CNPJ");
+const minimo = await p.inputValue("#valorMinimo"); await p.fill("#valorMinimo", minimo === "9000000" ? "" : "9000000"); await p.click("button:text('Salvar perfil')"); await p.getByText("estão sendo recalculadas").waitFor();
+let depois = antes; for (let i = 0; i < 40 && depois === antes; i++) { await p.waitForTimeout(250); depois = await nota(); } assert.notEqual(depois, antes); ok(`worker recalculou a nota (${antes} para ${depois})`);
+await p.fill("#valorMinimo", minimo); await p.click("button:text('Salvar perfil')"); await p.waitForTimeout(500);
+await p.goto(`${base}/fontes`); await foto("fontes");
+await p.setViewportSize({ width: 390, height: 844 });
+for (const r of ["painel", "oportunidades", `oportunidades/${id}`, "perfil", "fontes"]) { await p.goto(`${base}/${r}`); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `estouro em ${r}`); if (r === "painel" || r === "oportunidades") await foto(`${r}-celular`, false); } ok("sem rolagem lateral no celular");
+await p.locator("button:text('Sair'):visible").click(); await p.waitForURL("**/entrar");
+await p.goto(`${base}/cadastro`); await p.fill("#nome", "Teste"); await p.fill("#empresa", "Empresa E2E"); await p.fill("#email", `e2e-${Date.now()}@teste.invalid`); await p.fill("#senha", "senha-bem-longa-1"); await p.check("[name=termos]"); await p.click("button.botao"); await p.waitForURL("**/perfil");
+const r = await (await ctx.request.get(`${base}/api/v1/oportunidades?situacao=todas&porPagina=100`)).json(); assert.ok(r.itens.every((i) => !i.is_demo)); assert.equal((await ctx.request.get(`${base}/api/v1/oportunidades/${id}`)).status(), 404); ok("conta real não enxerga dados fictícios");
+assert.deepEqual(erros, []); ok("nenhum erro no console"); await b.close();

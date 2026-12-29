@@ -1,5 +1,6 @@
 // Contrato com as APIs reais. Exige rede liberada para pncp.gov.br e dadosabertos.compras.gov.br.
 import { expect, it } from "vitest";
+import { extrair } from "@licita/docs";
 import { ComprasClient, PncpClient } from "@licita/sources";
 
 const dia = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -17,7 +18,10 @@ it("PNCP: documentos e itens de uma contratação", async () => {
   const { registros } = await pncp.contratacoes({ stream: "proposta", inicio: dia(0), fim: dia(60), modalidade: 6, uf: "SP", pagina: 1 });
   const o = registros[0]!.oportunidade;
   expect((await pncp.itens(o.orgaoCnpj!, o.ano!, o.sequencial!)).length).toBeGreaterThan(0);
-  expect((await pncp.documentos(o.orgaoCnpj!, o.ano!, o.sequencial!)).length).toBeGreaterThan(0);
+  const docs = await pncp.documentos(o.orgaoCnpj!, o.ano!, o.sequencial!);
+  expect(docs.length).toBeGreaterThan(0);
+  const lido = await extrair(await pncp.baixar(docs[0]!.url, 80 * 1024 * 1024), docs[0]!.titulo, { ocrPaginas: 2 });
+  expect(lido.formato).not.toBe("desconhecido");
 }, 400_000);
 
 it("Compras.gov.br: registros legíveis e com número de controle do PNCP", async () => {

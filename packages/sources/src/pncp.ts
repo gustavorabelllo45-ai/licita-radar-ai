@@ -102,6 +102,9 @@ export class PncpClient {
     });
   }
 
+  /** Baixa o arquivo publicado. Só do próprio PNCP e sempre por HTTPS. */
+  baixar(url: string, maxBytes: number): Promise<Uint8Array> { return this.http.arquivo(url.replace(/^http:\/\/pncp\.gov\.br\//, "https://pncp.gov.br/"), maxBytes); }
+
   async itens(cnpj: string, ano: number, seq: number): Promise<Item[]> {
     return (await this.todas(`${this.base(cnpj, ano, seq)}/itens`, item)).map((i) => ({
       numero: i.numeroItem, descricao: i.descricao, tipo: i.materialOuServicoNome, quantidade: i.quantidade, unidade: i.unidadeMedida,

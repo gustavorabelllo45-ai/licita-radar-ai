@@ -1,6 +1,8 @@
 import type { Oportunidade } from "./types";
 import type { Perfil } from "./profile";
 import { EQUIVALENCIAS } from "./equivalencias";
+import type { DocumentoExigido } from "./analise";
+import { conferirDocumentos } from "./exigencias";
 import { normalizar, termos } from "./text";
 
 export type Estado = "atendido" | "parcial" | "nao_atendido" | "sem_informacao";
@@ -12,7 +14,7 @@ export interface Resultado {
 }
 type Avaliacao = { fator: number | null; justificativa: string };
 export type OportunidadeScore = Pick<Oportunidade,
-  "objeto" | "informacaoComplementar" | "uf" | "municipio" | "valorEstimado" | "encerramentoPropostas" | "situacao">;
+  "objeto" | "informacaoComplementar" | "uf" | "municipio" | "valorEstimado" | "encerramentoPropostas" | "situacao"> & { /** null = documentos ainda não lidos */ documentosExigidos?: DocumentoExigido[] | null };
 
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
@@ -97,10 +99,19 @@ function operacional(p: Perfil, o: OportunidadeScore): Avaliacao {
   return { fator: r <= 1 ? 1 : r <= 2 ? 0.5 : 0, justificativa: base };
 }
 
-function documental(p: Perfil, _o: OportunidadeScore, hoje: Date): Avaliacao {
+function documental(p: Perfil, o: OportunidadeScore, hoje: Date): Avaliacao {
+  const exigidos = o.documentosExigidos ?? [];
+  if (exigidos.length) {
+    if (!p.certidoes.length) return { fator: null, justificativa: `O edital cita ${exigidos.length} documento(s) de habilitação. Cadastre suas certidões e atestados para comparar.` };
+    const fim = o.encerramentoPropostas ? new Date(Math.max(Date.parse(o.encerramentoPropostas), hoje.getTime())) : hoje;
+    const c = conferirDocumentos(exigidos, p.certidoes, diaBrasilia(fim));
+    const nomes = (s: string) => c.filter((x) => x.situacao === s).map((x) => x.nome).join(", ");
+    const consta = c.filter((x) => x.situacao === "consta").length, vencidos = nomes("vencido"), faltam = nomes("nao_consta");
+    return { fator: consta / c.length, justificativa: [`${consta} de ${c.length} documentos citados no edital constam no seu cadastro dentro da validade.`, vencidos && `Vencidos ou a vencer antes do prazo: ${vencidos}.`, faltam && `Não constam no cadastro: ${faltam}.`].filter(Boolean).join(" ") };
+  }
   const vencidas = p.certidoes.filter((c) => c.validade && c.validade < diaBrasilia(hoje));
   if (vencidas.length) return { fator: 0.25, justificativa: `Certidões vencidas no cadastro: ${vencidas.map((c) => c.nome).join(", ")}.` };
-  return { fator: null, justificativa: "As exigências técnicas e documentais só podem ser avaliadas com a leitura do edital." };
+  return { fator: null, justificativa: o.documentosExigidos ? "Os documentos foram lidos, mas não localizamos exigências de habilitação conhecidas. Confira o edital." : "As exigências técnicas e documentais só podem ser avaliadas com a leitura do edital." };
 }
 
 function financeiro(p: Perfil, o: OportunidadeScore): Avaliacao {

@@ -27,6 +27,19 @@ export class HttpFonte {
 
   /** `null` quando a fonte responde 204 (sem registros). */
   async json(caminho: string, query: Record<string, string | number | boolean | undefined> = {}): Promise<unknown> {
+    const b = await this.pedir(caminho, query, "application/json", this.o.maxBytes ?? 30 * 1024 * 1024);
+    if (!b) return null;
+    try { return JSON.parse(Buffer.from(b).toString("utf8")); }
+    catch { throw new FonteError(`Resposta não é JSON em ${new URL(caminho, this.o.baseUrl).pathname}`, "formato"); }
+  }
+  /** Arquivo binário, com as mesmas travas de host, redirecionamento e tamanho. */
+  async arquivo(url: string, maxBytes: number): Promise<Uint8Array> {
+    const b = await this.pedir(url, {}, "*/*", maxBytes);
+    if (!b) throw new FonteError("Arquivo vazio", "formato");
+    return b;
+  }
+
+  private async pedir(caminho: string, query: Record<string, string | number | boolean | undefined>, accept: string, maxBytes: number): Promise<Uint8Array | null> {
     const url = new URL(caminho, this.o.baseUrl);
     if (!this.hosts.includes(url.host)) throw new FonteError(`Host não permitido: ${url.host}`, "rede");
     for (const [k, v] of Object.entries(query)) if (v !== undefined) url.searchParams.set(k, String(v));
@@ -36,12 +49,12 @@ export class HttpFonte {
       let erro: FonteError, espera: number | null = null;
       try {
         const res = await (this.o.fetch ?? fetch)(url, {
-          headers: { accept: "application/json", "user-agent": "LicitaRadar/0.1" },
+          headers: { accept, "user-agent": "LicitaRadar/0.1" },
           // redirecionamento não é seguido: a fonte não pode nos levar a outro host
           redirect: "manual", signal: AbortSignal.timeout(this.o.timeoutMs ?? 90_000),
         });
         if (res.status === 204) return null;
-        if (res.ok) return await this.corpo(res, url);
+        if (res.ok) return await this.corpo(res, url, maxBytes);
         const trecho = (await res.text()).slice(0, 200);
         erro = new FonteError(`HTTP ${res.status} em ${url.pathname}: ${trecho}`, "http", res.status);
         if (!REPETIR.has(res.status)) throw erro;
@@ -59,8 +72,7 @@ export class HttpFonte {
     }
   }
 
-  private async corpo(res: Response, url: URL): Promise<unknown> {
-    const max = this.o.maxBytes ?? 30 * 1024 * 1024;
+  private async corpo(res: Response, url: URL, max: number): Promise<Uint8Array | null> {
     const partes: Uint8Array[] = [];
     let total = 0;
     for await (const p of res.body ?? []) {
@@ -68,8 +80,6 @@ export class HttpFonte {
       if (total > max) throw new FonteError(`Resposta maior que ${max} bytes em ${url.pathname}`, "limite");
       partes.push(p);
     }
-    if (!total) return null;
-    try { return JSON.parse(Buffer.concat(partes).toString("utf8")); }
-    catch { throw new FonteError(`Resposta não é JSON em ${url.pathname}`, "formato"); }
+    return total ? Buffer.concat(partes) : null;
   }
 }

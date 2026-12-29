@@ -1,23 +1,31 @@
 # Ambiente local ou servidor único. Em produção, prefira Postgres gerenciado com backup automático.
 x-worker: &worker
   build: { context: ., target: worker }
-  environment: &env
-    DATABASE_OWNER_URL: postgres://postgres:${POSTGRES_PASSWORD:?defina}@db:5432/licita
-    DATABASE_URL: postgres://licita_app:${DB_APP_PASSWORD:?defina}@db:5432/licita
+  # o worker lê arquivos de terceiros: não recebe a credencial do dono nem a da web
+  environment:
     DATABASE_WORKER_URL: postgres://licita_worker:${DB_WORKER_PASSWORD:?defina}@db:5432/licita
-    DB_APP_PASSWORD: ${DB_APP_PASSWORD}
-    DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD}
     REDIS_URL: redis://redis:6379
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    COLLECT_CRON: ${COLLECT_CRON:-7 * * * *}
+    COLLECT_LOOKBACK_DAYS: ${COLLECT_LOOKBACK_DAYS:-7}
+    COLLECT_MODALIDADES: ${COLLECT_MODALIDADES:-4,5,6,7,8,12}
     COLLECT_UFS: ${COLLECT_UFS:-}
+    DOCUMENTO_MAX_MB: ${DOCUMENTO_MAX_MB:-80}
     CONTRATOS_DIAS: ${CONTRATOS_DIAS:-365}
     IA_API_KEY: ${IA_API_KEY:-}
     IA_MODELO: ${IA_MODELO:-claude-opus-5-6}
+    IA_MAX_CARACTERES: ${IA_MAX_CARACTERES:-600000}
     APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
     SMTP_URL: ${SMTP_URL:-}
     EMAIL_DE: ${EMAIL_DE:-}
     OPERADOR_EMAIL: ${OPERADOR_EMAIL:-}
+    FONTE_PARADA_HORAS: ${FONTE_PARADA_HORAS:-6}
     WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
     WHATSAPP_NUMERO_ID: ${WHATSAPP_NUMERO_ID:-}
+    WHATSAPP_API_URL: ${WHATSAPP_API_URL:-https://graph.facebook.com/v26.0}
+    WHATSAPP_MODELO_ALERTA: ${WHATSAPP_MODELO_ALERTA:-licita_alerta}
+    WHATSAPP_MODELO_CODIGO: ${WHATSAPP_MODELO_CODIGO:-licita_codigo}
+    WHATSAPP_MAX_DIA: ${WHATSAPP_MAX_DIA:-5}
   volumes: [arquivos:/dados]
 services:
   db:
@@ -32,6 +40,11 @@ services:
   migrate:
     <<: *worker
     command: ["node", "apps/worker/dist/migrate.js"]
+    environment:
+      DATABASE_OWNER_URL: postgres://postgres:${POSTGRES_PASSWORD:?defina}@db:5432/licita
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?defina}
+      DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD:?defina}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
     depends_on: { db: { condition: service_healthy } }
   worker:
     <<: *worker

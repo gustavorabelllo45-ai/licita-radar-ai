@@ -10,7 +10,9 @@ consulta="${DATABASE_OWNER_URL#*\?}"; [[ "$consulta" == "$DATABASE_OWNER_URL" ]]
 sem="${DATABASE_OWNER_URL%%\?*}"; destino="${sem%/*}/$temp$consulta"
 sql() { psql "$destino" -XAtq -v ON_ERROR_STOP=1 -c "$1"; }
 psql "$DATABASE_OWNER_URL" -Xq -v ON_ERROR_STOP=1 -c "create database $temp"
-trap 'psql "$DATABASE_OWNER_URL" -Xq -c "drop database if exists $temp with (force)"' EXIT
+# a limpeza automática do Postgres pode estar usando o temporário: tenta de novo em vez de deixá-lo para trás
+apagar() { for _ in 1 2 3 4 5 6; do psql "$DATABASE_OWNER_URL" -Xq -c "drop database if exists $temp with (force)" 2>/dev/null && return; sleep 3; done; echo "Não consegui apagar o banco temporário $temp. Apague à mão."; }
+trap apagar EXIT
 pg_restore --no-owner --exit-on-error --jobs=2 --dbname="$destino" "$arquivo"
 falhas=0; confere() { if [[ "$2" == "$3" ]]; then echo "ok    $1"; else echo "FALHA $1: $2 (esperado $3)"; falhas=1; fi; }
 confere "tabelas públicas sem RLS" "$(sql "select count(*) from pg_class where relnamespace='public'::regnamespace and relkind='r' and not relrowsecurity")" "$(psql "$DATABASE_OWNER_URL" -XAtqc "select count(*) from pg_class where relnamespace='public'::regnamespace and relkind='r' and not relrowsecurity")"

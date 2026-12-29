@@ -7,6 +7,7 @@ COPY packages/ai/package.json packages/ai/
 COPY packages/core/package.json packages/core/
 COPY packages/db/package.json packages/db/
 COPY packages/docs/package.json packages/docs/
+COPY packages/notify/package.json packages/notify/
 COPY packages/sources/package.json packages/sources/
 RUN npm ci
 COPY . .

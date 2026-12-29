@@ -18,8 +18,8 @@ const hashToken = (t: string) => createHash("sha256").update(t).digest();
 let falso: Promise<string> | undefined;
 
 export interface Sessao {
-  user_id: string; tenant_id: string; papel: "owner" | "admin" | "analista" | "leitor"; nome: string; email: string;
-  empresa: string; plano: string; is_demo: boolean; limites: { score: boolean; usuarios: number; analises_mes?: number };
+  user_id: string; tenant_id: string; papel: "owner" | "admin" | "analista" | "leitor"; nome: string; email: string; email_verificado: boolean;
+  empresa: string; plano: string; is_demo: boolean; limites: { score: boolean; usuarios: number; analises_mes?: number; whatsapp?: boolean };
 }
 export const DIAS_SESSAO = 14;
 
@@ -48,3 +48,13 @@ export async function entrar(pool: Pool, email: string, senha: string) {
 export const lerSessao = async (pool: Pool, token: string): Promise<Sessao | null> =>
   (await pool.query("select * from app.auth_session($1)", [hashToken(token)])).rows[0] ?? null;
 export const sair = (pool: Pool, token: string) => pool.query("select app.auth_logout($1)", [hashToken(token)]);
+
+/** Token de uso único enviado por e-mail; o banco guarda só o hash. null se não houver a quem enviar. */
+export async function criarToken(pool: Pool, email: string, tipo: "senha" | "email") {
+  const token = randomBytes(32).toString("base64url");
+  const u = (await pool.query("select * from app.auth_token_criar($1,$2,$3,$4)", [email, tipo, hashToken(token), tipo === "senha" ? 60 : 60 * 48])).rows[0] as { nome: string; email: string } | undefined;
+  return u ? { ...u, token } : null;
+}
+export const redefinirSenha = async (pool: Pool, token: string, senha: string) =>
+  (await pool.query("select app.auth_redefinir($1,$2) as u", [hashToken(token), await gerarHash(senha)])).rows[0].u != null;
+export const confirmarEmail = async (pool: Pool, token: string) => (await pool.query("select app.auth_confirmar_email($1) as ok", [hashToken(token)])).rows[0].ok as boolean;

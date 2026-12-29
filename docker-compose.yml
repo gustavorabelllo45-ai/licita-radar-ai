@@ -11,6 +11,12 @@ x-worker: &worker
     COLLECT_UFS: ${COLLECT_UFS:-}
     IA_API_KEY: ${IA_API_KEY:-}
     IA_MODELO: ${IA_MODELO:-claude-opus-5-6}
+    APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+    SMTP_URL: ${SMTP_URL:-}
+    EMAIL_DE: ${EMAIL_DE:-}
+    OPERADOR_EMAIL: ${OPERADOR_EMAIL:-}
+    WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+    WHATSAPP_NUMERO_ID: ${WHATSAPP_NUMERO_ID:-}
   volumes: [arquivos:/dados]
 services:
   db:
@@ -39,6 +45,8 @@ services:
       REDIS_URL: redis://redis:6379
       APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
     volumes: ["arquivos:/dados:ro"]
     ports: ["127.0.0.1:3000:3000"]
     depends_on: { migrate: { condition: service_completed_successfully } }

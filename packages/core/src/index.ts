@@ -6,3 +6,4 @@ export * from "./changes";
 export * from "./filters";
 export * from "./analise";
 export * from "./exigencias";
+export * from "./alertas";

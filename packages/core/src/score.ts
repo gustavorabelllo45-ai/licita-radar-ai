@@ -11,6 +11,8 @@ export interface Resultado {
   score: number; classificacao: "alta" | "boa" | "analisar" | "baixa";
   /** Percentual do peso total que pôde ser avaliado com dados reais. */
   confianca: number; criterios: Criterio[]; avisos: string[];
+  /** Nota sem o corte por suspensão ou cancelamento: diz se a licitação interessava antes de mudar. */
+  notaSemSituacao: number;
 }
 type Avaliacao = { fator: number | null; justificativa: string };
 export type OportunidadeScore = Pick<Oportunidade,
@@ -164,6 +166,7 @@ export function calcularScore(p: Perfil, o: OportunidadeScore, hoje = new Date()
     limitar(59, "Limitado a 59: a relação com o objeto é apenas um indício.");
   if (criterios[5]!.estado === "nao_atendido" && o.encerramentoPropostas && Date.parse(o.encerramentoPropostas) < hoje.getTime())
     limitar(39, "Limitado a 39: prazo encerrado.");
+  const notaSemSituacao = score;
   if (o.situacao !== "divulgada") limitar(39, `Limitado a 39: licitação ${o.situacao}.`);
-  return { score, confianca, criterios, avisos, classificacao: score >= 80 ? "alta" : score >= 60 ? "boa" : score >= 40 ? "analisar" : "baixa" };
+  return { score, notaSemSituacao, confianca, criterios, avisos, classificacao: score >= 80 ? "alta" : score >= 60 ? "boa" : score >= 40 ? "analisar" : "baixa" };
 }

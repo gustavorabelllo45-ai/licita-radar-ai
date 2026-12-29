@@ -28,7 +28,7 @@ export async function recalcular(pool: Pool, alvo: { tenantId?: string; ids?: st
          select $1, x.id, x.score, x.classificacao, x.confianca, x.detalhes, $2 from jsonb_to_recordset($3) as x(id uuid, score int, classificacao text, confianca int, detalhes jsonb)
          on conflict (tenant_id, opportunity_id) do update set score=excluded.score, classificacao=excluded.classificacao, confianca=excluded.confianca,
          detalhes=excluded.detalhes, perfil_versao=excluded.perfil_versao, calculado_em=now() where opportunity_matches.perfil_versao <= excluded.perfil_versao`,
-        [p.tenant_id, p.versao, JSON.stringify(res.map((r) => ({ id: r.id, score: r.score, classificacao: r.classificacao, confianca: r.confianca, detalhes: { criterios: r.criterios, avisos: r.avisos } })))]);
+        [p.tenant_id, p.versao, JSON.stringify(res.map((r) => ({ id: r.id, score: r.score, classificacao: r.classificacao, confianca: r.confianca, detalhes: { criterios: r.criterios, avisos: r.avisos, notaSemSituacao: r.notaSemSituacao } })))]);
       total += rows.length;
       ultimo = rows.at(-1)!.id;
     }

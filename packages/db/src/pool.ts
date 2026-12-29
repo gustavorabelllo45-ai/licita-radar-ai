@@ -23,8 +23,8 @@ export async function transacao<T>(pool: Pool, fn: (db: pg.PoolClient) => Promis
 }
 
 /** Único caminho da web para dados de cliente: fixa o tenant só dentro da transação. */
-export const comTenant = <T>(pool: Pool, tenantId: string, fn: (db: pg.PoolClient) => Promise<T>) =>
+export const comTenant = <T>(pool: Pool, tenantId: string, fn: (db: pg.PoolClient) => Promise<T>, userId = "") =>
   transacao(pool, async (db) => {
-    await db.query("select set_config('app.tenant_id', $1, true)", [tenantId]);
+    await db.query("select set_config('app.tenant_id', $1, true), set_config('app.user_id', $2, true)", [tenantId, userId]);
     return fn(db);
   });

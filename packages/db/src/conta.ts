@@ -35,6 +35,14 @@ export const adminEmpresas = async (db: Db, f: { busca?: string; status?: Status
 export const adminAssinatura = (db: Db, empresa: string, a: { plano: string; status: StatusAssinatura; ate: string | null }): Promise<boolean> => uma(db, "app.admin_assinatura($1,$2,$3,(($4::date + 1)::timestamp at time zone 'America/Sao_Paulo') - interval '1 second')", [empresa, a.plano, a.status, a.ate]);
 export const adminPlano = (db: Db, code: string, p: { preco: number | null; usuarios: number; analises: number; cartoes: number | null }): Promise<boolean> => uma(db, "app.admin_plano($1,$2,$3,$4,$5)", [code, p.preco, p.usuarios, p.analises, p.cartoes]);
 
+export type TipoEventoEmail = "hard" | "soft" | "atraso" | "spam" | "erro" | "desbloqueio";
+export interface EmailAdmin {
+  totais: Partial<Record<TipoEventoEmail, number>>; descadastros: number; enviados: number; total_bloqueados: number;
+  bloqueados: { email: string; motivo: "hard" | "soft" | "spam"; desde: string }[]; recentes: { id: number; email: string; tipo: TipoEventoEmail; motivo: string | null; ocorrido_em: string }[];
+}
+export const adminEmail = (db: Db): Promise<EmailAdmin> => uma(db, "app.admin_email()", []);
+export const adminDesbloquear = (db: Db, email: string): Promise<boolean> => uma(db, "app.admin_email_desbloquear($1)", [email]);
+
 // ---------- LGPD ----------
 export type ResultadoExclusao = "ok" | "sem_permissao" | "demonstracao" | "ultimo_dono";
 export const exportarPessoa = (db: Db): Promise<Record<string, unknown>> => uma(db, "app.exportar_pessoa()", []);

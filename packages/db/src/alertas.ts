@@ -119,7 +119,7 @@ export async function lerPreferencias(db: Db) {
   return { prefs: preferenciasSchema.catch(preferenciasSchema.parse({})).parse(p?.dados ?? {}), whatsapp: (w ?? null) as { telefone: string; confirmado_em: Date | null; aguardando: boolean | null } | null,
     envios: (await db.query("select canal, status, quantidade, resumo, coalesce(enviado_em, criado_em) as em from deliveries order by criado_em desc limit 10")).rows as { canal: Canal; status: string; quantidade: number; resumo: boolean; em: Date }[] };
 }
-export const salvarPreferencias = (db: Db, p: Preferencias) => db.query("update notification_preferences set dados=$1, atualizado_em=now()", [p]);
+export const salvarPreferencias = (db: Db, p: Preferencias) => db.query("select app.preferencias_salvar($1)", [p]);
 export type InicioWhatsapp = "ok" | "sem_permissao" | "demonstracao" | "plano" | "aguarde";
 export const iniciarWhatsapp = async (db: Db, telefone: string, codigo: Buffer, texto: string) => (await db.query("select app.whatsapp_iniciar($1,$2,$3) r", [telefone, codigo, texto])).rows[0].r as InicioWhatsapp;
 export const confirmarWhatsapp = async (db: Db, codigo: Buffer) => (await db.query("select app.whatsapp_confirmar($1) r", [codigo])).rows[0].r as "ok" | "expirado" | "bloqueado" | "errado";
@@ -127,5 +127,11 @@ export const removerWhatsapp = (db: Db) => db.query("select app.whatsapp_remover
 export const pararWhatsapp = async (pool: Pool, quem: { telefone?: string; bsuid?: string; mensagem?: string }) => (await pool.query("select app.whatsapp_parar($1,$2,$3) n", [quem.telefone ?? null, quem.bsuid ?? null, quem.mensagem ?? null])).rows[0].n as number;
 export const statusWhatsapp = (pool: Pool, id: string, status: "entregue" | "lida" | "falha", erro: string | null, bsuid: string | null) => pool.query("select app.whatsapp_status($1,$2,$3,$4)", [id, status, erro, bsuid]);
 export const cancelarEmail = async (pool: Pool, token: string) => (await pool.query("select app.email_cancelar($1) r", [token])).rows[0].r as boolean;
-export const emailDevolvido = async (pool: Pool, a: { email: string; tipo: "devolucao" | "denuncia"; em: Date; mensagem: string | null }) => (await pool.query("select app.email_devolvido($1,$2,$3,$4) r", [a.email, a.tipo, a.em, a.mensagem])).rows[0].r as boolean;
+export type TipoFalhaEmail = "hard" | "soft" | "atraso" | "spam" | "erro";
+export interface EventoEmail { evento: string; email: string; tipo: TipoFalhaEmail; motivo: string | null; em: Date; mensagem: string | null }
+export const registrarEventoEmail = async (pool: Pool, e: EventoEmail) => (await pool.query("select app.email_evento($1,$2,$3,$4,$5,$6) r", [e.evento, e.email, e.tipo, e.motivo, e.em, e.mensagem])).rows[0].r as "repetido" | "registrado" | "bloqueado";
+/** Falha vista pelo worker ao enviar. `inexistente` só quando o servidor disse que a caixa não existe. */
+export const registrarFalhaEnvio = async (pool: Pool, email: string, inexistente: boolean, motivo: string) => { await pool.query("select app.email_falha_envio($1,$2,$3)", [email, inexistente, motivo]); };
+export const emailBloqueado = async (pool: Pool, email: string, pedidoPelaPessoa: boolean) => (await pool.query("select app.email_bloqueado($1,$2) r", [email, pedidoPelaPessoa])).rows[0].r as boolean;
+export const minhasFalhasEmail = async (db: Db) => (await db.query("select * from app.minhas_falhas_email()")).rows as { tipo: TipoFalhaEmail; motivo: string | null; ocorrido_em: Date }[];
 export const meuEmailDevolvido = async (db: Db) => (await db.query("select app.meu_email_devolvido() r")).rows[0].r as boolean;

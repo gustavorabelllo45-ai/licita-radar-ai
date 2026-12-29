@@ -32,6 +32,7 @@ async function despachar(ctx: ContextoAlertas) {
     } catch (x) {
       const repetir = x instanceof EnvioErro && x.repetir && e.tentativas < MAX_TENTATIVAS;
       await db.envioFalhou(ctx.pool, e.id, (x as Error).message, repetir ? 5 * 3 ** (e.tentativas - 1) : null);
+      if (!repetir && e.canal === "email") await db.registrarFalhaEnvio(ctx.pool, para, x instanceof EnvioErro && x.inexistente, (x as Error).message);
       ctx.log.warn({ envio: e.id, canal: e.canal, tentativa: e.tentativas, repetir, erro: (x as Error).message }, "falha no envio de alerta");
       falhas++;
     }
@@ -52,12 +53,16 @@ export async function varrerAlertas(ctx: ContextoAlertas, agora = new Date()) {
 }
 
 export type MensagemAvulsa = { tipo: "senha" | "email"; para: string; nome: string; token: string } | { tipo: "convite"; para: string; empresa: string; quem: string; token: string } | { tipo: "codigo"; para: string; codigo: string };
-export async function enviarMensagem(ctx: ContextoAlertas, m: MensagemAvulsa) {
+export async function enviarMensagem(ctx: ContextoAlertas, m: MensagemAvulsa, ultima = false) {
+  // a confirmação sai mesmo bloqueada: é como a pessoa prova que o endereço voltou. A web limita os pedidos
+  if ((m.tipo === "senha" || m.tipo === "convite") && await db.emailBloqueado(ctx.pool, m.para, m.tipo === "senha")) { ctx.log.warn({ tipo: m.tipo }, "mensagem não enviada: endereço bloqueado"); return "bloqueada"; }
   try {
     if (m.tipo === "codigo") { if (!ctx.whatsapp) throw new EnvioErro("WhatsApp não configurado", false); await ctx.whatsapp.codigo(m.para, m.codigo); }
     else { if (!ctx.email) throw new EnvioErro("E-mail não configurado", false); await ctx.email.enviar(m.para, m.tipo === "convite" ? emailConvite(m.empresa, m.quem, ctx.origem, m.token) : (m.tipo === "senha" ? emailSenha : emailConfirmacao)(m.nome, ctx.origem, m.token)); }
   } catch (e) {
-    if (e instanceof EnvioErro && !e.repetir) { ctx.log.error({ tipo: m.tipo, erro: e.message }, "mensagem não enviada"); return "falha"; }
+    const definitiva = e instanceof EnvioErro && !e.repetir;
+    if (m.tipo !== "codigo" && ctx.email && (definitiva || ultima)) await db.registrarFalhaEnvio(ctx.pool, m.para, e instanceof EnvioErro && e.inexistente, (e as Error).message);
+    if (definitiva) { ctx.log.error({ tipo: m.tipo, erro: e.message }, "mensagem não enviada"); return "falha"; }
     throw e;
   }
   return "enviada";

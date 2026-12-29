@@ -60,7 +60,7 @@ const trabalhos = [
     ? avisarFontesParadas(ctx, env.FONTE_PARADA_HORAS, env.OPERADOR_EMAIL, async (fonte) => (await redis.set(`licita:parada:${fonte}`, "1", "EX", 43_200, "NX")) === "OK")
     : varrerAlertas(ctx), { connection, concurrency: 1, lockDuration: 120_000 }),
   // códigos e links de acesso, pedidos pela web: não esperam a varredura
-  new Worker("mensagens", (job: Job) => enviarMensagem(ctx, job.data), { connection, concurrency: 5 }),
+  new Worker("mensagens", (job: Job) => enviarMensagem(ctx, job.data, job.attemptsMade + 1 >= (job.opts.attempts ?? 1)), { connection, concurrency: 5 }),
   new Worker("scores", async (job: Job<{ tenantId?: string }>) => {
     if (job.name === "limpeza") return limparVencidos(ctx.pool);
     if (job.name !== "testes") return recalcular(ctx.pool, job.data);

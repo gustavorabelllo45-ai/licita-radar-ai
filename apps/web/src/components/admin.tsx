@@ -16,3 +16,7 @@ export function EditarPlano({ p }: { p: { code: string; nome: string; preco: num
   return <form className="cartao space-y-3 p-4" onSubmit={async (e) => { e.preventDefault(); const d = new FormData(e.currentTarget), n = (k: string) => d.get(k) === "" ? null : Number(d.get(k)); try { await api(`/api/v1/admin/planos/${p.code}`, "PUT", { preco: n("preco"), usuarios: n("usuarios"), analises: n("analises"), cartoes: n("cartoes") }); setM({ t: "Salvo. Já vale para todas as empresas do plano." }); r.refresh(); } catch (x) { const z = x as ErroForm; setM({ t: Object.values(z.campos)[0] ?? z.message, erro: true }); } }}>
     <h3 className="font-semibold">{p.nome}</h3>{campo("preco", "Preço mensal (R$, vazio = a definir)", true)}{campo("usuarios", "Usuários", false)}{campo("analises", "Análises por mês", false)}{campo("cartoes", "Licitações no CRM (vazio = sem limite)", true)}<button className="botao-2">Salvar</button><p role="status" className={`text-sm ${m?.erro ? "text-critico" : "text-suave"}`}>{m?.t}</p></form>;
 }
+export function Desbloquear({ email }: { email: string }) {
+  const r = useRouter(), [erro, setErro] = useState("");
+  return <span><button className="botao-2" aria-label={`Desbloquear ${email}`} onClick={() => api("/api/v1/admin/email", "DELETE", { email }).then(() => r.refresh(), (e: Error) => setErro(e.message))}>Desbloquear</button>{erro && <span role="alert" className="block text-critico">{erro}</span>}</span>;
+}

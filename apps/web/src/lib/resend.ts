@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import type { EventoEmail } from "@licita/db";
 
 const TOLERANCIA_S = 300;
 /** Assinatura no padrão Standard Webhooks (Svix): HMAC de "id.horário.corpo". O horário limita a repetição de um aviso capturado. */
@@ -10,10 +11,16 @@ export function assinaturaValida(segredo: string, h: Headers, corpo: string, ago
   return (h.get("svix-signature") ?? "").split(" ").some((a) => { const b = Buffer.from(a); return b.length === certa.length && timingSafeEqual(b, certa); });
 }
 
-interface Evento { type?: string; created_at?: string; data?: { to?: unknown; message_id?: string; bounce?: { type?: string } } }
-/** Só interessa o que é definitivo. Caixa cheia e servidor fora do ar são passageiros, e o provedor já tenta de novo. */
-export function lerEvento(e: Evento): { tipo: "devolucao" | "denuncia"; para: string[]; em: Date; mensagem: string | null } | null {
-  const tipo = e?.type === "email.complained" ? "denuncia" : e?.type === "email.suppressed" || (e?.type === "email.bounced" && e.data?.bounce?.type?.toLowerCase() === "permanent") ? "devolucao" : null;
-  const em = new Date(e?.created_at ?? NaN), para = Array.isArray(e?.data?.to) ? e.data.to.filter((x): x is string => typeof x === "string").map((x) => x.trim()).slice(0, 50) : [];
-  return tipo && para.length && !Number.isNaN(em.getTime()) ? { tipo, para, em, mensagem: typeof e.data?.message_id === "string" ? e.data.message_id : null } : null;
+interface Evento { type?: string; created_at?: string; data?: { to?: unknown; message_id?: unknown; bounce?: Detalhe; suppressed?: Detalhe; failed?: { reason?: unknown } } }
+interface Detalhe { type?: unknown; subType?: unknown; message?: unknown }
+/** Problema da mensagem, não do endereço: entra no histórico sem contar para o bloqueio. */
+const CONTEUDO = new Set(["contentrejected", "messagetoolarge", "attachmentrejected"]);
+const TIPOS: Record<string, EventoEmail["tipo"]> = { "email.complained": "spam", "email.suppressed": "hard", "email.delivery_delayed": "atraso", "email.failed": "erro" };
+export function lerEvento(e: Evento, id: string): EventoEmail[] {
+  const d = e?.data, b = d?.bounce ?? d?.suppressed, sub = typeof b?.subType === "string" ? b.subType.toLowerCase() : "";
+  const tipo = e?.type === "email.bounced" ? (String(b?.type).toLowerCase() === "permanent" ? "hard" as const : CONTEUDO.has(sub) ? "erro" as const : "soft" as const) : TIPOS[e?.type ?? ""];
+  const em = new Date(e?.created_at ?? NaN);
+  if (!tipo || Number.isNaN(em.getTime()) || !Array.isArray(d?.to)) return [];
+  const motivo = [b?.subType ?? b?.type, b?.message ?? d.failed?.reason].filter((x) => typeof x === "string" && x).join(": ") || null;
+  return d.to.filter((x): x is string => typeof x === "string" && x.includes("@")).slice(0, 50).map((email) => ({ evento: id, email: email.trim(), tipo, motivo, em, mensagem: typeof d.message_id === "string" ? d.message_id : null }));
 }

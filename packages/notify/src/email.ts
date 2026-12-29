@@ -19,7 +19,7 @@ export class Email {
       return r.messageId;
     } catch (e) {
       const x = e as Error & { responseCode?: number; code?: string };
-      throw new EnvioErro(`SMTP: ${x.message}`, x.responseCode ? x.responseCode < 500 : x.code !== "EAUTH" && x.code !== "EENVELOPE");
+      throw new EnvioErro(`SMTP: ${x.message}`, x.responseCode ? x.responseCode < 500 : x.code !== "EAUTH" && x.code !== "EENVELOPE", x.responseCode === 550 && /\b5\.1\.(1|10)\b/.test(x.message));
     }
   }
 }

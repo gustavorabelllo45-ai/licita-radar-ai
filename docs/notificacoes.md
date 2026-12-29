@@ -19,17 +19,25 @@ Regras: nada sai fora do horário escolhido nem no fim de semana sem autorizaç�
 
 Só recebe quem confirmou o endereço. Todo alerta traz cancelamento com um clique.
 
-### Devoluções e spam (Resend)
+### Devoluções, spam e descadastro (Resend)
 
-No painel do Resend, crie um webhook para `https://SEU-DOMINIO/api/v1/webhooks/resend` com os eventos `email.bounced`, `email.complained` e `email.suppressed`. Copie o segredo (`whsec_...`) para `RESEND_WEBHOOK_SECRET`. Sem ele, o endereço responde 404.
+No painel do Resend, crie um webhook para `https://SEU-DOMINIO/api/v1/webhooks/resend` com os eventos `email.bounced`, `email.complained`, `email.suppressed`, `email.delivery_delayed` e `email.failed`. Copie o segredo (`whsec_...`) para `RESEND_WEBHOOK_SECRET`. Sem ele, o endereço responde 404.
 
-| Aviso | O que o sistema faz |
-|---|---|
-| Devolução definitiva ou endereço bloqueado pelo Resend | Desfaz a confirmação do e-mail. Os alertas por e-mail param, e a pessoa vê o aviso em Alertas |
-| Devolução passageira (caixa cheia, servidor fora) | Nada: o Resend tenta de novo |
-| Marcado como spam | Desliga os alertas por e-mail e registra em `consents` |
+| Aviso | Tipo no histórico | O que o sistema faz |
+|---|---|---|
+| Devolução definitiva ou endereço na lista de bloqueio do Resend | `hard` | Bloqueia na hora e desfaz a confirmação do e-mail |
+| Devolução passageira (caixa cheia, servidor fora) | `soft` | Bloqueia ao falhar em 5 dias diferentes dentro de 14 |
+| Marcado como spam | `spam` | Desliga os alertas por e-mail, registra em `consents` e impede convites. A senha que a própria pessoa pedir ainda sai |
+| Atraso | `atraso` | Só histórico: o Resend continua tentando |
+| Mensagem recusada pelo conteúdo ou por configuração nossa | `erro` | Só histórico: não é problema do endereço |
 
-A pessoa volta a receber quando confirma o e-mail de novo. O Resend mantém o endereço bloqueado depois da devolução: se o link não chegar, remova-o da lista de bloqueio (Suppressions) no painel. Recusa imediata do SMTP não desfaz a confirmação, porque também pode ser erro de configuração do nosso domínio.
+O worker também registra as recusas que recebe ao enviar. Só a resposta 550 com código 5.1.1 ou 5.1.10 (caixa inexistente) bloqueia, porque as demais podem ser erro nosso.
+
+- **Endereço bloqueado** não recebe alerta, convite nem link de senha. Só o link de confirmação sai, uma vez por dia, a pedido da pessoa. Abrir o link desbloqueia.
+- **Desbloquear pela administração:** em Administração, Entrega de e-mail. O Resend tem a própria lista (Suppressions): remova o endereço lá também. Denúncia de spam só a pessoa desfaz, religando os alertas.
+- **Histórico:** a pessoa vê as próprias falhas em Preferências de alertas; a administração vê todas. Guardado por 180 dias e apagado com a conta.
+- **Descadastro** pela tela, pelo link do e-mail ou por spam fica em `consents`, com data e origem.
+- O Resend exige devolução abaixo de 4% e denúncia abaixo de 0,08%, e o Gmail não informa denúncias a ele.
 
 Outro provedor exige uma rota própria, porque cada um tem seu formato.
 

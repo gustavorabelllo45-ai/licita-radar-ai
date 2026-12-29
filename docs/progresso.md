@@ -13,7 +13,7 @@ Atualizado em 29/12/2026.
 ## Verificado com as APIs reais
 
 - `npm run test:live`: 5 de 5 (PNCP proposta, publicação, atualização, documentos e itens; Compras.gov.br).
-- Coleta gravada, São Paulo: 2.393 pregões e 447 concorrências abertas no PNCP, sem registro inválido.
+- Coleta gravada, São Paulo: 2.393 pregões e 447 concorrências abertas no PNCP, sem registro inválido. A coleta de atualizações de pregão foi interrompida manualmente após 1.100 registros e a de dispensa não rodou; o cursor retoma da mesma página.
 - Compras.gov.br, São Paulo: 221 registros, dos quais 220 se uniram a licitações já coletadas no PNCP. Nenhuma duplicata e nenhum aviso falso de mudança.
 - Documentos e itens obtidos para as licitações compatíveis.
 

@@ -55,7 +55,10 @@ export async function detalharOportunidade(db: Db, id: string, comScore: boolean
     ...o,
     fontes: await q("select source, external_id, endpoint, primeira_coleta, ultima_coleta from opportunity_sources where opportunity_id=$1 order by source"),
     mudancas: await q("select tipo, campos, source, detectado_em from opportunity_changes where opportunity_id=$1 order by id desc limit 50"),
-    documentos: await q("select titulo, tipo, url, publicado_em from opportunity_documents where opportunity_id=$1 order by publicado_em nulls last, titulo"),
+    documentos: await q(`select d.id, d.titulo, d.tipo, d.url, d.publicado_em, d.verificado_em, d.erro, d.ativo,
+        (select coalesce(json_agg(json_build_object('id', v.id, 'versao', v.versao, 'status', v.status, 'paginas', v.paginas, 'paginas_ocr', v.paginas_ocr, 'avisos', v.avisos, 'trechos', v.trechos,
+          'diferencas', v.diferencas, 'baixado_em', v.baixado_em) order by v.versao desc), '[]') from document_versions v where v.document_id=d.id) as versoes
+       from opportunity_documents d where d.opportunity_id=$1 order by d.publicado_em nulls last, d.titulo`),
     itens: await q("select numero, descricao, tipo, quantidade, unidade, valor_unitario, valor_total, criterio_julgamento, beneficio from opportunity_items where opportunity_id=$1 order by numero limit 500"),
   };
 }

@@ -87,11 +87,13 @@ export async function gravarDetalhes(pool: Pool, id: string, fonte: string, docs
     for (const d of docs) {
       const r = await db.query(
         `insert into opportunity_documents (opportunity_id, external_id, titulo, tipo, url, publicado_em) values ($1,$2,$3,$4,$5,$6)
-         on conflict (opportunity_id, external_id) do update set titulo=excluded.titulo, tipo=excluded.tipo, url=excluded.url returning (xmax = 0) as novo`,
+         on conflict (opportunity_id, external_id) do update set titulo=excluded.titulo, tipo=excluded.tipo, url=excluded.url, ativo=true returning (xmax = 0) as novo`,
         [id, d.externalId, d.titulo, d.tipo, d.url, d.publicadoEm]);
       if (r.rows[0].novo && !primeira)
         await db.query("insert into opportunity_changes (opportunity_id, tipo, campos, source) values ($1,'documento',$2,$3)", [id, { documento: { de: null, para: d.titulo } }, fonte]);
     }
+    // o que o órgão retirou continua no histórico, mas sai da análise
+    await db.query("update opportunity_documents set ativo=false where opportunity_id=$1 and ativo and external_id <> all($2)", [id, docs.map((d) => d.externalId)]);
     for (const i of itens)
       await db.query(
         `insert into opportunity_items (opportunity_id, numero, descricao, tipo, quantidade, unidade, valor_unitario, valor_total, criterio_julgamento, beneficio)

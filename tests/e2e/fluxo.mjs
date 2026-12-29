@@ -20,6 +20,13 @@ await p.goto(`${base}/oportunidades`); await foto("oportunidades");
 await p.fill("#q", "logistica reversa"); await p.selectOption("#uf", "SP"); await p.click("button:text('Filtrar')"); await p.waitForURL(/q=logistica/);
 const nomes = await p.locator("section[aria-label=Resultados] li a").allTextContents(); assert.ok(nomes.length && nomes.every((n) => /logística reversa/i.test(n))); assert.equal(await p.inputValue("#q"), "logistica reversa"); ok(`busca sem acento filtra (${nomes.length})`);
 await p.locator("section[aria-label=Resultados] li a").first().click(); await p.getByRole("heading", { name: "Compatibilidade" }).waitFor(); await foto("detalhe"); ok("detalhe explica a nota");
+const exemplos = (await (await ctx.request.get(`${base}/api/v1/oportunidades?q=caminhoes%20com%20motorista&porPagina=100&situacao=todas`)).json()).itens; let comAnalise;
+for (const e of exemplos) if ((await (await ctx.request.get(`${base}/api/v1/oportunidades/${e.id}/analise`)).json()).analise) { comAnalise = e.id; break; }
+assert.ok(comAnalise); const volta = p.url(); await p.goto(`${base}/oportunidades/${comAnalise}`); await p.getByText("Exemplo fictício, escrito para demonstração.").waitFor();
+await p.locator("#analise summary").first().click(); await p.locator("#analise blockquote").first().waitFor(); assert.ok(await p.getByText("NÃO IDENTIFICADO NO DOCUMENTO").count() >= 1); await foto("analise"); ok("análise com citações e lacunas declaradas");
+assert.equal((await ctx.request.post(`${base}/api/v1/oportunidades/${comAnalise}/analise`, { headers: { origin: base } })).status() >= 400, true);
+const versao = (await (await ctx.request.get(`${base}/api/v1/oportunidades/${comAnalise}`)).json()).documentos[0].versoes[0].id, copia = await ctx.request.get(`${base}/api/v1/documentos/${versao}`);
+assert.match(copia.headers()["content-disposition"], /^attachment/); assert.match(await copia.text(), /DOCUMENTO FICTÍCIO/); await p.goto(volta); ok("cópia do documento baixa como anexo");
 const id = p.url().split("/").at(-1), nota = async () => (await (await ctx.request.get(`${base}/api/v1/oportunidades/${id}`)).json()).score, antes = await nota();
 await p.goto(`${base}/perfil`); await foto("perfil");
 await p.fill("#cnpj", "123"); await p.click("button:text('Salvar perfil')"); await p.getByText("CNPJ inválido").waitFor(); await p.fill("#cnpj", ""); ok("perfil valida CNPJ");
@@ -28,8 +35,8 @@ let depois = antes; for (let i = 0; i < 40 && depois === antes; i++) { await p.w
 await p.fill("#valorMinimo", minimo); await p.click("button:text('Salvar perfil')"); await p.waitForTimeout(500);
 await p.goto(`${base}/fontes`); await foto("fontes");
 await p.setViewportSize({ width: 390, height: 844 });
-for (const r of ["painel", "oportunidades", `oportunidades/${id}`, "perfil", "fontes"]) { await p.goto(`${base}/${r}`); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `estouro em ${r}`); if (r === "painel" || r === "oportunidades") await foto(`${r}-celular`, false); } ok("sem rolagem lateral no celular");
+for (const r of ["painel", "oportunidades", `oportunidades/${id}`, `oportunidades/${comAnalise}`, "perfil", "fontes"]) { await p.goto(`${base}/${r}`); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `estouro em ${r}`); if (r === "painel" || r === "oportunidades") await foto(`${r}-celular`, false); } ok("sem rolagem lateral no celular");
 await p.locator("button:text('Sair'):visible").click(); await p.waitForURL("**/entrar");
 await p.goto(`${base}/cadastro`); await p.fill("#nome", "Teste"); await p.fill("#empresa", "Empresa E2E"); await p.fill("#email", `e2e-${Date.now()}@teste.invalid`); await p.fill("#senha", "senha-bem-longa-1"); await p.check("[name=termos]"); await p.click("button.botao"); await p.waitForURL("**/perfil");
-const r = await (await ctx.request.get(`${base}/api/v1/oportunidades?situacao=todas&porPagina=100`)).json(); assert.ok(r.itens.every((i) => !i.is_demo)); assert.equal((await ctx.request.get(`${base}/api/v1/oportunidades/${id}`)).status(), 404); ok("conta real não enxerga dados fictícios");
+const r = await (await ctx.request.get(`${base}/api/v1/oportunidades?situacao=todas&porPagina=100`)).json(); assert.ok(r.itens.every((i) => !i.is_demo)); assert.equal((await ctx.request.get(`${base}/api/v1/oportunidades/${id}`)).status(), 404); assert.equal((await ctx.request.get(`${base}/api/v1/documentos/${versao}`)).status(), 404); ok("conta real não enxerga dados fictícios");
 assert.deepEqual(erros, []); ok("nenhum erro no console"); await b.close();

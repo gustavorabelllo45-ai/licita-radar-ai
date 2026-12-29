@@ -12,17 +12,20 @@ Estimativas para planejamento. Preços de hospedagem são ordem de grandeza e **
 
 WhatsApp é cobrado por mensagem pela Meta; consultar a tabela vigente antes de definir o preço do plano.
 
-## Análise de edital por IA (Fase 3)
+## Análise de edital por IA
 
-Premissa: 60 mil tokens de entrada e 5 mil de saída por edital. A medir com editais reais.
+Tamanho medido em duas licitações reais; tokens **estimados** em 3 caracteres por token, com 10 mil tokens de saída. O consumo exato só será conhecido na primeira chamada real, que fica gravada em `opportunity_analyses`.
 
-| Modelo | Por edital | Em lote (50%) | 1.000 editais em lote |
-|---|---|---|---|
-| Claude Opus 5.6 (US$ 4 / 20 por milhão) | US$ 0,34 | US$ 0,17 | US$ 170 |
-| Claude Sonnet 5.6 (US$ 2 / 10) | US$ 0,17 | US$ 0,085 | US$ 85 |
-| Claude Haiku 5.5 (US$ 0,10 / 0,50 até 100 mil tokens) | US$ 0,0085 | US$ 0,004 | US$ 4 |
+| Licitação | Páginas | Caracteres | Opus 5.6 (US$ 4 / 20 por milhão) | Sonnet 5.6 (US$ 2 / 10) |
+|---|---|---|---|---|
+| USP, transporte de móveis | 66 | 148 mil | US$ 0,40 | US$ 0,20 |
+| Pirajuí, almoxarifado | 194 | 401 mil | US$ 0,74 | US$ 0,37 |
 
-A análise do edital é igual para todos os clientes: será feita uma vez e reaproveitada, só para licitações com nota suficiente. O modelo será escolhido por teste de qualidade com editais reais.
+O teto de 600 mil caracteres limita cada análise a cerca de US$ 1 no Opus.
+
+**Efeito no preço dos planos:** com Opus e editais longos, um cliente que use toda a cota custa até cerca de US$ 22 por mês no Pro (30 análises) e US$ 110 no Premium (150). O reaproveitamento entre clientes reduz isso. As cotas são hipótese e ficam na tabela `plans`.
+
+Download, OCR e busca de cláusulas não têm custo por uso. OCR leva menos de 1 s por página. Reserve disco para os originais: as duas licitações ocupam 5 MB.
 
 # Riscos
 

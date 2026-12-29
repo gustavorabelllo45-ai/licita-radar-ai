@@ -16,6 +16,8 @@ flowchart LR
 | `packages/core` | Regras puras: perfil, nota, detecção de mudanças, filtros |
 | `packages/sources` | Clientes HTTP próprios das fontes e normalização |
 | `packages/db` | Migrações, RLS, gravação e consultas |
+| `packages/docs` | Extração de texto por página, OCR, comparação de versões, cláusulas por busca |
+| `packages/ai` | Chamada à API Claude e verificação das citações |
 | `apps/worker` | Agendamento, coleta retomável, recálculo |
 | `apps/web` | Next.js: páginas e API REST |
 
@@ -25,13 +27,13 @@ flowchart LR
 2. **Autenticação própria em Postgres, compatível com Supabase.** O Supabase entra como Postgres gerenciado. O tenant vem de `app.tenant_id`, fixado por transação. Evita depender de um fornecedor e permite testar o isolamento localmente. Falta: recuperação de senha e verificação de e-mail (Fase 4, dependem de envio de e-mail).
 3. **Três papéis no banco.** Dono (só migração), `licita_app` (sempre sob RLS, sem acesso a senhas ou sessões) e `licita_worker` (sem acesso a usuários).
 4. **Demo separado de real no banco.** Uma política RLS e uma restrição `CHECK` impedem a mistura.
-5. **Python só na Fase 3**, para PDF e OCR. **n8n** e **MCP** não são necessários ao funcionamento; o MCP pode ser acrescentado sobre a API.
+5. **PDF e OCR sem serviço Python.** Poppler e Tesseract são chamados pelo worker como processos isolados, com tempo limite e sem acesso às credenciais. **n8n** e **MCP** não são necessários ao funcionamento; o MCP pode ser acrescentado sobre a API.
 
 ## Banco
 
 - **Públicas:** `opportunities`, `opportunity_sources` (conteúdo original e datas de coleta), `opportunity_changes`, `opportunity_documents`, `opportunity_items`, `collection_runs`, `collection_cursors`.
 - **Do cliente (RLS):** `tenants`, `memberships`, `company_profiles`, `opportunity_matches`, `audit_logs`. `users` e `sessions` só são acessíveis por funções específicas.
-- **Previstas:** Fase 3: `document_versions`, `document_analyses`. Fase 4: `notification_preferences`, `notifications`, `consents`. Fase 5: `crm_cards`, `crm_comments`, `crm_tasks`, `usage_counters`, `subscriptions`.
+- **Previstas:** Fase 4: `notification_preferences`, `notifications`, `consents`. Fase 5: `crm_cards`, `crm_comments`, `crm_tasks`, `usage_counters`, `subscriptions`.
 
 ## Coleta
 
@@ -43,4 +45,20 @@ Os pesos são os do briefing (30/15/15/20/10/10). Critério sem dados vale metad
 
 O objeto é lido em três níveis: núcleo (o que se contrata) vale cheio; atividade acessória vale metade; menção só na informação complementar vale 30%. Em compras de bens, serviços citados não contam. Termos amplos ("distribuição", "logística") valem metade. Relação que é só indício limita a nota a 59. As equivalências do setor ("almoxarifado" para gestão de estoque) ficam em `packages/core/src/equivalencias.ts`.
 
- O critério técnico fica sem informação até a leitura do edital (Fase 3).
+O critério técnico compara os documentos de habilitação localizados no edital com os cadastrados no perfil. Sem edital lido ou sem cadastro, fica sem informação.
+
+## Leitura de editais
+
+1. O worker baixa os documentos das licitações com nota 60 ou mais, ou pedidas por um cliente. Só do host do PNCP, sem seguir redirecionamento e com limite de tamanho.
+2. O original é guardado pelo hash do conteúdo. Conteúdo diferente gera nova versão, comparação de trechos e registro no histórico. Se o órgão publica a retificação como arquivo novo, ela é comparada com o documento do mesmo tipo mais parecido.
+3. O texto é extraído por página (PDF, DOCX, XLSX, ODT, ZIP). Página sem texto passa por OCR. O que não foi lido vira aviso na tela.
+4. Uma busca por termos localiza cláusulas e documentos de habilitação, sem IA e sem custo por uso.
+
+Tabelas: `document_versions`, `document_pages` (só o worker lê), `opportunity_analyses`, `analysis_requests` (do cliente, sob RLS).
+
+## LICITA AI
+
+- **Uma análise por conjunto de documentos**, reaproveitada por todas as empresas. Cada empresa só vê o que pediu, dentro da cota do plano, conferida no banco com a empresa travada.
+- **Citação conferida em código.** Cada afirmação traz página e trecho literal. Se o trecho não existe no documento, a afirmação é descartada. Número fora do trecho citado gera aviso. Campo sem prova aparece como NÃO IDENTIFICADO NO DOCUMENTO. Isso prova que o trecho existe, não que a interpretação está certa.
+- **Edital não é confiável.** Entra entre marcadores aleatórios, o modelo não tem ferramentas e a resposta só pode ter o formato previsto.
+- **Falha** definitiva avisa o cliente e devolve a cota. Consumo e custo ficam registrados e não são visíveis à web.

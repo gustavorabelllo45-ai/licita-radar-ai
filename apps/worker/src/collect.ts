@@ -101,9 +101,9 @@ export async function alvos(pool: Pool, modalidades: number[], ufs: string[]): P
   return out;
 }
 
-export async function detalhar(ctx: Contexto, limite = 100) {
+export async function detalhar(ctx: Contexto, limite = 100, id?: string) {
   let ok = 0, falhas = 0;
-  for (const o of await pendentesDeDetalhe(ctx.pool, limite)) {
+  for (const o of await pendentesDeDetalhe(ctx.pool, limite, id)) {
     try {
       const docs = await ctx.pncp.documentos(o.cnpj, o.ano, o.sequencial);
       await gravarDetalhes(ctx.pool, o.id, "PNCP", docs, await ctx.pncp.itens(o.cnpj, o.ano, o.sequencial));

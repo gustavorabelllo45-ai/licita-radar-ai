@@ -15,7 +15,9 @@ function criar() {
   const u = new URL(process.env.REDIS_URL ?? "redis://localhost:6379");
   const scores = new Queue("scores", { connection: { host: u.hostname, port: Number(u.port || 6379), username: u.username || undefined, password: decodeURIComponent(u.password) || undefined, tls: u.protocol === "rediss:" ? {} : undefined, enableOfflineQueue: false } });
   scores.on("error", () => {});
-  return { pool: criarPool(url), redis, scores };
+  const analises = new Queue("analises", { connection: scores.opts.connection, defaultJobOptions: { attempts: 3, backoff: { type: "exponential", delay: 60_000 }, removeOnComplete: 500, removeOnFail: 1000 } });
+  analises.on("error", () => {});
+  return { pool: criarPool(url), redis, scores, analises };
 }
 const g = globalThis as { __licita?: ReturnType<typeof criar> };
 export const infra = () => (g.__licita ??= criar());
@@ -44,6 +46,8 @@ export async function limitar(chave: string, max: number, segundos = 60) {
     console.error(JSON.stringify({ level: "error", msg: "rate limit indisponível", erro: (e as Error).message }));
   }
 }
+/** O worker renova este sinal enquanto tiver IA configurada; a web nunca recebe a chave. */
+export const iaAtiva = async () => (await infra().redis.exists("licita:ia").catch(() => 0)) === 1;
 export async function ip() {
   // X-Forwarded-For é forjável; só vale o trecho escrito pelos proxies confiáveis
   const n = Number(process.env.TRUSTED_PROXIES ?? 0);

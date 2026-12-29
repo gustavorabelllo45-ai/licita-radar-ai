@@ -4,7 +4,7 @@ Monitoramento de licitações públicas brasileiras com dados oficiais e nota de
 
 ## Rodar localmente
 
-Requer Node 22+, PostgreSQL 16 e Redis 7.
+Requer Node 22+, PostgreSQL 16, Redis 7 e, para ler editais, `poppler-utils`, `tesseract-ocr` e `tesseract-ocr-por`.
 
 ```bash
 npm ci
@@ -16,6 +16,10 @@ npm run dev:web             # http://localhost:3000 (carregue o .env no shell an
 npm run dev:worker          # coleta automática
 ```
 
+### Análise por IA
+
+Defina `IA_API_KEY` (chave da API Claude) no ambiente **do worker**. A web nunca recebe a chave. Sem ela, coleta, nota, leitura, OCR, cláusulas localizadas e comparação de versões funcionam, e a tela informa que a análise está indisponível. `IA_MODELO` e `IA_MAX_CARACTERES` controlam qualidade e custo.
+
 `npm run collect` faz uma passada única de coleta. Atrás de proxy corporativo, use `NODE_USE_ENV_PROXY=1`.
 
 Com Docker: defina `POSTGRES_PASSWORD`, `DB_APP_PASSWORD` e `DB_WORKER_PASSWORD` e rode `docker compose up --build`.
@@ -24,7 +28,7 @@ Com Docker: defina `POSTGRES_PASSWORD`, `DB_APP_PASSWORD` e `DB_WORKER_PASSWORD`
 
 | Comando | O que cobre |
 |---|---|
-| `npm test` | Domínio, clientes das fontes contra servidor simulado, coleta, RLS e autenticação em Postgres real |
+| `npm test` | Domínio, clientes das fontes contra servidor simulado, coleta, RLS e autenticação em Postgres real, leitura de PDF, OCR, versões e IA contra servidor simulado |
 | `npm run test:live` | Contrato com as APIs reais (precisa de rede) |
 | `DEMO_SENHA=... node tests/e2e/fluxo.mjs` | Fluxo no navegador, com web e worker no ar |
 | `npx tsx scripts/bench.ts` | Desempenho com 100 mil licitações |

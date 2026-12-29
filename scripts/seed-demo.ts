@@ -3,6 +3,7 @@
 import { randomBytes } from "node:crypto";
 import pg from "pg";
 import { perfilSchema, type Oportunidade, type RegistroColetado } from "@licita/core";
+import { criarExemplos } from "./exemplo-analise";
 import { cadastrar, criarPool, ingerir, recalcular } from "@licita/db";
 
 const { DATABASE_OWNER_URL, DATABASE_URL, DATABASE_WORKER_URL } = process.env;
@@ -29,7 +30,11 @@ function ficticia(i: number): RegistroColetado {
   return { fonte: "DEMO", externalId: `DEMO-${i}`, endpoint: "scripts/seed-demo.ts", payload: { ficticio: true, ...o }, oportunidade: o };
 }
 try {
-  if ((await owner.query("select 1 from users where lower(email)=lower($1)", [email])).rowCount) throw new Error(`A conta ${email} já existe; nada foi alterado.`);
+  const arquivos = process.env.ARQUIVOS_DIR ?? "data/arquivos";
+  const existente = (await owner.query("select t.id from users u join memberships m on m.user_id=u.id join tenants t on t.id=m.tenant_id where lower(u.email)=lower($1) and t.is_demo", [email])).rows[0];
+  if (!existente && (await owner.query("select 1 from users where lower(email)=lower($1)", [email])).rowCount) throw new Error(`A conta ${email} já existe e não é de demonstração; nada foi alterado.`);
+  if (existente) console.log(`A conta já existe. Análises fictícias acrescentadas: ${await criarExemplos(owner, worker, existente.id, arquivos)}.`);
+  else {
   const c = (await cadastrar(app, { email, senha, nome: "Usuário de demonstração", empresa: "Cadência Logística (demo)" }))!;
   // Só segmentos de interesse e SP. CNAE, certidões, capacidade e valores ficam vazios até a empresa informar.
   const perfil = perfilSchema.parse({ nomeFantasia: "Cadência Logística", estados: ["SP"], servicos: ["Transporte de cargas", "Transporte rodoviário", "Armazenagem", "Fulfillment", "Distribuição", "Logística reversa", "Gestão de estoque", "Movimentação de mercadorias", "Separação e expedição", "Serviços logísticos"], termosExcluidos: ["transporte escolar", "transporte de passageiros"] });
@@ -43,5 +48,7 @@ try {
     await ingerir(worker, { ...r, payload: { ficticio: true, ...r.oportunidade } });
   }
   await recalcular(worker, { tenantId: c.tenantId });
+  await criarExemplos(owner, worker, c.tenantId, arquivos);
   console.log(`Conta de demonstração criada.\n  E-mail: ${email}\n  Senha:  ${process.env.DEMO_SENHA ? "(a de DEMO_SENHA)" : senha}`);
+  }
 } finally { await Promise.all([owner.end(), app.end(), worker.end()]); }

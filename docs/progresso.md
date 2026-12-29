@@ -6,7 +6,7 @@ Atualizado em 29/12/2026.
 |---|---|
 | 1. Fundamentação | Concluída |
 | 2. Radar funcional | Concluída, com as limitações abaixo |
-| 3. Inteligência | Parcial: perfil e nota prontos; leitura de editais por IA não iniciada |
+| 3. Inteligência | Perfil, nota, leitura, OCR e versões prontos. Análise por IA implementada, **ainda não testada com o modelo real** (falta a chave) |
 | 4. Automação | Parcial: coleta contínua e detecção de mudanças prontas; WhatsApp, e-mail e alertas não iniciados |
 | 5. Comercialização | Parcial: isolamento por empresa pronto; limites de plano, CRM, administração e cobrança não iniciados |
 
@@ -16,10 +16,12 @@ Atualizado em 29/12/2026.
 - Coleta gravada, São Paulo: 2.393 pregões e 447 concorrências abertas no PNCP, sem registro inválido. A coleta de atualizações de pregão foi interrompida manualmente após 1.100 registros e a de dispensa não rodou; o cursor retoma da mesma página.
 - Compras.gov.br, São Paulo: 221 registros, dos quais 220 se uniram a licitações já coletadas no PNCP. Nenhuma duplicata e nenhum aviso falso de mudança.
 - Documentos e itens obtidos para as licitações compatíveis.
+- Três documentos reais baixados e lidos pelo worker: 194 e 61 páginas com texto e 5 páginas digitalizadas, lidas por OCR.
 
 ## Verificado localmente
 
-- `npm test`: 60 de 60. Navegador (`tests/e2e/fluxo.mjs`): 11 de 11.
+- `npm test`: 89 de 89. Navegador (`tests/e2e/fluxo.mjs`): 13 de 13.
+- Pedido de análise pela tela, fila, worker e resultado, com editais reais e um servidor de IA **simulado**: a citação verdadeira apontou a página certa e a inventada foi descartada. Os resultados simulados foram apagados.
 - Imagens Docker construídas e `docker compose` no ar (migração, web, worker, Postgres, Redis). O build usou uma variante temporária do Dockerfile com o certificado do proxy do ambiente de desenvolvimento.
 
 ## Problemas que só os dados reais mostraram
@@ -32,13 +34,19 @@ Atualizado em 29/12/2026.
 
 ## Ainda não verificado
 
+- **Qualidade da análise por IA.** Nenhuma chamada ao modelo real foi feita. Antes de vender, comparar o resultado com a leitura humana de 10 a 20 editais e então escolher o modelo.
+- Imagem Docker do worker com Poppler e Tesseract: o ambiente de desenvolvimento não alcança o repositório Debian.
+- Troca real de arquivo ou retificação publicada: coberta por teste, ainda não observada na fonte.
 - Carga nacional completa. Só São Paulo foi coletado; estimativa de várias horas na primeira carga, pelo tempo de resposta do PNCP (cerca de 8 s por página de 50).
 - Mudança real detectada (retificação ou suspensão): coberta por teste automatizado, ainda não observada na fonte.
 - Coleta de dentro dos containers: o ambiente de desenvolvimento não dá saída de rede a eles.
 
 ## Limitações conhecidas
 
-- A nota lê o texto do objeto, não o edital. Objetos vagos ou com vocabulário fora das equivalências podem ser subavaliados (ex.: "transporte e guarda de fitas de backup"). Palavras-chave no perfil contornam.
-- As equivalências cobrem só logística. Outros segmentos dependem das palavras-chave até a Fase 3.
+- A lista de documentos citados no edital cobre 11 tipos comuns, por busca de termos. Pode haver outras exigências.
+- Não lê RAR, 7z nem DOC/XLS antigos; a tela avisa. OCR limitado a 80 páginas por documento.
+- Detectar troca de arquivo exige baixar de novo, uma vez por dia, cada documento das licitações compatíveis.
+- O critério de serviços lê o texto do objeto, não o edital. Objetos vagos ou com vocabulário fora das equivalências podem ser subavaliados (ex.: "transporte e guarda de fitas de backup"). Palavras-chave no perfil contornam.
+- As equivalências cobrem só logística. Outros segmentos dependem das palavras-chave.
 - Sem recuperação de senha, verificação de e-mail e convite de usuários.
 - Sem filtro por CNAE: as fontes não informam CNAE por licitação.

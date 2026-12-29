@@ -5,7 +5,7 @@ Servidor único com Docker, HTTPS automático e backup diário. Serve para a val
 ## Antes
 
 - Servidor Linux com Docker, 4 GB de memória e 40 GB de disco (estimativa).
-- Domínio com dois registros A apontando para o servidor, o próprio domínio e `www`; portas 80 e 443 abertas. O `www` só redireciona. Sem o registro dele, o site funciona do mesmo jeito.
+- Domínio com dois registros A apontando para o servidor, o próprio domínio e `www`; portas 80 e 443 abertas. O `www` só redireciona. Sem o registro dele, o site funciona do mesmo jeito. Em `DOMINIO`, escreva só o nome, sem `https://` e sem `www`: a migração recusa outro formato.
 - `.env` com `DOMINIO`, `POSTGRES_PASSWORD`, `DB_APP_PASSWORD`, `DB_WORKER_PASSWORD`, `RESPONSAVEL_NOME`, `RESPONSAVEL_CNPJ` e `PRIVACIDADE_EMAIL`. Gere cada senha com `openssl rand -hex 24`; a migração recusa senha curta ou de exemplo.
 - E-mail, WhatsApp e IA são opcionais: veja [notificacoes.md](notificacoes.md). Sem e-mail, ninguém recupera a senha.
 

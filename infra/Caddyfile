@@ -1,7 +1,13 @@
 {$DOMINIO} {
 	encode zstd gzip
+	# corta corpo gigante antes de chegar à aplicação
+	request_body {
+		max_size 4MB
+	}
 	reverse_proxy web:3000
 }
-www.{$DOMINIO} {
+# um salto só até o endereço canônico; o Caddy cuida do certificado e do http do domínio principal
+www.{$DOMINIO}, http://www.{$DOMINIO} {
+	header Strict-Transport-Security "max-age=31536000"
 	redir https://{$DOMINIO}{uri} permanent
 }

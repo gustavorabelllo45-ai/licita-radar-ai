@@ -41,6 +41,12 @@ export async function migrate(ownerUrl: string, senhas: { app: string; worker: s
   }
 }
 
+/** Um endereço errado aqui quebraria login, links de e-mail e certificado sem aviso claro. */
+export function conferirOrigem(origem: string) {
+  let u: URL; try { u = new URL(origem); } catch { throw new Error("DOMINIO inválido: use só o nome, como exemplo.com.br"); }
+  if (u.origin !== origem || !/^(?!www\.)([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(u.hostname)) throw new Error("DOMINIO deve ser só o nome, em minúsculas, sem https://, sem barra e sem www: exemplo.com.br");
+}
+
 if (process.argv[1] && /migrate\.(ts|js)$/.test(process.argv[1])) {
   const { DATABASE_OWNER_URL, DB_APP_PASSWORD, DB_WORKER_PASSWORD } = process.env;
   if (!DATABASE_OWNER_URL || !DB_APP_PASSWORD || !DB_WORKER_PASSWORD)
@@ -48,6 +54,8 @@ if (process.argv[1] && /migrate\.(ts|js)$/.test(process.argv[1])) {
   // em produção (https), senha de exemplo ou curta não passa
   if (process.env.APP_ORIGIN?.startsWith("https:") && [DB_APP_PASSWORD, DB_WORKER_PASSWORD].some((s) => s === "troque-esta-senha" || s.length < 20))
     throw new Error("Em produção, DB_APP_PASSWORD e DB_WORKER_PASSWORD precisam ter ao menos 20 caracteres e não podem ser as do exemplo");
+  const origem = process.env.APP_ORIGIN;
+  if (origem?.startsWith("https:")) conferirOrigem(origem);
   const novas = await migrate(DATABASE_OWNER_URL, { app: DB_APP_PASSWORD, worker: DB_WORKER_PASSWORD });
   console.log(novas.length ? `Aplicadas: ${novas.join(", ")}` : "Banco já atualizado.");
 }

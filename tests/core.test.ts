@@ -48,6 +48,33 @@ describe("score", () => {
   });
 });
 
+// Objetos reais publicados no PNCP (dados públicos, SP, dez/2026): o que o texto oficial faz com a nota.
+describe("classificação de objetos reais", () => {
+  const logistica = perfilSchema.parse({ estados: ["SP"], termosExcluidos: ["transporte escolar", "transporte de passageiros"],
+    servicos: ["Transporte de cargas", "Transporte rodoviário", "Armazenagem", "Fulfillment", "Distribuição", "Logística reversa", "Gestão de estoque", "Movimentação de mercadorias", "Separação e expedição", "Serviços logísticos"] });
+  const classe = (objeto: string) => calcularScore(logistica, op({ objeto }), hoje).classificacao;
+  it.each([
+    "Contratação de empresa especializada para prestação de serviços de gestão e operacionalização do Almoxarifado da Saúde do Município de Pirajuí/SP, compreendendo o recebimento, armazenamento, gerenciamento, controle, rastreabilidade, separação e distribuição de medicamentos",
+    "Serviço de transporte de materiais e equipamentos/móveis",
+  ])("boa: %s", (o) => expect(classe(o)).toBe("boa"));
+  it.each([
+    "SERVIÇO DE SUPORTE LOGÍSTICO PARA (01) UMA AERONAVE VC-1 (AIRBUS 319).",
+    "Prestação de serviços de transporte, compreendendo a disponibilização de veículos e motoristas, sem fornecimento de combustível, destinados ao transporte de pessoas, materiais, documentos e pequenas cargas.",
+  ])("indício, nunca boa: %s", (o) => expect(classe(o)).toBe("analisar"));
+  it.each([
+    "Coleta e transporte de chorume",
+    "Serviços de nutrição e alimentação para o preparo e distribuição de refeições destinadas à comunidade da Universidade de São Paulo",
+    "Contratação de serviços contínuos de planejamento, organização, coordenação e execução de eventos, com fornecimento de infraestrutura, apoio operacional e logístico",
+    "Aquisição de materiais escolares, destinados à distribuição gratuita aos alunos das redes públicas municipais de ensino",
+    "Agua sanitária para o estoque do almoxarifado.",
+    "Prestação de serviços de locação de equipamento de transportes EMPILHADEIRAS com cesto, incluindo operador/motorista, combustível e acessórios",
+    "Contratação de empresa especializada para o fornecimento e instalação de 01 plataforma hidráulica elevatória destinada à elevação e movimentação de cargas",
+    "LOCAÇÃO DE VEÍCULOS PARA O TRANSPORTE ESCOLAR, DE ALUNOS MATRICULADOS NAS ESCOLAS DA REDE PÚBLICA",
+    "Contratação de serviços continuados de inspeção, manutenção e recarga de extintores",
+    "Contratação de empresa especializada para realizar estudos, auditorias e acompanhamento do sistema de transporte público do Município de Itatiba/SP.",
+  ])("baixa: %s", (o) => expect(classe(o)).toBe("baixa"));
+});
+
 describe("validação e mudanças", () => {
   it("valida CNPJ numérico e alfanumérico", () => {
     expect(cnpjValido("00.000.000/0001-91")).toBe(true);

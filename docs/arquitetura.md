@@ -35,8 +35,12 @@ flowchart LR
 
 ## Coleta
 
-A primeira execução busca tudo que está aberto. Depois, só o que foi atualizado. A janela seguinte repete um dia, a gravação é idempotente e uma falha retoma da mesma página. Licitações iguais nas duas fontes se unem pelo número de controle do PNCP. O PNCP prevalece; o Compras.gov.br completa campos vazios.
+A primeira execução busca tudo que está aberto. Depois, só o que foi atualizado. A carga inicial é dividida por estado, porque a consulta nacional de abertas devolve erro 500 em pregão e dispensa. A primeira janela de cada dia repete a véspera; as demais, só o dia corrente. A gravação é idempotente e uma falha retoma da mesma página. Licitações iguais nas duas fontes se unem pelo número de controle do PNCP. O PNCP prevalece; o Compras.gov.br completa campos vazios.
 
 ## Nota de compatibilidade
 
-Os pesos são os do briefing (30/15/15/20/10/10). Critério sem dados vale metade e reduz a confiança. Limites: 39 se o objeto não corresponde, o prazo encerrou ou a licitação não está vigente; 79 se menos de 60% do peso pôde ser avaliado. O CNAE não pontua. O critério técnico fica sem informação até a leitura do edital (Fase 3).
+Os pesos são os do briefing (30/15/15/20/10/10). Critério sem dados vale metade e reduz a confiança. Limites: 39 se o objeto não corresponde, o prazo encerrou ou a licitação não está vigente; 79 se menos de 60% do peso pôde ser avaliado. O CNAE não pontua.
+
+O objeto é lido em três níveis: núcleo (o que se contrata) vale cheio; atividade acessória vale metade; menção só na informação complementar vale 30%. Em compras de bens, serviços citados não contam. Termos amplos ("distribuição", "logística") valem metade. Relação que é só indício limita a nota a 59. As equivalências do setor ("almoxarifado" para gestão de estoque) ficam em `packages/core/src/equivalencias.ts`.
+
+ O critério técnico fica sem informação até a leitura do edital (Fase 3).

@@ -1,5 +1,6 @@
 import type { Oportunidade } from "./types";
 import type { Perfil } from "./profile";
+import { EQUIVALENCIAS } from "./equivalencias";
 import { normalizar, termos } from "./text";
 
 export type Estado = "atendido" | "parcial" | "nao_atendido" | "sem_informacao";
@@ -16,19 +17,45 @@ export type OportunidadeScore = Pick<Oportunidade,
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
 /** Palavras amplas demais para, sozinhas, indicarem aderência plena. */
-const GENERICOS = new Set(["distribuicao", "transporte", "gestao", "fornecimento", "manutencao", "locacao", "carga"].flatMap(termos));
+const GENERICOS = new Set(["distribuicao", "transporte", "gestao", "fornecimento", "manutencao", "locacao", "carga", "logistica", "armazenamento", "entrega"].flatMap(termos));
 
-/** 1 = expressão no texto; 0,7 = todas as palavras, separadas; 0,5 = só uma palavra genérica; 0 = não encontrado. */
+/** Formalidades que abrem o objeto sem dizer o que se contrata. */
+const FORMALIDADES = new Set("registro preco futura eventual futuro pessoa juridica fisica continuado continua regime execucao objeto presente tem como pregao eletronico".split(" ").flatMap(termos));
+const TAMANHO_NUCLEO = 7, ALCANCE = 12;
+const COMPRA = new Set(["aquisicao", "compra", "fornecimento"].flatMap(termos));
+
+/** 1 = expressão no texto; 0,7 = todas as palavras, próximas mas separadas; 0,5 = só uma palavra genérica; 0 = não encontrado. */
 export function aderenciaTermo(termo: string, texto: string[]): number {
   const t = termos(termo);
   if (!t.length || !t.every((x) => texto.includes(x))) return 0;
   if (t.length === 1) return GENERICOS.has(t[0]!) ? 0.5 : 1;
-  for (let i = 0; i + t.length <= texto.length; i++) {
-    const janela = texto.slice(i, i + t.length + 1);
-    if (t.every((x) => janela.includes(x))) return 1;
-  }
-  return 0.7;
+  // a ordem importa: "transporte de equipamentos" não é "equipamento de transporte"
+  const cabe = (alcance: number) => texto.some((x, i) => {
+    if (x !== t[0]) return false;
+    let k = 0;
+    for (const y of texto.slice(i, i + alcance)) if (y === t[k]) k++;
+    return k === t.length;
+  });
+  return cabe(t.length + 1) ? 1 : cabe(ALCANCE) ? 0.7 : 0;
 }
+
+const equivalentes = new Map(Object.entries(EQUIVALENCIAS).map(([k, v]) => [termos(k).join(" "), v]));
+
+/** Editais começam pelo que se contrata; depois vêm finalidade ("para…", "destinado a…") e atividades acessórias. */
+export function nucleoDoObjeto(objeto: string): string[] {
+  const uteis = (s: string) => termos(s).filter((t) => !FORMALIDADES.has(t));
+  let nucleo: string[] = [];
+  for (const parte of normalizar(objeto.replace(/^\s*\[[^\]]*\]\s*/, "")).split(/\b(?=(?:para|destinad[oa]s?|visando)\b)/)) {
+    if (nucleo.length >= 2) break;
+    nucleo = [...nucleo, ...uteis(parte)];
+  }
+  return nucleo.slice(0, TAMANHO_NUCLEO);
+}
+
+/** Até aqui, a menção não basta para chamar de boa oportunidade. */
+const INDICIO_FRACO = 0.5;
+/** Abaixo disso é termo amplo citado de passagem: ruído. */
+const MENCAO_MINIMA = 0.3;
 
 function servicos(p: Perfil, o: OportunidadeScore): Avaliacao {
   const oferta = [...new Set([...p.servicos, ...p.produtos, ...p.palavrasChave])];
@@ -36,9 +63,18 @@ function servicos(p: Perfil, o: OportunidadeScore): Avaliacao {
   const texto = termos(`${o.objeto} ${o.informacaoComplementar ?? ""}`);
   const excluido = p.termosExcluidos.find((t) => aderenciaTermo(t, texto) >= 0.7 || (termos(t).length === 1 && aderenciaTermo(t, texto) > 0));
   if (excluido) return { fator: 0, justificativa: `O objeto contém o termo excluído "${excluido}".` };
-  const achados = oferta.map((t) => ({ t, f: aderenciaTermo(t, texto) })).filter((x) => x.f > 0).sort((a, b) => b.f - a.f);
-  if (!achados.length) return { fator: 0, justificativa: "Nenhum serviço, produto ou palavra-chave aparece no objeto." };
-  return { fator: achados[0]!.f, justificativa: `Encontrado no objeto: ${achados.slice(0, 4).map((x) => x.t).join(", ")}.` };
+  const objeto = termos(o.objeto), nucleo = nucleoDoObjeto(o.objeto), compra = COMPRA.has(nucleo[0] ?? "");
+  const achados = oferta.flatMap((t) => {
+    // numa compra de bens, o serviço citado é a finalidade ou a entrega, não o que se contrata
+    if (compra && !p.produtos.includes(t) && !p.palavrasChave.includes(t)) return [];
+    const direto = { t, f: Math.max(aderenciaTermo(t, nucleo), aderenciaTermo(t, objeto) * 0.5, aderenciaTermo(t, texto) * 0.3), rotulo: t };
+    const outros = (equivalentes.get(termos(t).join(" ")) ?? []).map((e) => ({ t, f: aderenciaTermo(e, nucleo) * 0.9, rotulo: `${e} (equivale a ${t})` }));
+    const melhor = [direto, ...outros].reduce((m, x) => (x.f > m.f ? x : m));
+    return melhor.f >= MENCAO_MINIMA ? [melhor] : [];
+  }).sort((x, y) => y.f - x.f);
+  if (!achados.length) return { fator: 0, justificativa: "Nenhum serviço, produto ou palavra-chave seu é o foco do objeto." };
+  const fator = achados[0]!.f, lista = achados.slice(0, 4).map((x) => x.rotulo).join(", ");
+  return { fator, justificativa: fator > INDICIO_FRACO ? `Encontrado no objeto: ${lista}.` : `Indício fraco, por termo amplo ou atividade acessória: ${lista}. Confira o objeto.` };
 }
 
 function geografia(p: Perfil, o: OportunidadeScore): Avaliacao {
@@ -113,6 +149,8 @@ export function calcularScore(p: Perfil, o: OportunidadeScore, hoje = new Date()
   const limitar = (max: number, motivo: string) => { if (score > max) { score = max; avisos.push(motivo); } };
   if (confianca < 60) limitar(79, "Limitado a 79: há poucos dados para afirmar alta compatibilidade.");
   if (criterios[0]!.estado === "nao_atendido") limitar(39, "Limitado a 39: o objeto não corresponde ao que a empresa oferece.");
+  else if (criterios[0]!.estado === "parcial" && criterios[0]!.pontos <= INDICIO_FRACO * criterios[0]!.maximo)
+    limitar(59, "Limitado a 59: a relação com o objeto é apenas um indício.");
   if (criterios[5]!.estado === "nao_atendido" && o.encerramentoPropostas && Date.parse(o.encerramentoPropostas) < hoje.getTime())
     limitar(39, "Limitado a 39: prazo encerrado.");
   if (o.situacao !== "divulgada") limitar(39, `Limitado a 39: licitação ${o.situacao}.`);

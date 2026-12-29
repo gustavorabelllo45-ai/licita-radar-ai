@@ -23,14 +23,11 @@ describe("coleta", () => {
     expect(await coletar(ctx(), alvo)).toMatchObject({ novos: 0, alterados: 0, inalterados: 25 });
     expect(await conta("opportunities")).toBe(25);
   });
-  it("incremental: a segunda janela começa um dia antes do fim da primeira", async () => {
+  it("incremental: no mesmo dia relê só o dia; no seguinte, repete a véspera", async () => {
     s = await servidor((u) => ({ body: pagina([pncp(1)], u) }));
-    await coletar(ctx(), alvo);
-    await coletar(ctx(), alvo);
-    const [a, b] = s.chamadas.map((u) => u.searchParams.get("dataInicial")!);
-    expect(Number(b)).toBeGreaterThan(Number(a));
-    const dia = (x: string) => Date.parse(`${x.slice(0, 4)}-${x.slice(4, 6)}-${x.slice(6)}`) / 864e5;
-    expect(dia(s.chamadas[1]!.searchParams.get("dataFinal")!) - dia(b!)).toBe(1);
+    for (const dia of ["2026-06-10", "2026-06-10", "2026-06-11", "2026-06-15"]) await coletar({ ...ctx(), agora: () => new Date(`${dia}T15:00:00Z`) }, alvo);
+    expect(s.chamadas.map((u) => [u.searchParams.get("dataInicial"), u.searchParams.get("dataFinal")])).toEqual([
+      ["20260603", "20260610"], ["20260610", "20260610"], ["20260609", "20260611"], ["20260610", "20260615"]]);
   });
   it("falha no meio fica registrada e a próxima execução retoma da mesma página", async () => {
     const todos = Array.from({ length: 30 }, (_, i) => pncp(i + 1));
@@ -82,6 +79,11 @@ describe("coleta", () => {
     expect(await detalhar(ctx())).toEqual({ ok: 1, falhas: 0 });
     expect(await conta("opportunity_documents")).toBe(1);
     expect(await detalhar(ctx())).toEqual({ ok: 0, falhas: 0 });
+  });
+  it("cobertura nacional: abertas por estado, atualizações em uma consulta", async () => {
+    const lista = (await alvos(pool, [6], [])).filter((a) => a.fonte === "PNCP");
+    expect(new Set(lista.filter((a) => a.stream === "proposta").map((a) => a.uf)).size).toBe(27);
+    expect(lista.filter((a) => a.stream === "atualizacao")).toEqual([alvo]);
   });
   it("carga inicial das abertas acontece uma vez por alvo", async () => {
     s = await servidor((u) => ({ body: pagina([], u) }));

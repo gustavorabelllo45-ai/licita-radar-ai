@@ -10,7 +10,7 @@
 
 Somente leitura. **A situação da verificação com chamadas reais está em [progresso.md](progresso.md).**
 
-Particularidades tratadas: datas sem fuso (horário de Brasília); valor zero lido como não informado; códigos de modalidade diferentes entre as fontes; lentidão e erros 5xx; registros ilegíveis contados e registrados, nunca descartados em silêncio.
+Particularidades tratadas: consulta nacional de abertas com erro 500 em pregão e dispensa (dividida por estado); datas sem fuso (horário de Brasília); valor zero lido como não informado; códigos de modalidade diferentes entre as fontes; lentidão e erros 5xx; registros ilegíveis contados e registrados, nunca descartados em silêncio.
 
 Limitação: as fontes não informam CNAE por licitação, então não há filtro por CNAE.
 

@@ -1,4 +1,4 @@
-import { diaBrasilia } from "@licita/core";
+import { diaBrasilia, UFS } from "@licita/core";
 import { ingerir, recalcular, gravarDetalhes, pendentesDeDetalhe, type Pool } from "@licita/db";
 import { MODALIDADE_COMPRAS, type ComprasClient, type Pagina, type PncpClient } from "@licita/sources";
 import type { Logger } from "pino";
@@ -10,7 +10,8 @@ const somar = (dia: string, n: number) => new Date(Date.parse(`${dia}T12:00:00Z`
 
 /**
  * Coleta incremental e retomável. O cursor guarda até que dia a coleta está completa e, se a janela
- * parar no meio, a próxima página. A janela seguinte repete um dia; a gravação é idempotente.
+ * parar no meio, a próxima página. A primeira janela de cada dia
+ * repete a véspera; as demais, só o dia corrente. A gravação é idempotente.
  */
 export async function coletar(ctx: Contexto, alvo: Alvo, diasIniciais = 7) {
   const { pool, log } = ctx;
@@ -30,7 +31,7 @@ export async function coletar(ctx: Contexto, alvo: Alvo, diasIniciais = 7) {
     else {
       pagina = 1;
       fim = alvo.stream === "proposta" ? somar(hoje, 120) : hoje;
-      inicio = alvo.stream === "proposta" ? hoje : cur?.completo_ate ? somar(cur.completo_ate, -1) : cur?.janela_inicio ?? somar(hoje, -diasIniciais);
+      inicio = alvo.stream === "proposta" ? hoje : cur?.completo_ate ? (cur.completo_ate === hoje ? hoje : somar(cur.completo_ate, -1)) : cur?.janela_inicio ?? somar(hoje, -diasIniciais);
     }
     const run = (await pool.query("insert into collection_runs (source, stream, modalidade, uf, janela_inicio, janela_fim) values ($1,$2,$3,nullif($4,''),$5,$6) returning id", [...chave, inicio, fim])).rows[0].id as string;
     const c = { paginas: 0, recebidos: 0, novos: 0, alterados: 0, inalterados: 0, invalidos: 0 };
@@ -90,7 +91,8 @@ export async function alvos(pool: Pool, modalidades: number[], ufs: string[]): P
   const out: Alvo[] = [];
   for (const uf of lista) {
     for (const m of modalidades) {
-      if (!feitos.has(`${m}|${uf}`)) out.push({ fonte: "PNCP", stream: "proposta", modalidade: m, uf });
+      // a consulta nacional de abertas devolve erro 500 em pregão e dispensa; por estado ela responde
+      for (const e of uf ? [uf] : UFS) if (!feitos.has(`${m}|${e}`)) out.push({ fonte: "PNCP", stream: "proposta", modalidade: m, uf: e });
       out.push({ fonte: "PNCP", stream: "atualizacao", modalidade: m, uf });
     }
     for (const m of new Set(modalidades.map((m) => MODALIDADE_COMPRAS[m]).filter((m) => m !== undefined)))

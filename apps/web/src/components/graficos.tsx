@@ -10,7 +10,7 @@ const MAPA: Record<string, [number, number]> = {
 const RAMPA = ["bg-r1 text-tinta", "bg-r2 text-tinta", "bg-r3 text-tinta", "bg-r4 text-white", "bg-r5 text-white"];
 
 /** Cada estado é um bloco; a cor indica o volume e o número está sempre visível. */
-export function MapaUf({ dados }: { dados: Grupo[] }) {
+export function MapaUf({ dados, href = (uf) => `/oportunidades?uf=${uf}`, unidade = "abertas" }: { dados: Grupo[]; href?: (uf: string) => string; unidade?: string }) {
   const max = Math.max(1, ...dados.map((d) => d.total));
   const por = new Map(dados.map((d) => [d.nome, d]));
   return <ul className="mx-auto grid max-w-sm grid-cols-6 gap-0.5">
@@ -18,7 +18,7 @@ export function MapaUf({ dados }: { dados: Grupo[] }) {
       const d = por.get(uf);
       const tom = d ? RAMPA[Math.min(4, Math.floor((d.total / max) * 4.999))] : "bg-fundo text-suave";
       return <li key={uf} style={{ gridRow: l, gridColumn: c }}>
-        <Link href={`/oportunidades?uf=${uf}`} title={d ? `${uf}: ${numero(d.total)} abertas, ${brlCurto(d.valor ?? 0)}` : `${uf}: nenhuma aberta`} className={`flex h-11 flex-col items-center justify-center rounded text-xs leading-tight hover:outline-2 hover:outline-tinta ${tom}`}>
+        <Link href={href(uf)} title={d ? `${uf}: ${numero(d.total)} ${unidade}, ${brlCurto(d.valor ?? 0)}` : `${uf}: nenhum registro`} className={`flex h-11 flex-col items-center justify-center rounded text-xs leading-tight hover:outline-2 hover:outline-tinta ${tom}`}>
           <span className="font-semibold">{uf}</span><span>{numero(d?.total ?? 0)}</span></Link></li>;
     })}
   </ul>;

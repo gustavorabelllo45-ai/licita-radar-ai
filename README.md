@@ -31,6 +31,7 @@ Com Docker: defina `POSTGRES_PASSWORD`, `DB_APP_PASSWORD` e `DB_WORKER_PASSWORD`
 | `npm test` | Domínio, clientes das fontes contra servidor simulado, coleta, RLS e autenticação em Postgres real, leitura de PDF, OCR, versões e IA contra servidor simulado |
 | `npm run test:live` | Contrato com as APIs reais (precisa de rede) |
 | `DEMO_SENHA=... node tests/e2e/fluxo.mjs` | Fluxo no navegador, com web e worker no ar |
+| `DEMO_SENHA=... node tests/e2e/inteligencia.mjs` | Inteligência comercial no navegador |
 | `npx tsx scripts/bench.ts` | Desempenho com 100 mil licitações |
 
 `npm test` recria o banco `licita_test`. Nunca aponte `TEST_OWNER_URL` para produção.
@@ -41,5 +42,6 @@ Com Docker: defina `POSTGRES_PASSWORD`, `DB_APP_PASSWORD` e `DB_WORKER_PASSWORD`
 - [Fontes oficiais e repositórios analisados](docs/fontes.md)
 - [Alertas, e-mail e WhatsApp](docs/notificacoes.md)
 - [Planos, assinaturas e administração](docs/comercial.md)
+- [Inteligência comercial](docs/inteligencia.md)
 - [Custos e riscos](docs/custos-e-riscos.md)
 - [Progresso por fase](docs/progresso.md)

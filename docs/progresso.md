@@ -9,10 +9,11 @@ Atualizado em 29/12/2026.
 | 3. Inteligência | Perfil, nota, leitura, OCR e versões prontos. Análise por IA implementada, **ainda não testada com o modelo real** (falta a chave) |
 | 5. Comercialização | CRM, equipe com convites, planos, limites, assinaturas, administração e métricas de uso prontos. Cobrança só preparada, por decisão do projeto |
 | 4. Automação | Alertas, preferências, e-mail, WhatsApp, consentimento e recuperação de senha prontos. **Nenhuma mensagem saiu por provedor real** (faltam SMTP e conta da Meta) |
+| Inteligência comercial | Mercado, fornecedores, contratos a vencer, preços homologados, comparação na licitação e planilhas prontos. **Histórico ainda curto:** a carga de 12 meses leva mais de um dia |
 
 ## Verificado com as APIs reais
 
-- `npm run test:live`: 5 de 5 (PNCP proposta, publicação, atualização, documentos e itens; Compras.gov.br).
+- `npm run test:live`: 6 de 6 (contratos e resultados por item; PNCP proposta, publicação, atualização, documentos e itens; Compras.gov.br).
 - Coleta gravada, São Paulo: 2.393 pregões e 447 concorrências abertas no PNCP, sem registro inválido. A coleta de atualizações de pregão foi interrompida manualmente após 1.100 registros e a de dispensa não rodou; o cursor retoma da mesma página.
 - Compras.gov.br, São Paulo: 221 registros, dos quais 220 se uniram a licitações já coletadas no PNCP. Nenhuma duplicata e nenhum aviso falso de mudança.
 - Documentos e itens obtidos para as licitações compatíveis.
@@ -20,7 +21,7 @@ Atualizado em 29/12/2026.
 
 ## Verificado localmente
 
-- `npm test`: 140 de 140. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 7 de 7 e `tests/e2e/comercial.mjs` 10 de 10.
+- `npm test`: 154 de 154. Navegador: `tests/e2e/fluxo.mjs` 14 de 14, `tests/e2e/alertas.mjs` 7 de 7, `tests/e2e/comercial.mjs` 10 de 10 e `tests/e2e/inteligencia.mjs` 9 de 9.
 - Limites de usuários e de cartões testados com pedidos simultâneos; administração recusada pelo banco a quem não é administrador.
 - Alertas de ponta a ponta com servidor SMTP e API da Meta **locais**: confirmação de e-mail, código do WhatsApp, webhook assinado, SAIR, cancelamento com um clique e troca de senha.
 - Alertas de prazo gerados sobre licitações **reais** de São Paulo (26 e 11 em duas contas de teste) e entregues na caixa de correio local. Também surgiram, com dados reais, 5 alertas de nova oportunidade e 1 de valor alterado; alerta de suspensão só foi visto em teste.
@@ -35,6 +36,9 @@ Atualizado em 29/12/2026.
 | A consulta nacional de abertas devolve erro 500 em pregão e dispensa | Carga inicial dividida por estado |
 | Cada ciclo relia a véspera inteira (o país gera cerca de 7 mil atualizações por dia) | A véspera é relida uma vez por dia; ciclo padrão de hora em hora |
 | A nota tratava termo amplo e atividade acessória como o objeto principal | Leitura por núcleo do objeto, equivalências e teto de 59 para indício; objetos reais viraram testes |
+| Credenciamento repete o mesmo preço para vários vencedores e distorcia a mediana | O preço conta uma vez por item |
+| 73 razões sociais de microempreendedores, em cerca de 7 mil contratos, traziam o CPF | CPF removido antes de gravar |
+| A seção de semelhantes ignorava equivalências que a nota reconhecia | As duas usam o mesmo reconhecimento |
 
 ## Ainda não verificado
 

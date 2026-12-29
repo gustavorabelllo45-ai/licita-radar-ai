@@ -11,7 +11,7 @@
 | WhatsApp | Não | Sim | Sim |
 | Licitações ativas no CRM | 10 | 100 | Sem limite |
 
-São hipóteses de produto. Preço, usuários, análises e cartões mudam em **Administração**; os demais ficam em `plans.limites`. A busca de licitações não tem limite de estado em nenhum plano. Inteligência comercial, histórico de preços e relatórios avançados, previstos para o Premium, **ainda não existem** e não aparecem na tela de planos.
+São hipóteses de produto. Preço, usuários, análises e cartões mudam em **Administração**; os demais ficam em `plans.limites`. A busca de licitações não tem limite de estado em nenhum plano. [Inteligência comercial](inteligencia.md), histórico de preços e planilhas são exclusivos do Premium (`limites.inteligencia`), e o banco confere o plano.
 
 Os limites são conferidos no banco, com a empresa travada, para dois pedidos simultâneos não passarem do teto. Ao cair de plano, nada é apagado: só não dá para acrescentar.
 

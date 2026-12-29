@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CAMPOS_MUDANCA, conferirDocumentos, diaBrasilia, mostrarValor, type Resultado } from "@licita/core";
 import { alertasDaOportunidade, cartaoDaOportunidade, detalharOportunidade, lerAnalise, lerPerfil } from "@licita/db";
 import { z } from "zod";
+import { Semelhantes, compararOportunidade } from "@/components/semelhantes";
 import { Clausulas, Documentos, DocumentosExigidos, PainelAnalise } from "@/components/analise";
 import { Acompanhar } from "@/components/crm";
 import { MarcarLidos } from "@/components/alertas";
@@ -17,8 +18,8 @@ export default async function Detalhe({ params }: { params: Promise<{ id: string
   const s = await exigirSessao();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
-  const [{ o, cartao, analise, certidoes, naoLidos }, ativa] = await Promise.all([comSessao(s, async (db) => ({
-    o: await detalharOportunidade(db, id, s.limites.score), analise: await lerAnalise(db, id, s.tenant_id), cartao: await cartaoDaOportunidade(db, id), naoLidos: await alertasDaOportunidade(db, id), certidoes: (await lerPerfil(db, s.tenant_id)).dados.certidoes ?? [] })), iaAtiva()]);
+  const [{ o, cartao, analise, certidoes, naoLidos, mercado }, ativa] = await Promise.all([comSessao(s, async (db) => ({
+    o: await detalharOportunidade(db, id, s.limites.score), analise: await lerAnalise(db, id, s.tenant_id), cartao: await cartaoDaOportunidade(db, id), naoLidos: await alertasDaOportunidade(db, id), certidoes: (await lerPerfil(db, s.tenant_id)).dados.certidoes ?? [], mercado: s.limites.inteligencia ? await compararOportunidade(db, s.tenant_id, id) : null })), iaAtiva()]);
   if (!o) notFound();
   const ate = diaBrasilia(new Date(Math.max(Date.now(), o.encerramento_propostas?.getTime() ?? 0)));
   const aberta = !o.encerramento_propostas || o.encerramento_propostas > new Date();
@@ -47,6 +48,7 @@ export default async function Detalhe({ params }: { params: Promise<{ id: string
             <p className="mt-2 text-sm text-suave">Critérios sem informação contam metade dos pontos. A nota indica compatibilidade comercial e não atesta habilitação jurídica ou técnica.</p></>
             : <p className="mt-2 text-suave">{s.limites.score ? "Nota ainda não calculada para esta licitação." : "As notas de compatibilidade fazem parte do plano Pro."}</p>}
         </section>
+        <Semelhantes dados={mercado} estimado={o.valor_estimado} />
         <PainelAnalise id={id} dados={analise} limite={s.limites.analises_mes ?? 0} ativa={ativa} demo={s.is_demo} aberta={aberta} />
         {o.documentos_exigidos?.length > 0 && <DocumentosExigidos itens={conferirDocumentos(o.documentos_exigidos, certidoes, ate)} temCadastro={certidoes.length > 0} />}
         <Clausulas documentos={o.documentos} />

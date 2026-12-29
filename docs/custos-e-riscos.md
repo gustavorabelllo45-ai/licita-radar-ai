@@ -27,6 +27,8 @@ O teto de 600 mil caracteres limita cada análise a cerca de US$ 1 no Opus.
 
 Download, OCR e busca de cláusulas não têm custo por uso. OCR leva menos de 1 s por página. Reserve disco para os originais: as duas licitações ocupam 5 MB.
 
+Contratos do país ocupam cerca de 1 a 1,4 KB cada, com índices. A 9 mil por dia útil, um ano fica perto de 3 GB: cabe no Postgres da estimativa, mas confira o disco incluído no plano contratado.
+
 # Riscos
 
 | Risco | Mitigação |

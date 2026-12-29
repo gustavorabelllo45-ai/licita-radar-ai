@@ -6,7 +6,9 @@
 | PNCP | `/api/consulta/v1/contratacoes/atualizacao` | Incremental: novas, retificadas, suspensas |
 | PNCP | `/api/pncp/v1/orgaos/{cnpj}/compras/{ano}/{seq}/arquivos` e `/itens` | Documentos e itens das compatíveis |
 | Compras.gov.br | `/modulo-contratacoes/1_consultarContratacoes_PNCP_14133` | Complemento federal |
-| Portal da Transparência | não integrado | Exige chave gratuita; previsto para inteligência comercial |
+| PNCP | `/api/consulta/v1/contratos` e `/contratos/atualizacao` | Contratos, fornecedores, valores e vigência |
+| PNCP | `.../compras/{ano}/{seq}/itens/{n}/resultados` | Vencedor e preço unitário homologado |
+| Portal da Transparência | não integrado | Exige chave gratuita e cobre só o governo federal; o PNCP já atende a inteligência comercial |
 
 Somente leitura. **A situação da verificação com chamadas reais está em [progresso.md](progresso.md).**
 

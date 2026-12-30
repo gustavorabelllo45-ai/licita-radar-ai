@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { constaNaPagina, perda, wilson } from "../scripts/validacao/matriz/calculo";
 import { confirmar } from "../scripts/validacao/matriz/confirmar";
+import { logistica } from "../scripts/validacao/matriz/logistica";
 const ler = (n: string) => JSON.parse(readFileSync(new URL(`../scripts/validacao/matriz/${n}`, import.meta.url), "utf8"));
 const sha = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
@@ -17,6 +18,9 @@ describe("matriz de qualidade", () => {
     const c = ler("amostra-confirmacao.json"), h = ler("gabarito-fases-confirmacao.json");
     expect(sha(c.segmentos.map((s: any) => s.itens.map((x: any) => [x.id, x.rotulo])))).toBe(c.sha256Rotulos);
     expect(sha(h.itens.map((x: any) => [x.trecho, x.fase]))).toBe(h.sha256);
+    const d = ler("amostra-logistica.json"), i = ler("gabarito-fases-logistica.json"), linhas = (l: string[]) => createHash("sha256").update(l.join("\n")).digest("hex");
+    expect(linhas([...d.itens].sort((x: any, y: any) => (x.id < y.id ? -1 : 1)).map((x: any) => `${x.id}|${x.rotulo}`))).toBe(d.sha256Rotulos);
+    expect(linhas(i.itens.map((x: any) => `${x.chave}|${x.fase}`))).toBe(i.sha256);
   });
   it("calcula a margem da precisão", () => {
     const [a, b] = wilson(3, 8)!;
@@ -32,6 +36,11 @@ describe("matriz de qualidade", () => {
     const r = confirmar(), s = (id: string) => r.segmentos.find((x: any) => x.id === id), p = (x: number) => Math.round(x * 100);
     expect([p(s("TI").antes.perda), p(s("TI").depois.perda), p(s("LIM").antes.falsos), p(s("LIM").depois.falsos), p(s("LOG").antes.perda), p(s("LOG").depois.perda)]).toEqual([29, 15, 16, 6, 62, 56]);
     expect([r.fases.antes.certas, r.fases.antes.total, r.fases.depois.certas, r.fases.depois.total]).toEqual([11, 26, 10, 19]);
+  });
+  it("refaz os números publicados de logística a partir das notas gravadas", () => {
+    const r = logistica(), p = (x: number) => Math.round(x * 100);
+    expect([p(r.antes.perda), p(r.depois.perda), p(r.antes.falsos), p(r.depois.falsos), r.doRamo, r.achadas.antes, r.achadas.depois]).toEqual([52, 31, 26, 28, 66, 34, 49]);
+    expect([r.fases.antes.certas, r.fases.antes.total, r.fases.depois.certas, r.fases.depois.total]).toEqual([14, 49, 14, 48]);
   });
   it("confere o trecho na página sem depender de pontuação nem de quebra de linha", () => {
     expect(constaNaPagina("… Regularidade do FGTS CRF; e", "4) Regularidade do\nFGTS – CRF; e 5)")).toBe(true);

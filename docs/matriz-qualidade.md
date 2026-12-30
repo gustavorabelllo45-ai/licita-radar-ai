@@ -73,3 +73,21 @@ Painel: [confirmacao-ramos.html](confirmacao-ramos.html). Refazer: `npm run vali
 - Medição intermediária de `cb005ea`, com 6.315 licitações: tecnologia perdeu 9%; limpeza perdeu 30% e teve 17% de falsas; logística perdeu 45% e teve 40% de falsas; contratação 5/10.
 - Nos outros cinco ramos nenhuma recomendação mudou de lado nesta coleta.
 - Um só rotulador (Claude). Os números de "antes" diferem dos da seção anterior porque a amostra é outra.
+
+# Logística e lista de contratação (30/12/2026)
+
+Painel: [logistica.html](logistica.html). Refazer: `npm run validar:logistica` (usa as notas gravadas; sem IA e sem rede). Antes: regras de `74f2f6b`. Depois: regras de `eae35c8`, congeladas antes da coleta.
+
+| Item | Antes | Depois | Margem de 95% (depois) |
+|---|---|---|---|
+| Logística: do ramo sem recomendação | 52% | 31% | 19–47% |
+| Logística: recomendações falsas | 26% | 28% | 19–38% |
+| Licitações de logística na amostra que foram recomendadas | 34/66 | 49/66 | |
+| Fase certa na lista de contratação | 14/49 | 14/48 | 18–43% |
+
+- **Amostra:** 25.437 licitações de 24 dias; 889 rotuladas sem ver a nota, 66 de logística. As 15 achadas a mais não custaram nenhuma das que já eram achadas.
+- **Falsas:** as regras novas tiraram parte dos alarmes antigos e criaram outros, como obra em prédio de armazenamento e gestão de frota que inclui guincho. O saldo é nulo.
+- **Lista de contratação:** o ajuste acertou 10/10 nos editais em que foi feito e não melhorou nos 152 novos. As expressões acrescentadas não se repetem de um edital para outro. Acrescentar mais expressões tende a repetir o resultado.
+- O sorteio de editais foi ampliado de 69 para 152 porque os primeiros traziam só 12 trechos. A decisão veio antes de ver qual regra acertava.
+- **Sem pista:** das 23.233 licitações sem palavra ligada ao ramo, 120 foram lidas ao acaso e nenhuma era de logística.
+- Nenhuma regra foi alterada depois desta medição. Um só rotulador (Claude).

@@ -14,3 +14,11 @@ export const EQUIVALENCIAS: Record<string, string[]> = {
   // usadas também nos termos excluídos
   "transporte de passageiros": ["transporte de pessoas", "transporte de servidores", "transporte de alunos", "transporte de estudantes", "transporte de pacientes", "transporte de atletas", "transporte de tropa", "fretamento de ônibus"],
 };
+/** Outros jeitos de a empresa escrever no perfil a mesma oferta. */
+export const APELIDOS: Record<string, string[]> = {
+  "transporte de cargas": ["fretes", "frete", "transportadora", "transportadora de cargas", "transporte de mercadorias"],
+  "armazenagem": ["armazém geral", "armazém", "galpão", "depósito"],
+  "gestão de estoque": ["almoxarifado", "gestão de almoxarifado", "controle de estoque"],
+  "serviços logísticos": ["logística", "operador logístico", "logística integrada"],
+  "distribuição": ["entregas"],
+};

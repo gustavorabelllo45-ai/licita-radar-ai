@@ -12,6 +12,8 @@ const perfil = (m = {}) => perfilSchema.parse({ servicos: ["Transporte rodoviár
 describe("score", () => {
   it("reconhece como cada ramo aparece nos editais sem puxar o ramo vizinho", () => {
     const nota = (p: Record<string, unknown>, objeto: string) => calcularScore(perfilSchema.parse({ atendeBrasil: true, ...p }), op({ objeto }), hoje).score;
+    expect(nota({ servicos: ["Fretes"] }, "Contratação de empresa para transporte de cargas")).toBeGreaterThanOrEqual(60);
+    expect(nota({ servicos: ["Fretes"] }, "Fretamento de ônibus para transporte de passageiros")).toBeLessThan(60);
     const obras = { servicos: ["Construção civil", "Reforma de prédios"] }, ti = { servicos: ["Desenvolvimento de software"], produtos: ["Computadores"] }, frota = { servicos: ["Manutenção de veículos"] };
     for (const [p, objeto] of [
       [obras, "Execução de obra de construção de creche no bairro Centro"], [obras, "Reforma do ginásio municipal"], [obras, "Contratação de empresa de engenharia para execução da reforma do CRAS"],

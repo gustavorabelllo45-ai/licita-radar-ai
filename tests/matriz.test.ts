@@ -10,6 +10,9 @@ describe("matriz de qualidade", () => {
     const a = ler("amostra-score.json"), g = ler("gabarito-editais.json");
     expect(sha(a.itens.map((x: any) => [x.id, x.rotulos]))).toBe(a.sha256Rotulos);
     expect(sha(g.editais)).toBe(g.sha256);
+    const b = ler("amostra-comparacao.json"), f = ler("gabarito-fases.json");
+    expect(sha(b.itens.map((x: any) => [x.id, x.rotulos]))).toBe(b.sha256Rotulos);
+    expect(sha(f.itens)).toBe(f.sha256);
   });
   it("calcula a margem da precisão", () => {
     const [a, b] = wilson(3, 8)!;

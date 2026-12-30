@@ -1,6 +1,6 @@
 import type { Oportunidade } from "./types";
 import type { Perfil } from "./profile";
-import { EQUIVALENCIAS } from "./equivalencias";
+import { APELIDOS, EQUIVALENCIAS } from "./equivalencias";
 import { CONCEITOS } from "./vocabulario";
 import type { DocumentoExigido } from "./analise";
 import { conferirDocumentos, daHabilitacao } from "./exigencias";
@@ -47,7 +47,7 @@ export function aderenciaTermo(termo: string, texto: string[]): number {
 interface Equivalente { expressoes: string[]; abre: Set<string>; padrao?: RegExp; exceto?: RegExp; bens: boolean }
 const chave = (t: string) => termos(t).join(" ");
 const equivalentes = new Map<string, Equivalente>([
-  ...Object.entries(EQUIVALENCIAS).map(([k, expressoes]): [string, Equivalente] => [chave(k), { expressoes, abre: new Set(), bens: false }]),
+  ...Object.entries(EQUIVALENCIAS).flatMap(([k, expressoes]) => [k, ...(APELIDOS[k] ?? [])].map((t): [string, Equivalente] => [chave(t), { expressoes: t === k ? expressoes : [k, ...expressoes], abre: new Set(), bens: false }])),
   ...CONCEITOS.flatMap((c) => c.chaves.map((k): [string, Equivalente] => [chave(k), { expressoes: c.expressoes ?? [], abre: new Set((c.abre ?? []).flatMap(termos)), padrao: c.padrao, exceto: c.exceto, bens: c.bens ?? false }])),
 ]);
 /** Palavras que podem vir antes da que abre o objeto: "obra comum de reforma", "engenharia para construção". */

@@ -1,0 +1,934 @@
+{
+ "geradoEm": "2026-12-30",
+ "antes": "4c2ab12",
+ "depois": "9bff057",
+ "publicadas": [
+  "2026-08-20",
+  "2026-09-10",
+  "2026-10-06",
+  "2026-10-27",
+  "2026-11-18"
+ ],
+ "populacao": 1658,
+ "amostra": 375,
+ "geral": {
+  "antes": {
+   "precisao": 0.9109545163356823,
+   "falsos": 0.057014734144778985,
+   "perda": 0.7478084169803313
+  },
+  "depois": {
+   "precisao": 0.8295079301516775,
+   "falsos": 0.0523271543169532,
+   "perda": 0.2204473483451015
+  },
+  "outras": {
+   "precisao": 0.8015585022573608,
+   "falsos": 0.08304514419418114,
+   "perda": 0.22864091454447488
+  }
+ },
+ "segmentos": [
+  {
+   "id": "LOG",
+   "nome": "Logística",
+   "rotuladas": 187,
+   "relevantesVistas": 3,
+   "antes": {
+    "precisao": 0.42857142857142855,
+    "falsos": 0.2857142857142857,
+    "perda": 0,
+    "relevantes": 3.8571428571428568,
+    "certas": 3.8571428571428568,
+    "vistas": 9,
+    "falsas": 2.571428571428571,
+    "faixas": {
+     "precisao": [
+      0.10717165651159376,
+      0.7655305953505405
+     ],
+     "falsos": [
+      0.04430148394350757,
+      0.6412890045870376
+     ],
+     "perda": [
+      0,
+      0
+     ]
+    }
+   },
+   "depois": {
+    "precisao": 0.42857142857142855,
+    "falsos": 0.2857142857142857,
+    "perda": 0,
+    "relevantes": 3.8571428571428568,
+    "certas": 3.8571428571428568,
+    "vistas": 9,
+    "falsas": 2.571428571428571,
+    "faixas": {
+     "precisao": [
+      0.10717165651159376,
+      0.7655305953505405
+     ],
+     "falsos": [
+      0.04430148394350757,
+      0.6412890045870376
+     ],
+     "perda": [
+      0,
+      0
+     ]
+    }
+   },
+   "outras": {
+    "precisao": 0.25,
+    "falsos": 0.25,
+    "perda": 0.6666666666666667,
+    "relevantes": 3.8571428571428568,
+    "certas": 1.2857142857142856,
+    "vistas": 5.142857142857142,
+    "falsas": 1.2857142857142856,
+    "faixas": {
+     "precisao": [
+      0.008545755866370512,
+      0.6767873940526878
+     ],
+     "falsos": [
+      0.007483605613509887,
+      0.7063041463675547
+     ],
+     "perda": [
+      0.1563767300492912,
+      0.9872846716957674
+     ]
+    }
+   },
+   "erros": [
+    {
+     "tipo": "falsa",
+     "antes": 75,
+     "depois": 75,
+     "objeto": "REFORMA E RECUPERAÇÃO ESTRUTURAL DO ALMOXARIFADO CENTRAL DA UFRN"
+    },
+    {
+     "tipo": "falsa",
+     "antes": 75,
+     "depois": 75,
+     "objeto": "Equipamentos para Movimentação de Materiais"
+    }
+   ]
+  },
+  {
+   "id": "LIM",
+   "nome": "Limpeza e facilities",
+   "rotuladas": 196,
+   "relevantesVistas": 10,
+   "antes": {
+    "precisao": 0.7142857142857143,
+    "falsos": 0.2857142857142857,
+    "perda": 0.38888888888888895,
+    "relevantes": 12.857142857142858,
+    "certas": 7.857142857142857,
+    "vistas": 11,
+    "falsas": 3.142857142857143,
+    "faixas": {
+     "precisao": [
+      0.36022262153850915,
+      0.9580378922037912
+     ],
+     "falsos": [
+      0.04196210779620868,
+      0.6397773784614909
+     ],
+     "perda": [
+      0.19593449906370486,
+      0.6059791957027423
+     ]
+    }
+   },
+   "depois": {
+    "precisao": 0.5844155844155844,
+    "falsos": 0.2792207792207792,
+    "perda": 0,
+    "relevantes": 12.857142857142858,
+    "certas": 12.857142857142858,
+    "vistas": 22,
+    "falsas": 6.142857142857142,
+    "faixas": {
+     "precisao": [
+      0.35601288774064743,
+      0.7894172989570545
+     ],
+     "falsos": [
+      0.10264000053022876,
+      0.5085226407217595
+     ],
+     "perda": [
+      0,
+      0
+     ]
+    }
+   },
+   "outras": {
+    "precisao": 0.28312361213915616,
+    "falsos": 0.6508142116950407,
+    "perda": 0,
+    "relevantes": 12.857142857142858,
+    "certas": 12.857142857142858,
+    "vistas": 45.411764705882355,
+    "falsas": 29.554621848739497,
+    "faixas": {
+     "precisao": [
+      0.1478526948019217,
+      0.5111704818706141
+     ],
+     "falsos": [
+      0.4043628465929473,
+      0.7948198123399863
+     ],
+     "perda": [
+      0,
+      0
+     ]
+    }
+   },
+   "erros": [
+    {
+     "tipo": "falsa",
+     "antes": 78,
+     "depois": 78,
+     "objeto": "Construção de Centro de Referência de Assistência Social, contendo: recepção/atendimento, sala de administração e coordenação, 02 salas de atendimento familiar, copa, almoxarifado, sala de múltiplo uso e banheiros."
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "Contratação de serviços de vigilante armado e vigia para os campi da Universidade Federal de Juiz de Fora, nas cidades de Juiz de Fora – MG, Ewbanck da Câmara – MG e Governador Valadares – MG,"
+    },
+    {
+     "tipo": "falsa",
+     "antes": 78,
+     "depois": 78,
+     "objeto": "Reforma da Recepção, Acessos e Garagem do Hotel de Trânsito da 3ª Região Militar, em Porto Alegre - RS."
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "CONTRATAÇÃO DE SERVIÇOS DE ENGENHARIA PARA EXECUTAR OBRA DE URBANIZAÇÃO E PAISAGISMO DA ENTRADA DA CIDADE DE IRACEMA-CE, DE RESPONSABILIDADE DA SECRETARIA DE INFRAESTRUTURA DO MUNICIPIO DE IRACEMA/CE. CONFORME ESPECIFICAÇÕES TÉCNICAS CONTIDAS NO PROJETO BÁSICO, (ANEXO I). DESTE EDITAL"
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "Contratação de empresa especializada para reforma e adequação de área verde, localizada na Rua Fruta do Paraiso com a Rua Flor da Redenção – Vila Jacuí - SP, com fornecimento de todo material, equipamento e mão de obra, conforme especificações constantes no Termo de Referência - Anexo I do Edital"
+    }
+   ]
+  },
+  {
+   "id": "TI",
+   "nome": "Tecnologia da informação",
+   "rotuladas": 199,
+   "relevantesVistas": 20,
+   "antes": {
+    "precisao": 0.7142857142857143,
+    "falsos": 0,
+    "perda": 0.8468509086232511,
+    "relevantes": 74.62382783882784,
+    "certas": 11.428571428571427,
+    "vistas": 15.999999999999996,
+    "falsas": 0,
+    "faixas": {
+     "precisao": [
+      0.35848773745619966,
+      0.9515583891811505
+     ],
+     "falsos": [
+      0,
+      0
+     ],
+     "perda": [
+      0.7378658029061,
+      0.9257197264337845
+     ]
+    }
+   },
+   "depois": {
+    "precisao": 0.6484192037470726,
+    "falsos": 0.04610655737704918,
+    "perda": 0.4699605665632828,
+    "relevantes": 74.62382783882784,
+    "certas": 39.55357142857143,
+    "vistas": 61,
+    "falsas": 2.8125,
+    "faixas": {
+     "precisao": [
+      0.44995459186620124,
+      0.8270157733912931
+     ],
+     "falsos": [
+      0.0013497005665118824,
+      0.16947469701333184
+     ],
+     "perda": [
+      0.21430121826101556,
+      0.6681965640073684
+     ]
+    }
+   },
+   "outras": {
+    "precisao": 0.6484192037470726,
+    "falsos": 0.04610655737704918,
+    "perda": 0.4699605665632828,
+    "relevantes": 74.62382783882784,
+    "certas": 39.55357142857143,
+    "vistas": 61,
+    "falsas": 2.8125,
+    "faixas": {
+     "precisao": [
+      0.44995459186620124,
+      0.8270157733912931
+     ],
+     "falsos": [
+      0.0013497005665118824,
+      0.16947469701333184
+     ],
+     "perda": [
+      0.21430121826101556,
+      0.6681965640073684
+     ]
+    }
+   },
+   "erros": [
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "AQUISIÇÃO DE EQUIPAMENTOS E MATERIAIS DE PROCESSAMENTO DE DADOS"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Aquisição de Insumos de Tecnologia da Informação e Comunicação (TIC), nos termos da tabela abaixo, conforme condições e exigências estabelecidas no Termo de Referência."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Aquisição de discos rígidos de classe empresarial, com capacidade nominal mínima de 28 TB, destinados à infraestrutura de backup do TRE-PB, utilizando o sistema de registro de preços - SRP."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Aquisição de materiais permanentes de tecnologia da informação e comunicação para suprir as necessidade de diversos setores da UFVJM"
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "Contratação de serviço contínuo de engenharia para manutenção preventiva e corretiva eventual em Nobreaks de 5 e 10kVA dos Campi do Instituto Federal de Sergipe - IFS."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "AQUISICAO DE MATERIAL DE PROCESSAMENTO DE DADOS"
+    }
+   ]
+  },
+  {
+   "id": "SAU",
+   "nome": "Fornecedor de saúde",
+   "rotuladas": 199,
+   "relevantesVistas": 29,
+   "antes": {
+    "precisao": 0.875,
+    "falsos": 0.125,
+    "perda": 0.6519983633911476,
+    "relevantes": 140.80393551446173,
+    "certas": 49,
+    "vistas": 56,
+    "falsas": 7,
+    "faixas": {
+     "precisao": [
+      0.5866556632336646,
+      0.9964056714512477
+     ],
+     "falsos": [
+      0.0035943285487523443,
+      0.4133443367663354
+     ],
+     "perda": [
+      0.5437274683268437,
+      0.7609193673580794
+     ]
+    }
+   },
+   "depois": {
+    "precisao": 0.884596813133752,
+    "falsos": 0.08981168517624344,
+    "perda": 0.31521052817678064,
+    "relevantes": 140.80393551446173,
+    "certas": 96.42105263157889,
+    "vistas": 108.9999999999999,
+    "falsas": 9.789473684210526,
+    "faixas": {
+     "precisao": [
+      0.7328753678343267,
+      0.9756852668979994
+     ],
+     "falsos": [
+      0.010359575396471084,
+      0.2382985644754942
+     ],
+     "perda": [
+      0.1290209773139459,
+      0.48580491111497737
+     ]
+    }
+   },
+   "outras": {
+    "precisao": 0.9453044375644996,
+    "falsos": 0.027347781217750274,
+    "perda": 0.31521052817678064,
+    "relevantes": 140.80393551446173,
+    "certas": 96.42105263157889,
+    "vistas": 101.99999999999993,
+    "falsas": 2.789473684210526,
+    "faixas": {
+     "precisao": [
+      0.8608760271927496,
+      0.9924779861114135
+     ],
+     "falsos": [
+      0.0007858138997655438,
+      0.0899883499422276
+     ],
+     "perda": [
+      0.1290209773139459,
+      0.48580491111497737
+     ]
+    }
+   },
+   "erros": [
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Aquisição de dispositivos médicos para procedimentos de hemodinâmica, incluindo OPME"
+    },
+    {
+     "tipo": "falsa",
+     "antes": 78,
+     "depois": 78,
+     "objeto": "Aquisiçao de medicamentos veterinarios para uso da Vigilancia de Zoonoses Ambiental - Secretaria de Saúde"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Aquisição de Material (Ponteira de Ablação) em REGIME de CONSIGNAÇÃO com COMODATO,"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "AQUISIÇÃO DE FLUXÔMETROS MILIMETRADOS DE OXIGÊNIO PARA A UTIN E UCIN"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Aquisição de CABERGOLINA"
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "[Portal de Compras Públicas] - Pregão Eletrônico para Registro de Preços nº038/2026 - Serviços de Manutenção e Preventiva e Corretiva de Câmaras de Conservação de Imunobiológicos das Unidades de Saúde"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Aquisição de Kit de Diálise Peritoneal com o objetivo de abastecer os Hospitais Universitários Federais da Rede HU Brasil para o período de 2026-2027"
+    }
+   ]
+  },
+  {
+   "id": "ALI",
+   "nome": "Alimentação",
+   "rotuladas": 199,
+   "relevantesVistas": 19,
+   "antes": {
+    "precisao": 1,
+    "falsos": 0,
+    "perda": 0.5368421052631579,
+    "relevantes": 47.5,
+    "certas": 22,
+    "vistas": 22,
+    "falsas": 0,
+    "faixas": {
+     "precisao": [
+      1,
+      1
+     ],
+     "falsos": [
+      0,
+      0
+     ],
+     "perda": [
+      0.4037694905449829,
+      0.6336526751056877
+     ]
+    }
+   },
+   "depois": {
+    "precisao": 0.8,
+    "falsos": 0.16,
+    "perda": 0.1578947368421053,
+    "relevantes": 47.5,
+    "certas": 40,
+    "vistas": 50,
+    "falsas": 8,
+    "faixas": {
+     "precisao": [
+      0.6575997533582888,
+      0.9205966536842977
+     ],
+     "falsos": [
+      0.05164384591791123,
+      0.2986992630217792
+     ],
+     "perda": [
+      0.02957194953200759,
+      0.32004460334694307
+     ]
+    }
+   },
+   "outras": {
+    "precisao": 0.7441860465116279,
+    "falsos": 0.2186046511627907,
+    "perda": 0.1578947368421053,
+    "relevantes": 47.5,
+    "certas": 40,
+    "vistas": 53.75,
+    "falsas": 11.75,
+    "faixas": {
+     "precisao": [
+      0.5826395261561391,
+      0.8871888737711747
+     ],
+     "falsos": [
+      0.08315263130769308,
+      0.37212751135686223
+     ],
+     "perda": [
+      0.02957194953200759,
+      0.32004460334694307
+     ]
+    }
+   },
+   "erros": [
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "A aquisição visa garantir o suprimento contínuo do Setor de Aprovisionamento desta OM, assegurando alimentação balanceada, higiênica e de qualidade ao efetivo, em cumprimento ao Art. 3º da Lei 11.947/2009 e Decreto 7.775/2012 (PAA - Modalidade Compra Institucional), que permite a compra direta da Agricultura Familiar pelas Forças Armadas, com dispensa de licitação até R$ 600 mil por DAP/ano. O pedido será feito no primeiro dia útil da semana, para que o pedido seja entregue no primeiro dia útil da próxima semana."
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "Contratação de obras de Reforma do refeitório do Restaurante Universitário (RU) | Concorrência Eletrônica nº 90004/2026-156680-UFDPar."
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "Aquisicao de itens coador de cafe e papel aluminio para uso nas unidades de saude do municipio setor da saude."
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A IMPLANTAÇÃO DA FEIRA DA AGRICULTURA FAMILIAR NA ÁREA EXTERNA DO GINÁSIO DE ESPORTES JORGE SILVA, LOCALIZADO NO CENTRO DO MUNICÍPIO DE MORRO DA FUMAÇA/SC."
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "Prestação de serviços de locação de máquinas de café, incluindo a manutenção preventiva e corretiva dos equipamentos e o abastecimento contínuo de café em grãos."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "contratação de empresa do ramo pertinente para a execução dos serviços de buffet e ornamentação de eventos e encontros no mês de novembro, voltados para os assuntos de interesse da Secretaria Municipal de Administração, finanças e Planejamento de Bom Jesus-PI"
+    }
+   ]
+  },
+  {
+   "id": "ENG",
+   "nome": "Engenharia e obras",
+   "rotuladas": 199,
+   "relevantesVistas": 65,
+   "antes": {
+    "precisao": 1,
+    "falsos": 0,
+    "perda": 0.8185817845092425,
+    "relevantes": 435.45792679249854,
+    "certas": 79,
+    "vistas": 79,
+    "falsas": 0,
+    "faixas": {
+     "precisao": [
+      1,
+      1
+     ],
+     "falsos": [
+      0,
+      0
+     ],
+     "perda": [
+      0.7957429577638231,
+      0.8380532287750948
+     ]
+    }
+   },
+   "depois": {
+    "precisao": 0.8587991718426501,
+    "falsos": 0.017650103519668725,
+    "perda": 0.17168656262447723,
+    "relevantes": 435.45792679249854,
+    "certas": 360.69565217391323,
+    "vistas": 420.0000000000002,
+    "falsas": 7.413043478260869,
+    "faixas": {
+     "precisao": [
+      0.7612951020160834,
+      0.9362614373171821
+     ],
+     "falsos": [
+      0.0004900891999665782,
+      0.058786632230693185
+     ],
+     "perda": [
+      0.10504917220196341,
+      0.2458229339681105
+     ]
+    }
+   },
+   "outras": {
+    "precisao": 0.8454688673272575,
+    "falsos": 0.031524315729030146,
+    "perda": 0.18093790742888838,
+    "relevantes": 435.45792679249854,
+    "certas": 356.66708074534176,
+    "vistas": 421.85714285714306,
+    "falsas": 13.298757763975154,
+    "faixas": {
+     "precisao": [
+      0.7475836192457239,
+      0.9256501886873044
+     ],
+     "falsos": [
+      0.004122167920301714,
+      0.08002527921682571
+     ],
+     "perda": [
+      0.1060505054651959,
+      0.26469859252090067
+     ]
+    }
+   },
+   "erros": [
+    {
+     "tipo": "perdida",
+     "antes": 59,
+     "depois": 59,
+     "objeto": "CONTRATAÇÃO DE EMPRESA DO RAMO PERTINENTE PARA A REALIZAÇÃO DE OBRAS DE PAVIMENTAÇÃO EM PARALELEPÍPEDO, EM VIAS DO MUNICÍPIO DE ARACI—BA, ABRANGENDO A ZONA RURAL E A SEDE: RUA ISAIAS PINHO, NO DISTRITO DE TAPUIO; RUAS CRUZEIRO E CIRILO DE MATOS, NO DISTRITO DE BARREIRA; RUAS PONCIANO REIS E PAULISTA, NO DISTRITO DE PEDRA ALTA; RUAS JOÃO BARRETO SANTOS E JÚLIO BARRETO, NO DISTRITO DE JOÃO VIEIRA; E RUA JOAQUIM F. NETO, NA SEDE, BAIRRO REGALINHO, COM 0 FORNECIMENTO DE TODO 0 MATERIAL E MAO DE OBRA NECESSÁRIA"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "A presente contratação visa à construção da sede administrativa e operacional do Centro de Referência em Produção Sustentável e Irrigação (CRPSI), Unidade Rural vinculada ao IF Goiano – Campus Cristalina. A obra é essencial para a implantação das atividades acadêmicas, administrativas, de pesquisa aplicada, extensão rural e inovação tecnológica previstas no projeto institucional."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 59,
+     "depois": 59,
+     "objeto": "CONTRATAÇÃO DE EMPRESA DO RAMO PERTINENTE PARA EXECUÇÃO DE PAVIMENTAÇÃO COM PEDRA IRREGULAR DE BASALTO E MEIO FIO PRE MOLDADO, NAS RUA ALBINO ROESLER (TRECHOS I E II) E MENINO BERNARDO (TRECHOS I E II). EMENDA BANCADA PSDB Nº 78/2025 VALOR DE R$ 75.000,00; EMENDA BANCADA PP Nº 74/2025 VALOR DE R$ 100.241,00; EMENDA FEDERAL DEPUTADO ONIX LORENZONI VALOR DE R$ 13.442,28 – EMENDA Nº 20231984002 – CONVENIO 09032023-034285 EMENDA FEDERAL DEPUTADO UBIRATAN SANDERSON VALOR R$ 16.823,28 – EMENDA Nº 202340730007 – CONVENIO 09032023-033757 – SOB REGIME DE EMPREITADA GLOBAL (MATERIAIS E MÃO DE OBRA) CONFORME MEMORIAL DESCRITIVO, PLANILHA ORÇAMENTÁRIA, CRONOGRAMA FÍSICO-FINANCEIROS E OUTROS DOCUMENTOS TÉCNICOS QUE ACOMPANHAM O EDITAL."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Contratação de empresa especializada para execução dos serviços necessários da conclusão da obra da Clínica de Fisioterapia da Universidade Federal do Pampa – UNIPAMPA, Campus Uruguaiana"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Contratação de empresa especializada na área de engenharia para construção da sede da Delegacia 01 desta SPRF/AL."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 59,
+     "depois": 59,
+     "objeto": "Contratação de empresa especializada, por meio de empreitada por preço unitário, para execução indireta da obra de pavimentação e drenagem pluvial do Beco Mara Pinto, no Município de Parobé/RS, conforme projeto executivo de engenharia, memorial descritivo, planilha orçamentária, cronograma físico-financeiro, especificações técnicas, Termo de Referência e demais documentos anexos ao Edital."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "CONTRATAÇÃO DE EMPRESA POR EMPREITADA GLOBAL (FORNECIMENTO DE MATERIAIS E MÃO DE OBRA) PARA SERVIÇO DE CONSTRUÇÃO DE BOCAS DE LOBO E TUBULAÇÃO, LOCALIZADO NA RUA JOÃO BEGALLI, CENTRO DA CIDADE DE PEDREIRA/SP. EM ATENDIMENTO À ODS 11 – CIDADES E COMUNIDADES SUSTENTÁVEIS"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Constitui objeto desta licitação a: Contratação de empresa especializada em engenharia para execução das obras de Construção de Vestiário e Arquibancada na Areninha do Município de Santa Teresinha/BA, descritos neste instrumento de projeto básico, pelo tipo de licitação menor preço, segundo o regime de execução de empreitada por preço global."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 59,
+     "depois": 59,
+     "objeto": "Contratação por concorrência eletrônica, menor preço global, ampla concorrência de empresa especializada em fornecimento de materiais e mão de obra visando: Local: Estrada Verde (entre as coordenadas UTM (Fuso 22J) Início: 245548 E / 7280014 S e Final: 245523 E / 7283033 S). Objeto: Pavimentação de Estrada Rural em CBUQ, 18.276,00 m2, incluindo serviços preliminares, terraplenagem, base e sub-base, revestimento, sarjeta, sinalização de trânsito, drenagem, ensaios tecnológicos e placa de obra. Trechos: Estrada Verde (trecho entre 0pp e est.152+5,96). Área Pavimentada: 18.276 m². Colocação de placas de comunicação visual. Prazo de execução: 180 (cento e oitenta) dias. Patrimônio líquido mínimo: R$ 379.049,15 (trezentos e setenta e nove mil, quarenta e nove reais e quinze centavos). Valor máximo da licitação: R$ 3.790.491,52 (três milhões, setecentos e noventa mil, quatrocentos e noventa e um reais e cinquenta e dois centavos)."
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "Contratação de empresa especializada na prestação de serviços de elaboração de projeto básico/executivo prestação de serviços de elaboração de projeto básico/executivo de mobília para os espaços da sede do Poder Legislativo Municipal"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 59,
+     "depois": 59,
+     "objeto": "Solicitação de adoção de medidas administrativas visando à contratação de empresa especializada para prestação de serviço de mão de obra para pavimentação de ruas pelo método convencional nas Comunidades de Língua de Vaca e São Miguel, no Município de Ipanguaçu/RN,"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Contratação de empresa para execução de serviços de recuperação e reforço da estrutura espacial da cobertura do Mercado Municipal"
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Contratação de empresa, com empreitada global de material, mão de obra e equipamentos, para a execução da obra de Adequações e melhorias no Parque da Cultura - 4ª etapa, localizado na Avenida Ângelo Bimbato de Votuporanga/SP"
+    }
+   ]
+  },
+  {
+   "id": "VIG",
+   "nome": "Vigilância e segurança",
+   "rotuladas": 187,
+   "relevantesVistas": 6,
+   "antes": {
+    "precisao": 1,
+    "falsos": 0,
+    "perda": 0.5833333333333334,
+    "relevantes": 7.2,
+    "certas": 3,
+    "vistas": 3,
+    "falsas": 0,
+    "faixas": {
+     "precisao": [
+      1,
+      1
+     ],
+     "falsos": [
+      0,
+      0
+     ],
+     "perda": [
+      0.2963119894426721,
+      0.6837181567077308
+     ]
+    }
+   },
+   "depois": {
+    "precisao": 0.72,
+    "falsos": 0,
+    "perda": 0,
+    "relevantes": 7.2,
+    "certas": 7.2,
+    "vistas": 10,
+    "falsas": 0,
+    "faixas": {
+     "precisao": [
+      0.42632529686330317,
+      0.9485210939623135
+     ],
+     "falsos": [
+      0,
+      0
+     ],
+     "perda": [
+      0,
+      0
+     ]
+    }
+   },
+   "outras": {
+    "precisao": 0.72,
+    "falsos": 0,
+    "perda": 0,
+    "relevantes": 7.2,
+    "certas": 7.2,
+    "vistas": 10,
+    "falsas": 0,
+    "faixas": {
+     "precisao": [
+      0.42632529686330317,
+      0.9485210939623135
+     ],
+     "falsos": [
+      0,
+      0
+     ],
+     "perda": [
+      0,
+      0
+     ]
+    }
+   },
+   "erros": []
+  },
+  {
+   "id": "FRO",
+   "nome": "Frota, peças e pneus",
+   "rotuladas": 199,
+   "relevantesVistas": 28,
+   "antes": {
+    "precisao": 1,
+    "falsos": 0,
+    "perda": 0.6755200969501112,
+    "relevantes": 83.21008403361344,
+    "certas": 26.999999999999996,
+    "vistas": 26.999999999999996,
+    "falsas": 0,
+    "faixas": {
+     "precisao": [
+      1,
+      1
+     ],
+     "falsos": [
+      0,
+      0
+     ],
+     "perda": [
+      0.5964450014714664,
+      0.7425639589549284
+     ]
+    }
+   },
+   "depois": {
+    "precisao": 0.8862229102167183,
+    "falsos": 0.03792569659442725,
+    "perda": 0.190567562108665,
+    "relevantes": 83.21008403361344,
+    "certas": 67.35294117647058,
+    "vistas": 75.99999999999999,
+    "falsas": 2.8823529411764706,
+    "faixas": {
+     "precisao": [
+      0.7611004045969265,
+      0.9758520379391679
+     ],
+     "falsos": [
+      0.001139901107528997,
+      0.12679307696225817
+     ],
+     "perda": [
+      0.04822398009340911,
+      0.3401081690879929
+     ]
+    }
+   },
+   "outras": {
+    "precisao": 0.8862229102167183,
+    "falsos": 0.03792569659442725,
+    "perda": 0.190567562108665,
+    "relevantes": 83.21008403361344,
+    "certas": 67.35294117647058,
+    "vistas": 75.99999999999999,
+    "falsas": 2.8823529411764706,
+    "faixas": {
+     "precisao": [
+      0.7611004045969265,
+      0.9758520379391679
+     ],
+     "falsos": [
+      0.001139901107528997,
+      0.12679307696225817
+     ],
+     "perda": [
+      0.04822398009340911,
+      0.3401081690879929
+     ]
+    }
+   },
+   "erros": [
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "DESPESAS REFERENTE À PRESTAÇÃO DE SERVIÇO PARA A NONA REVISÃO EM GARANTIA DO VEÍCULO NISSAN SENTRA, PLACA SXU4B24, PERTENCENTE À SECRETARIA MUNICIPAL DE SAÚDE DE MAREMA-SC, INCLUINDO O FORNECIMENTO DAS PEÇAS NECESSÁRIAS PARA A DEVIDA MANUTENÇÃO."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Contratação de empresa especializada para a realização da Segunda periódica do veículo Toyota Corolla, placa TQF3E44, pertencente à Secretaria Municipal de Saúde de Marema/SC, compreendendo a execução dos serviços de inspeção, diagnóstico e manutenção preventiva previstos no plano de revisão do fabricante, bem como o fornecimento de peças, filtros, fluidos, lubrificantes e demais materiais necessários à sua realização."
+    },
+    {
+     "tipo": "perdida",
+     "antes": 39,
+     "depois": 39,
+     "objeto": "Prestação de serviços continuados de manutenção preventiva e corretiva de 1º Escalão (manutenção orgânica e lubrificação básica)para a frota de viaturas operacionais e administrativas do 27º Batalhão Logístico,"
+    },
+    {
+     "tipo": "falsa",
+     "antes": 39,
+     "depois": 75,
+     "objeto": "Materiais de manutenção predial, mecânica, elétrica e hidráulica"
+    }
+   ]
+  }
+ ],
+ "fases": {
+  "editais": 13,
+  "semRotulo": 0,
+  "antes": {
+   "k": 73,
+   "n": 91,
+   "editaisComErro": 7
+  },
+  "depois": {
+   "k": 89,
+   "n": 91,
+   "editaisComErro": 2
+  },
+  "porFase": {
+   "habilitacao": {
+    "k": 89,
+    "n": 91
+   },
+   "contratacao": {
+    "k": 4,
+    "n": 12
+   },
+   "pagamento": {
+    "k": 30,
+    "n": 33
+   }
+  }
+ }
+}

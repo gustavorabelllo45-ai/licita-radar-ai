@@ -29,3 +29,23 @@ A precisão e os falsos positivos gerais somam as recomendadas rotuladas, sem pe
 - A lista cobre 11 tipos de documento; exigências fora dela não entram na conta.
 
 Esta amostra é só para avaliação. Se uma regra for ajustada olhando para ela, a próxima medição exige outra amostra. O resultado depende das regras de `4c2ab12`: após mudá-las, recalcule também os estratos.
+
+# Comparação depois das correções (30/12/2026)
+
+Painel: [comparacao-vocabulario.html](comparacao-vocabulario.html). Refazer: `npm run validar:comparar` (sem IA e sem rede). Antes: regras de `4c2ab12`. Depois: regras de `9bff057`, congeladas antes do sorteio.
+
+| Item | Antes | Depois |
+|---|---|---|
+| Licitações do ramo sem recomendação (nota abaixo de 60) | 75% | 22% |
+| Recomendações certas | 91% | 83% |
+| Recomendações falsas | 6% | 5% |
+| Trecho da lista de habilitação é mesmo da habilitação | 80% (73/91) | 98% (89/91) |
+| Fase certa em pagamento | não informada | 30/33 |
+| Fase certa em contratação | não informada | 4/12 |
+
+- **Amostra do score:** 1.658 licitações inéditas de 20/08, 10/09, 06/10, 27/10 e 18/11/2026. 375 rotuladas sem ver a nota. As taxas pesam cada estrato pelo tamanho na população; as margens por ramo estão no painel.
+- **Amostra das fases:** 16 editais inéditos, 13 com algum documento encontrado. 136 trechos lidos.
+- A perda aqui usa o corte de 60; a da primeira matriz usa o de 40. Os dois números não se comparam diretamente.
+- Depois da medição entraram só os sinônimos de logística (`APELIDOS`). Eles não mudam os números acima, mas a parte "com outras palavras" do painel deixou de ser independente para logística.
+- Logística teve 3 licitações do ramo na amostra: sem conclusão.
+- Um só rotulador (Claude).

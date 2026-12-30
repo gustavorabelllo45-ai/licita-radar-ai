@@ -106,6 +106,14 @@ describe("leitura sem IA", () => {
     const e = documentosExigidos(ps.map((p) => ({ ...p, documento: "Edital" })));
     expect(e.map((x) => [x.id, x.numero])).toEqual([["fgts", 2], ["falencia", 2], ["atestado", 2]]);
     expect(documentosExigidos([{ ...ps[2]!, documento: "Edital" }])).toEqual([]);
+    // redações reais que passavam despercebidas
+    const ids = (t: string) => documentosExigidos([{ ...pag(t), documento: "Edital" }]).map((x) => x.id);
+    expect(ids("Prova de regularidade relativa ao FGTS, demonstrando situação regular")).toEqual(["fgts"]);
+    expect(ids("Prova de regularidade com a Fazenda Federal, através de certidão")).toEqual(["federal"]);
+    expect(ids("Certidão Conjunta Negativa de Débitos ou Positiva com efeito de Negativa, relativa a Tributos Federais")).toEqual(["federal"]);
+    expect(ids("Certidão de regularidade perante a Justiça do Trabalho")).toEqual(["cndt"]);
+    expect(ids("a apresentação de atestados de capacidade técnica operacional que demonstre a execução")).toEqual(["atestado"]);
+    expect(ids("em nome da filial, exceto para atestados de capacidade técnica, caso exigidos, e no caso daqueles documentos que comprovem")).toEqual([]);
     expect(conferirDocumentos(e, [{ nome: "CRF do FGTS", validade: "2027-12-31" }, { nome: "Falência", validade: "2027-01-01" }], "2027-02-10").map((c) => c.situacao)).toEqual(["consta", "vencido", "nao_consta"]);
   });
 });

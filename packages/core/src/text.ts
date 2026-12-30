@@ -14,3 +14,7 @@ export function radical(t: string): string {
 }
 
 export const termos = (s: string) => normalizar(s).split(" ").filter((t) => t && !VAZIAS.has(t)).map(radical);
+
+/** Como `termos`, mas guarda a pontuação de lista como PAUSA: "transporte, carga e descarga" não é "transporte de carga". */
+export const PAUSA = ",";
+export const termosComPausa = (s: string) => s.split(/[,;:()]/).map(termos).filter((x) => x.length).flatMap((x, i) => (i ? [PAUSA, ...x] : x));

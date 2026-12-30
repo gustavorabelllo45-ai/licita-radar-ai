@@ -17,6 +17,7 @@
     "dev:web": "npm run dev -w @licita/web",
     "dev:worker": "tsx watch --env-file-if-exists=.env apps/worker/src/main.ts",
     "collect": "tsx --env-file-if-exists=.env apps/worker/src/cli.ts",
+    "recalcular": "tsx --env-file-if-exists=.env apps/worker/src/cli.ts recalcular",
     "build": "npm run build -w @licita/worker && npm run build -w @licita/web",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
     "test": "vitest run --exclude 'tests/live/**' --exclude '**/node_modules/**'",

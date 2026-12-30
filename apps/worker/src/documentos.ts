@@ -42,7 +42,7 @@ export async function texto(ctx: Pick<ContextoDocs, "pool">, oportunidade: strin
   }
   return [...porDoc.values()].flatMap((ps) => semRepetidas(ps).map((p: PaginaLida, i) => ({ ...p, documento: ps[i]!.documento, sha: ps[i]!.sha })));
 }
-async function atualizarExigidos(ctx: ContextoDocs, oportunidade: string) {
+export async function atualizarExigidos(ctx: ContextoDocs, oportunidade: string) {
   const paginas = await texto(ctx, oportunidade);
   await db.gravarExigidos(ctx.pool, oportunidade, paginas.length ? documentosExigidos(paginas) : null);
   await db.recalcular(ctx.pool, { ids: [oportunidade] });

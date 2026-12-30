@@ -56,7 +56,22 @@ describe("classificação de objetos reais", () => {
   it.each([
     "Contratação de empresa especializada para prestação de serviços de gestão e operacionalização do Almoxarifado da Saúde do Município de Pirajuí/SP, compreendendo o recebimento, armazenamento, gerenciamento, controle, rastreabilidade, separação e distribuição de medicamentos",
     "Serviço de transporte de materiais e equipamentos/móveis",
+    "Contratação de serviços integrados de apoio logístico e operacional, englobando serviços de transporte (caminhões baú VUC, toco, truck e carros de apoio), fornecimento de mão de obra",
+    "CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE COLETA E DISTRIBUIÇÃO DE MALOTES E CORRESPONDÊNCIAS PARA 46 UNIDADES",
+    "- CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA EXECUÇÃO DE SERVIÇO DE MOTO FRETE",
+    "Contratação de empresa para realizar os serviços de carga, transporte, descarga e movimentação de transformadores de força",
+    "SERVIÇOS DE TRANSPORTE, CARGA, DESCARGA, ARMAZENAGEM E CONSERVAÇÃO DOS GÊNEROS ALIMENTÍCIOS PERECÍVEIS",
   ])("boa: %s", (o) => expect(classe(o)).toBe("boa"));
+  it.each([
+    "Registro de Preços, para prestação de serviços de locação, transporte, carga, descarga, montagem, instalação e retirada de estruturas necessários à realização de eventos culturais",
+    "Contratação de empresa especializada para administração, emissão, gerenciamento, distribuição e fornecimento de cartão alimentação para os servidores",
+    "CONTRATACAO DE EMPRESA PARA EXECUCAO DE SERVICOS DE PROLONGAMENTO DE REDE DE DISTRIBUICAO DE AGUA",
+    "SERVIÇO DE TRANSPORTE RODOVIÁRIO DE SERVIDORES E ALUNOS",
+  ])("baixa, apesar de citar transporte ou distribuição: %s", (o) => expect(classe(o)).toBe("baixa"));
+  it("palavra-chave ampla escolhida pelo cliente continua valendo como indício", () => {
+    const p = perfilSchema.parse({ estados: ["SP"], palavrasChave: ["distribuição"] });
+    expect(calcularScore(p, op({ objeto: "Prolongamento de rede de distribuição de água" }), hoje).classificacao).toBe("analisar");
+  });
   it.each([
     "SERVIÇO DE SUPORTE LOGÍSTICO PARA (01) UMA AERONAVE VC-1 (AIRBUS 319).",
     "Prestação de serviços de transporte, compreendendo a disponibilização de veículos e motoristas, sem fornecimento de combustível, destinados ao transporte de pessoas, materiais, documentos e pequenas cargas.",

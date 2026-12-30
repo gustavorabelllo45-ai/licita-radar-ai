@@ -6,14 +6,14 @@ import { normalizar } from "./text";
  * `cadastro` reconhece o nome que a empresa digitou no perfil.
  */
 export const HABILITACAO: { id: string; nome: string; edital: RegExp; cadastro: RegExp }[] = [
-  { id: "fgts", nome: "Regularidade do FGTS", edital: /regularidade.{0,60}fundo de garantia|certificado de regularidade.{0,30}fgts/, cadastro: /fgts|fundo de garantia/ },
-  { id: "federal", nome: "Certidão federal e dívida ativa da União", edital: /regularidade.{0,30}fazenda nacional|cert\w+.{0,60}(tributos federais|divida ativa da uniao)/, cadastro: /federal|uniao|pgfn|receita|fazenda nacional/ },
-  { id: "estadual", nome: "Regularidade estadual", edital: /regularidade.{0,30}fazenda (\w+ ){0,3}estadual|cert\w+.{0,60}(tributos estaduais|icms)/, cadastro: /estadual|icms/ },
-  { id: "municipal", nome: "Regularidade municipal", edital: /regularidade.{0,50}fazenda (\w+ ){0,3}municipal|cert\w+.{0,60}(tributos (municipais|mobiliarios)|issqn)/, cadastro: /municipa|issqn?\b|mobiliari/ },
-  { id: "cndt", nome: "Certidão trabalhista (CNDT)", edital: /certid\w+ negativa.{0,40}trabalhista|debitos (inadimplidos )?(perante|trabalhistas)|\bcndt\b/, cadastro: /trabalhista|cndt/ },
+  { id: "fgts", nome: "Regularidade do FGTS", edital: /(regularidade|certificado|certidao).{0,90}(\bfgts\b|f g t s|fundo de garantia)/, cadastro: /fgts|fundo de garantia/ },
+  { id: "federal", nome: "Certidão federal e dívida ativa da União", edital: /regularidade.{0,60}(fazenda (publica )?(nacional|federal)|(creditos tributarios|tributos) federais|divida ativa da uniao)|cert\w+.{0,160}(tributos federais|creditos tributarios federais|divida ativa da uniao)|fazenda federal relativa a/, cadastro: /federal|uniao|pgfn|receita|fazenda nacional/ },
+  { id: "estadual", nome: "Regularidade estadual", edital: /regularidade.{0,90}fazenda (\w+ ){0,3}estadual|cert\w+.{0,60}(tributos estaduais|icms)|fazenda estadual.{0,30}certidao|certidao emitida pela fazenda estadual/, cadastro: /estadual|icms/ },
+  { id: "municipal", nome: "Regularidade municipal", edital: /regularidade.{0,50}fazenda (\w+ ){0,5}municipal|cert\w+.{0,120}(tributos (municipais|mobiliarios)|issqn)/, cadastro: /municipa|issqn?\b|mobiliari/ },
+  { id: "cndt", nome: "Certidão trabalhista (CNDT)", edital: /certid\w+ negativa.{0,40}trabalhista|debitos (inadimplidos )?(perante|trabalhistas)|\bcndt\b|regularidade perante a justica do trabalho/, cadastro: /trabalhista|cndt/ },
   { id: "falencia", nome: "Certidão negativa de falência", edital: /certid\w+.{0,40}falencia/, cadastro: /falencia|recuperacao judicial|concordata/ },
   { id: "balanco", nome: "Balanço patrimonial", edital: /balanco patrimonial.{0,120}(exercicio|apresenta|demonstra)|apresenta.{0,60}balanco patrimonial/, cadastro: /balanco/ },
-  { id: "atestado", nome: "Atestado de capacidade técnica", edital: /atestados?\b.{0,80}(fornecid|emitid|expedid)|comprovacao.{0,150}atestado/, cadastro: /atestado|capacidade tecnica/ },
+  { id: "atestado", nome: "Atestado de capacidade técnica", edital: /atestados?\b.{0,80}(fornecid|emitid|expedid)|comprovacao.{0,150}atestado|(apresentacao de|comprovad\w por( meio de)?) atestados?( s)? de capacidade|(?<!exceto para )atestados?( s)? de capacidade tecnic\w+( operacional)? que (comprov|demonstr)/, cadastro: /atestado|capacidade tecnica/ },
   { id: "rntrc", nome: "Registro na ANTT (RNTRC)", edital: /\brntrc\b|registro nacional d\w+ transportador\w*/, cadastro: /rntrc|antt/ },
   { id: "conselho", nome: "Registro em conselho profissional", edital: /(registro|inscricao) (da (empresa|licitante) )?(no|na|junto ao|perante o) (\w+ ){0,3}(conselho|entidade profissional|crea|cau|crq)\b/, cadastro: /conselho|\bcrea\b|\bcau\b|\bcrq\b/ },
   { id: "sanitaria", nome: "Licença sanitária", edital: /(licenca|alvara) (de funcionamento )?(da vigilancia )?sanitari|autorizacao de funcionamento.{0,40}anvisa/, cadastro: /sanitari|anvisa/ },

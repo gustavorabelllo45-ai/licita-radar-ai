@@ -33,23 +33,36 @@ A cobertura usa o gabarito em `scripts/validacao/gabaritos/`, feito antes da res
 
 **Para seguir:** nenhum erro crítico, 95% de itens certos e nota 8 ou mais em todas as funcionalidades. São limites iniciais. Um edital só não prova qualidade: a decisão sai do conjunto.
 
-### Linha de base sem IA (30/12/2026)
+### Score e leitura sem IA: antes e depois da correção (30/12/2026)
 
 Rótulos dados pelo Claude só pela leitura do objeto, com o perfil de demonstração. Confirme-os em `scripts/validacao/compatibilidade.json`.
 
-| Medida | Resultado |
-|---|---|
-| Nota 60 ou mais e realmente serve | 4 de 5 |
-| Servem e receberam 60 ou mais | 4 de 8 |
-| Servem e receberam 40 ou mais | 6 de 8 |
-| Não servem e receberam 40 ou mais | 11 |
+| Medida | Antes | Depois |
+|---|---|---|
+| Nota 60 ou mais e realmente serve | 4 de 5 | 8 de 8 |
+| Servem e receberam 60 ou mais | 4 de 8 | 8 de 9 |
+| Não servem e receberam 40 ou mais | 11 de 24 | 1 de 24 |
+| Exigências reconhecidas em 128 editais | 861 | 929 |
 
-Entre 5.018 licitações reais de São Paulo, 18 receberam pontos de serviço. Erros encontrados:
+**Estes números são otimistas:** as regras foram corrigidas olhando para esses mesmos casos, e um caso novo (`f3024c66`) entrou na lista depois da correção.
 
-- "Distribuição" sozinha dá 59 a vale-alimentação, refeições e rede de água.
-- "Transporte, carga, descarga" numa lista dá 78 a uma estrutura de eventos.
-- Moto frete e transporte com entrega de alimentos ficam em 39.
-- A leitura de documentos sem IA não viu FGTS, certidão federal ou atestado em 5 de 12 editais (8 omissões).
+Para conferir fora da amostra, a regra antiga e a nova foram comparadas em 5.540 pregões abertos de 26 estados. Os 3.396 do primeiro grupo também serviram para ajustar a regra. Os 2.144 do segundo só foram lidos depois, e a única mudança feita em seguida foi reconhecer "constitui objeto da licitação", vista ali.
+
+| Segundo grupo (16 estados) | Antes | Depois |
+|---|---|---|
+| Nota 60 ou mais | 3 | 5 |
+| Nota de 40 a 59 | 10 | 3 |
+
+Erros que continuam:
+
+- Transporte e entrega de alimentos com motorista e ajudante (`aff9124d`) fica em 39.
+- "Serviços de transporte mediante caminhões com motorista e ajudantes" também fica baixo, porque o objeto não diz o que é transportado.
+- Suporte logístico a uma aeronave fica em 59.
+- Coleta e transporte de resíduos e seguro de transporte de cargas ainda chegam a 78. Quem não atua nisso deve incluir esses termos nos excluídos.
+- "Celesc Distribuição S.A." abrindo o objeto dá 59 a uma reforma.
+- Um edital cita prova de regularidade estadual só na fase de pagamento, e a leitura a trata como exigência.
+
+Ao mudar essas regras, rode `npm run recalcular` para reaplicá-las ao que já foi coletado. Não usa rede nem IA.
 
 Para saber se um modelo mais barato basta, repita com `--modelo claude-sonnet-5-6`. Ele gera outra ficha.
 

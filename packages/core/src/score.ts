@@ -1,6 +1,6 @@
 import type { Oportunidade } from "./types";
 import type { Perfil } from "./profile";
-import { APELIDOS, EQUIVALENCIAS, FORA_DA_LOGISTICA } from "./equivalencias";
+import { APELIDOS, EQUIVALENCIAS, FORA_DA_LOGISTICA, PADROES_LOGISTICA } from "./equivalencias";
 import { CONCEITOS } from "./vocabulario";
 import type { DocumentoExigido } from "./analise";
 import { conferirDocumentos, daHabilitacao } from "./exigencias";
@@ -47,7 +47,7 @@ export function aderenciaTermo(termo: string, texto: string[]): number {
 interface Equivalente { expressoes: string[]; abre: Set<string>; padrao?: RegExp; exceto?: RegExp; fora?: RegExp; bens: boolean }
 const chave = (t: string) => termos(t).join(" ");
 const equivalentes = new Map<string, Equivalente>([
-  ...Object.entries(EQUIVALENCIAS).flatMap(([k, expressoes]) => [k, ...(APELIDOS[k] ?? [])].map((t): [string, Equivalente] => [chave(t), { expressoes: t === k ? expressoes : [k, ...expressoes], abre: new Set(), fora: FORA_DA_LOGISTICA, bens: false }])),
+  ...Object.entries(EQUIVALENCIAS).flatMap(([k, expressoes]) => [k, ...(APELIDOS[k] ?? [])].map((t): [string, Equivalente] => [chave(t), { expressoes: t === k ? expressoes : [k, ...expressoes], abre: new Set(), padrao: PADROES_LOGISTICA[k], fora: FORA_DA_LOGISTICA, bens: false }])),
   ...CONCEITOS.flatMap((c) => c.chaves.map((k): [string, Equivalente] => [chave(k), { expressoes: c.expressoes ?? [], abre: new Set((c.abre ?? []).flatMap(termos)), padrao: c.padrao, exceto: c.exceto, fora: c.fora, bens: c.bens ?? false }])),
 ]);
 /** Aceita a oferta com complemento: "Transporte de cargas fracionadas" vale como "Transporte de cargas". */

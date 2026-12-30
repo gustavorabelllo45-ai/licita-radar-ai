@@ -32,7 +32,7 @@ Esta amostra é só para avaliação. Se uma regra for ajustada olhando para ela
 
 # Comparação depois das correções (30/12/2026)
 
-Painel: [comparacao-vocabulario.html](comparacao-vocabulario.html). Refazer: `npm run validar:comparar` (sem IA e sem rede). Antes: regras de `4c2ab12`. Depois: regras de `9bff057`, congeladas antes do sorteio.
+Painel: [comparacao-vocabulario.html](comparacao-vocabulario.html). Refazer: `npm run validar:comparar` no commit `9bff057` (sem IA e sem rede); com regras posteriores os números mudam e os estratos deixam de valer. Antes: regras de `4c2ab12`. Depois: regras de `9bff057`, congeladas antes do sorteio.
 
 | Item | Antes | Depois |
 |---|---|---|
@@ -49,3 +49,27 @@ Painel: [comparacao-vocabulario.html](comparacao-vocabulario.html). Refazer: `np
 - Depois da medição entraram só os sinônimos de logística (`APELIDOS`). Eles não mudam os números acima, mas a parte "com outras palavras" do painel deixou de ser independente para logística.
 - Logística teve 3 licitações do ramo na amostra: sem conclusão.
 - Um só rotulador (Claude).
+
+# Confirmação em logística, limpeza, tecnologia e contratação (30/12/2026)
+
+Painel: [confirmacao-ramos.html](confirmacao-ramos.html). Refazer: `npm run validar:confirmar` (usa as notas gravadas; sem IA e sem rede). Antes: regras de `8b487e0`. Depois: regras de `74f2f6b`.
+
+| Item | Antes | Depois | Margem de 95% (depois) |
+|---|---|---|---|
+| Tecnologia: do ramo sem recomendação | 29% | 15% | 9–23% |
+| Tecnologia: recomendações falsas | 7% | 6% | 2–13% |
+| Limpeza: recomendações falsas | 16% | 6% | 1–15% |
+| Limpeza: do ramo sem recomendação | 20% | 17% | 6–29% |
+| Limpeza, outras palavras: recomendações falsas | 52% | 37% | 28–45% |
+| Logística: recomendações falsas | 47% | 29% | 13–51% |
+| Logística: do ramo sem recomendação | 62% | 56% | 27–76% |
+| Logística, outras palavras: do ramo sem recomendação | 62% | 56% | 27–76% |
+| Fase certa na lista de contratação | 11/26 | 10/19 | 32–73% |
+
+- **Amostra:** 5.809 licitações de 14/07, 11/08, 08/09, 06/10, 17/11 e 15/12/2026; 811 rotuladas sem ver a nota. Fases: 37 editais sorteados.
+- **Logística:** 280 licitações lidas, 12 do ramo. A queda na perda não é conclusiva.
+- **Sem pista:** 4.206 licitações não têm nenhuma palavra ligada aos três ramos. 90 foram lidas ao acaso e nenhuma era do ramo; a perda não inclui o que possa haver ali.
+- **Percurso:** duas versões anteriores (`9a5326f` e `cb005ea`) foram medidas em outras amostras e melhoraram menos que o esperado. Os erros vistos nelas serviram para ajustar `74f2f6b`. A amostra desta seção foi coletada depois e não serviu para ajuste.
+- Medição intermediária de `cb005ea`, com 6.315 licitações: tecnologia perdeu 9%; limpeza perdeu 30% e teve 17% de falsas; logística perdeu 45% e teve 40% de falsas; contratação 5/10.
+- Nos outros cinco ramos nenhuma recomendação mudou de lado nesta coleta.
+- Um só rotulador (Claude). Os números de "antes" diferem dos da seção anterior porque a amostra é outra.

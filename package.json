@@ -26,6 +26,7 @@
     "validar:ia": "tsx --env-file-if-exists=.env scripts/validacao/ia.ts",
     "validar:matriz": "tsx scripts/validacao/matriz/matriz.ts",
     "validar:comparar": "tsx scripts/validacao/matriz/comparar.ts",
+    "validar:confirmar": "tsx scripts/validacao/matriz/confirmar.ts",
     "validar:score": "tsx scripts/validacao/score.ts",
     "validar:email": "tsx --env-file-if-exists=.env scripts/validacao/email.ts"
   },

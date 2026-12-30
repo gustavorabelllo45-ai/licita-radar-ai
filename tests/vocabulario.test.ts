@@ -3,7 +3,7 @@ import { calcularScore, documentosExigidos, perfilSchema } from "@licita/core";
 import { SEGMENTOS } from "../scripts/validacao/matriz/perfis";
 
 const hoje = new Date("2026-06-01T12:00:00Z");
-const nota = (id: string, objeto: string) => calcularScore(perfilSchema.parse({ estados: ["SP"], ...SEGMENTOS.find((s) => s.id === id)!.perfil }), { objeto, informacaoComplementar: null, uf: "SP", municipio: null, valorEstimado: null, encerramentoPropostas: "2026-06-20T12:00:00Z", situacao: "divulgada", documentosExigidos: null }, hoje).score;
+const nota = (id: string, objeto: string) => calcularScore(perfilSchema.parse(SEGMENTOS.find((s) => s.id === id)!.perfil), { objeto, informacaoComplementar: null, uf: "SP", municipio: null, valorEstimado: null, encerramentoPropostas: "2026-06-20T12:00:00Z", situacao: "divulgada", documentosExigidos: null }, hoje).score;
 
 /** Padrões de erro vistos nas rodadas de avaliação; cada grupo cobre um motivo. */
 describe("vocabulário por ramo", () => {

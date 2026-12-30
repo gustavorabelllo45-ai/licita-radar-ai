@@ -1,0 +1,176 @@
+{
+ "editais": 37,
+ "totais": {
+  "antes habilitacao": 251,
+  "antes contratacao": 26,
+  "meio habilitacao": 251,
+  "meio contratacao": 20,
+  "depois habilitacao": 250,
+  "depois contratacao": 19,
+  "antes pagamento": 61,
+  "meio pagamento": 61,
+  "depois pagamento": 61,
+  "antes proposta": 1,
+  "meio proposta": 1,
+  "depois proposta": 1
+ },
+ "sha256": "09bd74ce7229c01b3896951cdc96ae4b6758176cc08e60cf4961f1344e3f82a3",
+ "itens": [
+  {
+   "trecho": "00394452000103-1-019410/2026|atestado|Edital e anexos.zip|23|no Brasil. 9.33 exigência de comprovação de aptidão técnica, mediante atestados de fornecimentos similares ou superiores, fundamenta-se na necessidade de mitigar riscos e assegurar",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "trecho": "00394452000103-1-019410/2026|sanitaria|Edital e anexos.zip|10|de abril de 2014, e Licença/Alvará Sanitário vigente expedido pelo ente/órgão de vigilância sanitária Estadual/Distrital/Municipal (nos termos dos",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "01362680000156-1-000128/2026|sanitaria|200614_editais_1788870004.zip|32|Regional de Medicina Veterinária CRMV, com licença sanitária e demais autorizações exigidas pela legislação aplicável. 39.3. A execução dos procedimentos será",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "01612269000191-1-000067/2026|cndt|8 - EDITAL SRP - BNC 30.2026 - LINHA PESADA.pdf|59|unificada da RFB do FGTS e CNDT no ato do pagamento. 10.4. Forma de pagamento 10.4.1. O pagamento",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "01612269000191-1-000067/2026|federal|8 - EDITAL SRP - BNC 30.2026 - LINHA PESADA.pdf|56|dentre outras, as seguintes comprovações: certidão Negativa de Débitos relativos a Créditos Tributários Federais e à Dívida Ativa da União (CND); certidões que comprovem a regularidade perante as Fazendas Estadual, Distrital e Municipal do",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "01612269000191-1-000067/2026|fgts|8 - EDITAL SRP - BNC 30.2026 - LINHA PESADA.pdf|59|14.133/21 e apresentar a certidão negativa unificada da RFB do FGTS e CNDT no ato do pagamento. 10.4. Forma de pagamento 10.4.1.",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "03184041000173-1-000122/2026|cndt|EDITAL.pdf|44|Serviço (FGTS); IV. Justiça do Trabalho (CNDT). 13.5.2. A não-apresentação da documentação supracitada nas alíneas do subitem anterior,",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "03184041000173-1-000122/2026|federal|EDITAL.pdf|44|apresentar à CONTRATANTE: a) Prova de regularidade, na forma e condições do Edital, para com a(s) ou o(s): I. Fazenda Federal e a Seguridade Social (INSS) certidão conjunta; II. Fazenda Estadual; III. Fundo de Garantia",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "03184041000173-1-000122/2026|fgts|EDITAL.pdf|44|Federal e a Seguridade Social (INSS) certidão conjunta; II. Fazenda Estadual; III. Fundo de Garantia por Tempo de Serviço (FGTS); IV. Justiça do Trabalho (CNDT). 13.5.2. A não-apresentação da documentação supracitada",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "08241747000496-1-000235/2026|conselho|EDITAL|76|responsável com o respectivo número de inscrição no seu conselho profissional correspondente; lote e data de fabricação; assinatura do responsável; data; e resultado. O",
+   "fase": "outro",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "08241747000496-1-000235/2026|sanitaria|EDITAL|75|quando aplicável. 3.10.3 Apresentar Autorização de Funcionamento (AFE), expedida pela Anvisa. 3.10.4 Apresentar Alvará Sanitário (Licença Sanitária) emitido pela autoridade sanitária competente para",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "12008540000109-1-000035/2026|atestado|emissao_5609916731F4217FDADFF224_proc.-administrativo-8 - 3.755-2026_assinado_versaoImpressao_compressed|23|8.5.2. Comprovação de Capacitação Técnico-Operacional: A contratada deverá apresentar um ou mais atestados de capacidade técnica, emitidos por pessoa jurídica de direito público ou privado devidamente identificada,",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null
+  },
+  {
+   "trecho": "13646005000138-1-000198/2026|cndt|CE_014-2026_-_IMPLANTA__O_ALAMBRADO_CAMPO_MIGUEL_VELHO_-_SEOP_-_EDITAL1.pdf|24|com a seguridade social (CND), da CNDT e da certidão de regularidade com o FGTS, além das certidões de regularidade com",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "trecho": "13646005000138-1-000198/2026|fgts|CE_014-2026_-_IMPLANTA__O_ALAMBRADO_CAMPO_MIGUEL_VELHO_-_SEOP_-_EDITAL1.pdf|24|social (CND), da CNDT e da certidão de regularidade com o FGTS, além das certidões de regularidade com os tributos municipal, estadual e federal, sob pena",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "trecho": "13782461000105-1-000040/2026|cndt|203745_editais_1791203582.zip|16|de inidoneidade, de impedimento e de débitos trabalhistas e juntá-las ao respectivo processo. 17.4. Homologado o resultado da licitação, a",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "15126437000305-1-002590/2026|atestado|Edital Pregao Eletronico HC UFPE EBSERH 59.2026.pdf|56|Id Ação de Contingência Responsável Diligenciar atestados de capacidade técnica expedidos Unidade de Compras e Licitações UCL 1 pela empresa Equipe de Planejamento da Contratação",
+   "fase": "outro",
+   "antes": "contratacao",
+   "depois": null
+  },
+  {
+   "trecho": "15126437000305-1-003117/2026|sanitaria|PE 68-2026 UG 156654.zip|36|os órgãos competentes, incluindo licença ou alvará sanitário vigente, quando exigível, bem como demais autorizações necessárias ao exercício da atividade. 17.1.10.4.",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": null
+  },
+  {
+   "trecho": "25107525000151-1-000462/2026|cndt|_Edital_PE_SRP_130_2026_Medicamentos_Veterinarios__Assinado.pdf|102|de inidoneidade, de impedimento e de débitos trabalhistas e juntá-las ao respectivo processo. VII CLÁUSULA SÉTIMA DO REAJUSTE DOS PREÇOS: 7.1",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "30996747000102-1-000003/2026|federal|EDITAL|32|preços apresentada; 11.10. Comprovar a regularidade quanto a fazenda pública federal e previdência social, mediante a apresentação de certidão conjunta negativa ou positiva com efeitos",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "30996747000102-1-000003/2026|fgts|EDITAL|33|comprovante de regularidade trabalhista, mediante a certidão Trabalhista emitida online; 11.12. Apresentar Certidão Negativa de Débito junto ao FGTS. 11.13. Substituir, reparar ou corrigir, às suas expensas, no prazo fixado no Termo",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "46634598000171-1-000531/2026|sanitaria|Estudo Técnico Preliminar|2|sanitária: a contratada deverá possuir licença/alvará sanitário vigente do estabelecimento onde os alimentos serão preparados ou montados, compatível com a atividade",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "76285345000109-1-000337/2026|cndt|EDITAL107|145|Tempo de Serviço. 6.2.3. Certidão Negativa de Débitos Trabalhistas (CNDT), expedida pelos portais da Justiça do Trabalho (Tribunal Superior do Trabalho, Conselho Superior",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "76285345000109-1-000337/2026|federal|EDITAL107|145|suas obrigações abaixo: 6.2.1. Certidão Conjunta Negativa, ou Certidão Conjunta Positiva com efeito de Negativa, de Tributos e Contribuições Federais e Dívida Ativa da União, emitida pela Secretaria da Receita Federal do Ministério da Economia, comprovando a regularidade para",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "76285345000109-1-000337/2026|fgts|EDITAL107|145|8.212/1991. 6.2.2. Certificado de Regularidade de Situação do FGTS CRF, emitido pela Caixa Econômica Federal CEF, comprovando a regularidade perante o Fundo de",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "76285345000109-1-000337/2026|sanitaria|EDITAL107|103|esse setor estão re- lacionados abaixo: Autorização de Funcionamento de Empresa expedida pela Anvisa; Licença Sanitária da empresa participante; Registro dos produtos na ANVISA ou declaração de Isenção",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "trecho": "87564381000110-1-000231/2026|atestado|Edital_e_anexos|28|atestados em quantidade suficiente para a comprovação, evitando assim desperdício de papel e oferecendo agilidade na análise dos documentos. Se um atestado atender já será satisfatório. 8.5. Termo de Vistoria OU declaração de vistoria, conforme",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null
+  }
+ ]
+}

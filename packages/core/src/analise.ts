@@ -4,7 +4,7 @@ import { z } from "zod";
 export interface PaginaLida { arquivo: string; unidade: "página" | "planilha" | "bloco"; numero: number; texto: string; ocr: boolean }
 export interface Trecho { tema: string; arquivo: string; unidade: string; numero: number; ocr: boolean; trecho: string }
 /** Momento em que o edital pede o documento. */
-export const FASES = { habilitacao: "Na habilitação", proposta: "Com a proposta", contratacao: "Para contratar e durante o contrato", pagamento: "Para receber o pagamento" } as const;
+export const FASES = { habilitacao: "Na habilitação", proposta: "Com a proposta", contratacao: "Para contratar e durante o contrato", pagamento: "Para receber o pagamento", conferir: "Momento a conferir no edital" } as const;
 export type Fase = keyof typeof FASES;
 export interface LocalExigencia { documento: string; unidade: string; numero: number; trecho: string }
 /** `fase` falta nos registros gravados antes da separação: valem como habilitação. `outras`: fases em que o mesmo documento volta a ser pedido. */

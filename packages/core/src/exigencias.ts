@@ -1,4 +1,5 @@
 import type { DocumentoExigido, Fase, LocalExigencia, PaginaLida } from "./analise";
+import { Clausulas, momentoNaClausula } from "./clausulas";
 import { normalizar } from "./text";
 
 /**
@@ -96,20 +97,23 @@ function faseDe(id: string, corrido: string, inicio: number, fim: number): { fas
 /** Busca por termos, sem IA: indica o que o texto cita como exigência, em que fase e onde. */
 export function documentosExigidos(paginas: (PaginaLida & { documento: string })[]): DocumentoExigido[] {
   interface Achado extends LocalExigencia { fase: Fase; certa: boolean; menciona: boolean }
-  const achados = new Map<string, Achado[]>(), corridos = new Map<string, string>();
+  const achados = new Map<string, Achado[]>(), corridos = new Map<string, string>(), clausulas = new Map<string, Clausulas>();
   for (const p of paginas) {
+    const trilha = (clausulas.get(p.documento) ?? clausulas.set(p.documento, new Clausulas()).get(p.documento)!).ler(p.texto);
     const normal = normalizar(p.texto), anterior = corridos.get(p.documento) ?? "", corrido = `${anterior} ${normal.replace(REMISSAO, (x) => "x".repeat(x.length))}`, base = anterior.length + 1;
     for (const h of HABILITACAO) for (const m of normal.matchAll(new RegExp(h.edital.source, "g"))) {
       const i = base + m.index;
       if (NAO_PEDE.test(corrido.slice(Math.max(0, i - 320), i)) || /^atestados? de (conformidade|vistoria|visita|execucao|recebimento)/.test(m[0]) || (h.id === "conselho" && DO_CONTADOR.test(corrido.slice(Math.max(0, i - 200), i + m[0].length + 60)))) continue;
       const l = achados.get(h.id) ?? achados.set(h.id, []).get(h.id)!;
-      const { fase, certa } = faseDe(h.id, corrido, i, i + m[0].length);
+      const { fase: pista, certa } = faseDe(h.id, corrido, i, i + m[0].length);
+      // as expressões em volta não bastam para afirmar "contratação": quem decide é a cláusula, e na dúvida o usuário confere
+      const fase = pista === "contratacao" ? momentoNaClausula(trilha(normal.slice(0, m.index).split(" ").length - 1)) : pista;
       if (l.some((x) => x.fase === fase && x.certa >= certa && !x.menciona)) continue;
       l.push({ fase, certa, menciona: SO_MENCIONA.test(corrido.slice(Math.max(0, i - 120), i)), documento: p.documento, unidade: p.unidade, numero: p.numero, trecho: contexto(p.texto, normal, m.index, m[0].length) });
     }
     corridos.set(p.documento, corrido.slice(-SECAO));
   }
-  const peso = (x: Achado) => (x.menciona ? 4 : 0) + (x.fase === "habilitacao" ? 0 : 2) + (x.certa ? 0 : 1);
+  const peso = (x: Achado) => (x.menciona ? 4 : 0) + (x.fase === "habilitacao" ? 0 : 2) + (x.certa && x.fase !== "conferir" ? 0 : 1);
   return HABILITACAO.flatMap((h) => {
     const l = [...(achados.get(h.id) ?? [])].sort((a, b) => peso(a) - peso(b)), p = l[0];
     if (!p) return [];

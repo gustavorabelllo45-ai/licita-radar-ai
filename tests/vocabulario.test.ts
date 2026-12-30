@@ -59,7 +59,17 @@ describe("fase da exigência", () => {
   });
   it("licença de quem disputa nos requisitos do termo de referência é habilitação; a da contratada, contratação", () => {
     expect(le("CLÁUSULA TERCEIRA DO OBJETO 3.10 requisitos técnicos do produto 3.10.4 Apresentar Alvará Sanitário emitido para a empresa licitante")[0]!.fase).toBe("habilitacao");
-    expect(le("4 Requisitos da contratação 4.3 A contratada deverá possuir durante toda a vigência o alvará sanitário")[0]!.fase).toBe("contratacao");
+    expect(le("4 Requisitos da contratação\n4.3 A contratada deverá possuir durante toda a vigência o alvará sanitário")[0]!.fase).toBe("contratacao");
+  });
+  it("na lista de contratação, quem decide é a cláusula: item, item que o contém e título", () => {
+    const f = (t: string) => le(t).map((x) => [x.id, x.fase]);
+    expect(f("14. DAS CONDIÇÕES GERAIS\n14.2. A Contratada no ato da assinatura deverá apresentar:\n14.2.1. Inscrição no CNPJ;\n14.2.3. Certificado de Regularidade do FGTS;")).toEqual([["fgts", "contratacao"]]);
+    expect(f("SEÇÃO XVI – DO PAGAMENTO\n16.1 Emitida a ordem de serviço, o fiscal atesta a entrega.\n16.2 Deverão ser apresentadas as certidões:\n16.2.2 Certificado de Regularidade do FGTS;")).toEqual([["fgts", "pagamento"]]);
+    expect(f("9. DISPOSIÇÕES FINAIS\n9.1 Antes da emissão da nota de empenho.\n9.2 Outras regras.\na) Certificado de Regularidade do FGTS;")).toEqual([["fgts", "conferir"]]);
+  });
+  it("a trilha de cláusulas continua de uma página para a outra", () => {
+    const l = documentosExigidos([{ arquivo: "e", unidade: "página", numero: 1, ocr: false, documento: "Edital", texto: "11. FORMA DE PAGAMENTO\n11.2 Documentos da ordem de serviço:" }, { arquivo: "e", unidade: "página", numero: 2, ocr: false, documento: "Edital", texto: "XII – Certificado de Regularidade do FGTS;" }]);
+    expect(l[0]).toMatchObject({ fase: "pagamento", numero: 2 });
   });
   it("conselho do responsável que assina um laudo não é exigência", () => {
     expect(le("O laudo deve conter a identificação do responsável com o respectivo número de inscrição no seu conselho profissional")).toEqual([]);

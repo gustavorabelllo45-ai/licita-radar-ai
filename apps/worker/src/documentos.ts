@@ -34,7 +34,7 @@ async function lerDocumento(ctx: ContextoDocs, d: db.DocPendente): Promise<boole
 }
 
 /** Texto usado na busca por exigências e na IA: sem arquivos repetidos nem cabeçalho e rodapé. */
-async function texto(ctx: ContextoDocs, oportunidade: string) {
+export async function texto(ctx: Pick<ContextoDocs, "pool">, oportunidade: string) {
   const porDoc = new Map<string, db.PaginaDeDocumento[]>(), donos = new Map<string, string>();
   for (const p of await db.textoDaLicitacao(ctx.pool, oportunidade)) {
     if ((donos.get(p.sha) ?? donos.set(p.sha, p.documento).get(p.sha)) !== p.documento) continue;

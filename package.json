@@ -20,7 +20,10 @@
     "build": "npm run build -w @licita/worker && npm run build -w @licita/web",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
     "test": "vitest run --exclude 'tests/live/**' --exclude '**/node_modules/**'",
-    "test:live": "vitest run tests/live"
+    "test:live": "vitest run tests/live",
+    "validar:preparar": "tsx --env-file-if-exists=.env scripts/validacao/preparar.ts",
+    "validar:ia": "tsx --env-file-if-exists=.env scripts/validacao/ia.ts",
+    "validar:email": "tsx --env-file-if-exists=.env scripts/validacao/email.ts"
   },
   "dependencies": {
     "bullmq": "^6.9.3",

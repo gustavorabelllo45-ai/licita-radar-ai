@@ -55,6 +55,8 @@ O painel é o primeiro a pesar. Recalcular as notas de uma empresa com esse volu
 
 ## Depende de configuração externa
 
+Roteiro da validação em [validacao.md](validacao.md).
+
 1. Servidor com Docker, domínio e DNS (`@` e `www`).
 2. Resend: domínio verificado, SMTP e webhook com os cinco eventos.
 3. Chave da API de IA, com limite de gasto no painel do provedor.

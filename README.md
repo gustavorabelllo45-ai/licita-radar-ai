@@ -46,5 +46,6 @@ Com Docker: defina `POSTGRES_PASSWORD`, `DB_APP_PASSWORD` e `DB_WORKER_PASSWORD`
 - [Inteligência comercial](docs/inteligencia.md)
 - [Publicação, backup e privacidade](docs/publicacao.md)
 - [Versão candidata: auditoria, riscos e pendências](docs/release-candidate.md)
+- [Validação comercial: IA, e-mail e clientes convidados](docs/validacao.md)
 - [Custos e riscos](docs/custos-e-riscos.md)
 - [Progresso por fase](docs/progresso.md)

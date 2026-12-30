@@ -29,9 +29,9 @@ function contexto(texto: string, normal: string, indice: number, tamanho: number
 
 /** Indícios bem ao lado da exigência: valem mais que o título da seção. */
 const AO_LADO: [Fase, RegExp][] = [
-  ["pagamento", /(fins|efeitos?|condicao|condicionad\w+|liberacao|realizacao|antes|por ocasiao|requisitos?|documentos?) (\w+ ){0,3}(d[eo]s?|para|ao|a) (o |cada |demais )?pagamentos?|pedidos? de pagamento|valor a ser pago|(fatura|nota fiscal|pagamento) (\w+ ){0,22}(sicaf|deve(ra)? ser consultada)|(junto|acompanhad\w+|apresentacao|emissao|emitir|apresentar|entregar) (\w+ ){0,6}(nota fiscal|notas fiscais|fatura)|nota fiscal (\w+ ){0,8}acompanhad\w+|setor responsavel pela (fi)? ?s ?calizacao|pagamentos? (\w+ ){0,12}(mediante|condicionad\w+|cumpridos)|mensalmente|fiscalizacao mensal|a cada medicao|liquidacao da despesa/],
+  ["pagamento", /(fins|efeitos?|condicao|condicionad\w+|liberacao|realizacao|antes|por ocasiao|requisitos?|documentos?) (\w+ ){0,3}(d[eo]s?|para|ao|a) (o |cada |demais )?pagamentos?|pedidos? de pagamento|valor a ser pago|(fatura|nota fiscal|pagamento) (\w+ ){0,22}(sicaf|deve(ra)? ser consultada)|(junto|acompanhad\w+|apresentacao|emissao|emitir|apresentar|entregar) (\w+ ){0,6}(nota fiscal|notas fiscais|fatura)|nota fiscal (\w+ ){0,8}acompanhad\w+|setor responsavel pela (fi)? ?s ?calizacao|pagamentos? (\w+ ){0,12}(mediante|condicionad\w+|cumpridos)|mensalmente|fiscalizacao mensal|a cada medicao|liquidacao da despesa|(guia|comprovante) d\w (guia de )?recolhimento|notas? fisca(l|is) (e|ou)( d\w)? faturas?/],
   ["contratacao", /assinatura d\w+ (termo de )?(contrato|ata)|(assinar|subscrever|firmar) o (termo de )?contrato|convocad\w+ (\w+ ){0,4}contrato|(ato|momento|ocasiao) da assinatura|assinatura do termo contratual|celebracao do contrato|formaliza\w+ d\w+ contrat\w+|(retirada|emissao|recebimento) da nota de empenho|antes da (contratacao|assinatura|emissao)|manter (\w+ ){0,8}(durante|condicoes)|manutencao (\w+ ){0,3}(condicoes|regularidade)|durante (toda )?a (execucao|vigencia)|na vigencia d\w+ contrat|prorrogacao do contrato|fiscalizacao do cumprimento das obrigacoes|inicio da execucao|ordem de (inicio|servico)|(obrigacoes|deveres) d\w+ contratad\w+|sera consultad\w+|sera verificad\w+ .{0,60}(cadin|ceis)|para contratar/],
-  ["habilitacao", /\b(licitantes?|proponentes?) (devera\w*|apresent\w+)|(documentacao|qualificacao|capacitacao|capacidade) tecnic\w+|analise economico financeira|abertura d\w+ (certame|licitacao|sessao)/],
+  ["habilitacao", /\b(licitantes?|proponentes?) (devera\w*|apresent\w+)|(documentacao|qualificacao|capacitacao|capacidade|aptidao) (tecnic\w+|operacional)|analise economico financeira|abertura d\w+ (certame|licitacao|sessao)/],
   ["proposta", /(envelope|volume|conteudo|avaliacao|pontuacao|julgamento) (\w+ ){0,3}proposta tecnica|pontua\w+ .{0,60}atestado|junt\w+ (com|a) (a )?proposta/],
 ];
 /** "A contratada deverá": aparece em toda parte, só decide quando não há outro indício por perto nem título. */
@@ -42,7 +42,9 @@ const LISTA = 2500;
 /** Atestado de capacidade e balanço provam a capacidade de quem disputa: fora daí, só com indício ao lado. */
 const DE_QUEM_DISPUTA = new Set(["atestado", "balanco"]);
 /** Usa o nome do documento para outra coisa: papel que o órgão emite, vistoria, documento de subcontratado, certificação de produto. */
-const NAO_PEDE = /\b(inmetro|underwriters) (\w+ ){0,12}$|desobriga (\w+ ){0,12}$|\bcujos? $|subcontratad\w+ (\w+ ){0,12}$|\bzelar (\w+ ){0,45}$|(certifica\w+ d\w+ produtos?|laboratorio (\w+ ){0,3}acreditado) (\w+ ){0,12}$|\blaudo (\w+ ){0,12}$/;
+const NAO_PEDE = /\b(inmetro|underwriters) (\w+ ){0,12}$|desobriga (\w+ ){0,12}$|\bcujos? $|subcontratad\w+ (\w+ ){0,12}$|\bzelar (\w+ ){0,45}$|\bcontratante devera verificar (\w+ ){0,30}$|(certifica\w+ d\w+ produtos?|laboratorio (\w+ ){0,3}acreditado) (\w+ ){0,12}$|\blaudo (\w+ ){0,12}$/;
+/** Registro do contador que assina a declaração de porte ou o balanço: não é o conselho da empresa. */
+const DO_CONTADOR = /conselho regional de contabilidade|assinatura do (contador|tecnico)|\bcrc\b/;
 /** Títulos e frases que abrem uma seção. O mais próximo antes da exigência define a fase. */
 const SECOES: [Fase, RegExp][] = [
   ["habilitacao", /habilitacao (juridica|fiscal|social|economic\w+|tecnica)|qualificacao (tecnic|economic)\w+|(documentos?|documentacao|exigencias|requisitos|criterios|condicoes|fase|fins|efeito) (\w+ ){0,2}(de|da|para|a) (a |sua )?habilitacao|\d (da )?habilitacao\b|regularidade fiscal (\w+ )?e trabalhista|prova de inscricao (no|na|estadual|municipal)|ato constitutivo|contrato social|registro comercial/],
@@ -71,7 +73,7 @@ function faseDe(id: string, corrido: string, inicio: number, fim: number): { fas
     if (abertura && ultima(SECOES[0]![1], longe.slice(abertura.index)) < 0) {
       const frase = longe.slice(Math.max(0, abertura.index - 160), abertura.index + 110);
       let dona: { fase: Fase; i: number } | null = null;
-      for (const [fase, r] of AO_LADO) { const i = ultima(r, frase); if (i > (dona?.i ?? -1)) dona = { fase, i }; }
+      for (const [fase, r] of [...AO_LADO, SECOES[0]!]) { const i = ultima(r, frase); if (i > (dona?.i ?? -1)) dona = { fase, i }; }
       if (dona) return { fase: dona.fase, certa: true };
     }
   }
@@ -91,7 +93,7 @@ export function documentosExigidos(paginas: (PaginaLida & { documento: string })
     const normal = normalizar(p.texto), anterior = corridos.get(p.documento) ?? "", corrido = `${anterior} ${normal.replace(REMISSAO, (x) => "x".repeat(x.length))}`, base = anterior.length + 1;
     for (const h of HABILITACAO) for (const m of normal.matchAll(new RegExp(h.edital.source, "g"))) {
       const i = base + m.index;
-      if (NAO_PEDE.test(corrido.slice(Math.max(0, i - 320), i)) || /^atestados? de (conformidade|vistoria|visita|execucao|recebimento)/.test(m[0])) continue;
+      if (NAO_PEDE.test(corrido.slice(Math.max(0, i - 320), i)) || /^atestados? de (conformidade|vistoria|visita|execucao|recebimento)/.test(m[0]) || (h.id === "conselho" && DO_CONTADOR.test(corrido.slice(Math.max(0, i - 200), i + m[0].length + 60)))) continue;
       const l = achados.get(h.id) ?? achados.set(h.id, []).get(h.id)!;
       const { fase, certa } = faseDe(h.id, corrido, i, i + m[0].length);
       if (l.some((x) => x.fase === fase && x.certa >= certa && !x.menciona)) continue;

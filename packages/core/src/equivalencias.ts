@@ -3,14 +3,14 @@
  * Só entram equivalências diretas; termos vizinhos (ex.: "transporte" para "logística") geram ruído.
  */
 export const EQUIVALENCIAS: Record<string, string[]> = {
-  "transporte de cargas": ["transporte de materiais", "transporte de mercadorias", "transporte de equipamentos", "transporte de mobiliário", "transporte de bens", "transporte de volumes", "transporte de alimentos", "transporte de gêneros", "transporte de documentos", "transporte de contêineres", "transporte e entrega", "coleta e entrega", "transporte de malotes", "coleta de malotes", "distribuição de malotes", "caminhão baú", "moto frete", "motofrete", "motoboy", "frete de cargas", "serviço de mudança", "transporte de móveis", "transporte de medicamentos", "transporte de insumos", "transporte de produtos", "transporte de encomendas", "transporte de livros", "transporte de urnas", "transporte de merenda", "locação de caminhão baú", "caminhão para transporte de cargas", "caminhões para transporte de cargas"],
+  "transporte de cargas": ["transporte de materiais", "transporte logístico", "transporte e logística", "transporte de mercadorias", "transporte de equipamentos", "transporte de mobiliário", "transporte de bens", "transporte de volumes", "transporte de alimentos", "transporte de gêneros", "transporte de documentos", "transporte de contêineres", "transporte e entrega", "coleta e entrega", "transporte de malotes", "coleta de malotes", "distribuição de malotes", "caminhão baú", "moto frete", "motofrete", "motoboy", "frete de cargas", "serviço de mudança", "transporte de móveis", "transporte de medicamentos", "transporte de insumos", "transporte de produtos", "transporte de encomendas", "transporte de livros", "transporte de urnas", "transporte de merenda", "transporte de máquinas", "transporte de máquinas pesadas", "transporte fluvial de veículos", "transporte fluvial de cargas", "transporte marítimo de cargas", "locação de caminhão prancha", "locação de caminhão baú", "caminhão para transporte de cargas", "caminhões para transporte de cargas"],
   "transporte rodoviário": ["transporte de cargas", "transporte rodoviário de cargas"],
   "armazenagem": ["almoxarifado", "guarda de materiais", "guarda de bens", "guarda de documentos", "armazenamento de documentos", "armazenamento de materiais", "armazenamento de mercadorias", "armazenamento e distribuição", "operador logístico"],
   "gestão de estoque": ["controle de estoque", "gestão de almoxarifado", "operação de almoxarifado", "administração de almoxarifado", "gerenciamento de estoque", "almoxarife"],
   "movimentação de mercadorias": ["movimentação de cargas", "movimentação de materiais", "carga e descarga", "carregadores"],
   "separação e expedição": ["separação e distribuição", "expedição de materiais"],
   "distribuição": ["distribuição de materiais", "distribuição de medicamentos", "entrega de encomendas", "entrega de materiais"],
-  "serviços logísticos": ["operador logístico", "operação logística", "logística integrada", "gestão logística", "logística de distribuição", "logística de armazenagem", "logística interna", "gestão da logística"],
+  "serviços logísticos": ["transporte e logística", "logística e transporte", "transporte logístico", "operador logístico", "operação logística", "logística integrada", "gestão logística", "logística de distribuição", "logística de armazenagem", "logística interna", "gestão da logística"],
   // usadas também nos termos excluídos
   "transporte de passageiros": ["transporte de pessoas", "transporte de servidores", "transporte de alunos", "transporte de estudantes", "transporte de pacientes", "transporte de atletas", "transporte de tropa", "fretamento de ônibus"],
 };
@@ -34,6 +34,8 @@ export const FORA_DA_LOGISTICA = new RegExp([
   /^(\w+ ){0,22}(hospedagem|turis\w+|excurs\w+|passeios?|passagens|agenciamento de viagens|romaria)\b/,
   /^(\w+ ){0,22}(residuos?|entulhos?|chorume|esgoto|lixo|rejeitos|cacambas?|fossas?|dejetos)\b/,
   /\bradioativ\w+/,
-  /\btransporte (\w+ ){0,4}(pessoal|pessoas|passageiros|pacientes?|alunos|estudantes|universitari\w+|atletas|servidores|equipes?|tropas?|cadaver\w*|corpos|animais)\b(?!.*\b(cargas?|materiais|mercadorias|documentos|encomendas|bens|equipamentos)\b)/,
+  /\btransporte (\w+ ){0,4}(pessoal|pessoas|passageiros|pacientes?|alunos|estudantes|universitari\w+|atletas|servidores|equipes?|tropas?|cadaver\w*|corpos|animais)\b(?!.*\b(cargas?|materiais|mercadorias|documentos|encomendas|bens|equipamentos|alimentos|generos|cestas|logistic\w+)\b)/,
+  /\bmudanca d\w+ (categoria|regime|nivel|layout|carteira)\b|\bmonitoramento termico\b|\bdecoracao (natalina|de natal)\b|^pesquisa gerada\b/,
+  /^(?:(?!gestao|gerenciamento|operacao|administracao|controle|organizacao|logistic|transporte|armazen|estoque|almoxarife|movimentacao)\w+ ){0,14}(para o|no|ao|pelo) almoxarifado\b(?! virtual)/,
   /^(?:(?!almoxarifado|transporte|armazen|logistic|estoque|distribuicao)\w+ ){0,14}(software|programa de computador|sistema (\w+ ){0,3}(gestao|informatizado|web|integrado)|(manutencao|licenca|locacao) (\w+ ){0,4}sistemas?)\b/,
 ].map((r) => r.source).join("|"));

@@ -105,6 +105,10 @@ describe("leitura sem IA", () => {
     expect(fases("18.4 Quando convocada a subscrever o contrato, a adjudicatária deverá apresentar: 18.4.1 Certificado de regularidade do FGTS; 18.4.2 Certidão Negativa de Débitos Trabalhistas")).toEqual([["fgts", "contratacao"], ["cndt", "contratacao"]]);
     expect(fases("A situação da empresa junto ao SICAF será conferida em cada fatura, com a nota fiscal. Junto com a nota fiscal, a contratada deverá encaminhar a certidão de regularidade do FGTS")).toEqual([["fgts", "pagamento"]]);
     expect(fases("Documentos de habilitação: 28. Da documentação técnica. A licitante deverá apresentar atestados emitidos por pessoa jurídica")).toEqual([["atestado", "habilitacao"]]);
+    // sorteio da rodada 3: guia de recolhimento é pagamento; contador que assina a declaração não é conselho da empresa
+    expect(fases("12.1 vistos por ocasião da assinatura do contrato. 12.2 Capacitação operacional: atestado de capacidade técnica emitido por pessoa jurídica")).toEqual([["atestado", "habilitacao"]]);
+    expect(fases("Obrigações da contratada durante a vigência. Comprovante de recolhimento do ISSQN; Certificado de regularidade do FGTS")).toEqual([["fgts", "pagamento"]]);
+    expect(fases("Assinatura do representante legal. Nome completo, nº de registro no Conselho Regional de Contabilidade, assinatura do contador")).toEqual([]);
     for (const x of ["data aposta no atestado de conformidade emitido pelo responsável pelo recebimento", "a declaração desobriga a licitante da apresentação do atestado de vistoria emitido pelo departamento",
       "poderá solicitar documentação de pretendente subcontratado: 1.1. Certificado de regularidade fiscal junto ao FGTS"]) expect(fases(x)).toEqual([]);
   });

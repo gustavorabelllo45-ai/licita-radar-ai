@@ -37,6 +37,10 @@ describe("score", () => {
       [lim, "Reforma da recepção e dos acessos do hotel de trânsito", false], [lim, "Recepção e destinação final de resíduos sólidos", false], [lim, "Medicamentos constantes na portaria 1.555/13", false], [lim, "Limpeza e higienização completa do veículo oficial", false],
       [lim, "Serviços de recepção para a sede regional", true], [lim, "Serviços de limpeza, conservação e higienização, com fornecimento de mão de obra", true],
       [ti, "Aquisição de material de processamento de dados", true], [ti, "Aquisição de insumos de TIC", true], [ti, "Aquisição de discos rígidos para a infraestrutura de backup", true], [ti, "Aquisição de materiais permanentes de tecnologia da informação", true],
+      [log, "Serviços de mudança de categoria da carteira nacional de habilitação", false], [log, "Serviço de chaveiro para o almoxarifado da secretaria", false], [log, "Operação de almoxarifado no almoxarifado central", true],
+      [log, "Transporte logístico para a distribuição de cestas de Natal", true], [log, "Conserto de caminhão prancha com peças", false], [log, "Transporte logístico e de equipe técnica para entrega de cestas de alimentos", true],
+      [lim, "Limpeza e higienização de aparelhos de ar-condicionado", false], [lim, "Serviço de limpeza para fossas sépticas", false], [lim, "Elaboração do plano municipal de arborização urbana", false], [lim, "Portarias de viagens de servidores", false],
+      [ti, "Contratação de serviços de operador de microcomputador (digitador)", false], [ti, "Aquisição de materiais de microinformática", true], [ti, "Contratação de solução low-code/no-code para automação de processos", true], [ti, "Aquisição de tela para notebook", true],
       [ti, "Manutenção preventiva e corretiva de nobreaks", false], [ti, "Aquisição de material de expediente, limpeza e não TIC", false],
     ] as const) expect([objeto, nota(p, objeto)]).toEqual([objeto, esperado]);
     expect(nota({ servicos: ["Transporte de cargas fracionadas"] }, "Transporte de mobiliário entre unidades")).toBe(true);

@@ -3,7 +3,12 @@ import { z } from "zod";
 /** Página, planilha ou bloco de um documento, na ordem em que foi lido. */
 export interface PaginaLida { arquivo: string; unidade: "página" | "planilha" | "bloco"; numero: number; texto: string; ocr: boolean }
 export interface Trecho { tema: string; arquivo: string; unidade: string; numero: number; ocr: boolean; trecho: string }
-export interface DocumentoExigido { id: string; nome: string; documento: string; unidade: string; numero: number; trecho: string }
+/** Momento em que o edital pede o documento. */
+export const FASES = { habilitacao: "Na habilitação", proposta: "Com a proposta", contratacao: "Para contratar e durante o contrato", pagamento: "Para receber o pagamento" } as const;
+export type Fase = keyof typeof FASES;
+export interface LocalExigencia { documento: string; unidade: string; numero: number; trecho: string }
+/** `fase` falta nos registros gravados antes da separação: valem como habilitação. `outras`: fases em que o mesmo documento volta a ser pedido. */
+export interface DocumentoExigido extends LocalExigencia { id: string; nome: string; fase?: Fase; outras?: (LocalExigencia & { fase: Fase })[] }
 export interface Diferencas { incluidos: string[]; removidos: string[]; totalIncluidos: number; totalRemovidos: number; semelhanca: number; /** Outro documento usado como base, quando o órgão publica a retificação como arquivo novo. */ base?: string }
 
 export const NAO_IDENTIFICADO = "NÃO IDENTIFICADO NO DOCUMENTO";

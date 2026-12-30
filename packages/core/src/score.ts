@@ -1,9 +1,10 @@
 import type { Oportunidade } from "./types";
 import type { Perfil } from "./profile";
 import { EQUIVALENCIAS } from "./equivalencias";
+import { CONCEITOS } from "./vocabulario";
 import type { DocumentoExigido } from "./analise";
-import { conferirDocumentos } from "./exigencias";
-import { normalizar, PAUSA, termos, termosComPausa } from "./text";
+import { conferirDocumentos, daHabilitacao } from "./exigencias";
+import { normalizar, PAUSA, radical, termos, termosComPausa } from "./text";
 
 export type Estado = "atendido" | "parcial" | "nao_atendido" | "sem_informacao";
 export interface Criterio { id: string; nome: string; maximo: number; pontos: number; estado: Estado; justificativa: string }
@@ -24,7 +25,7 @@ const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", curren
 const GENERICOS = new Set(["distribuicao", "transporte", "gestao", "fornecimento", "manutencao", "locacao", "carga", "logistica", "armazenamento", "entrega"].flatMap(termos));
 
 /** Formalidades que abrem o objeto sem dizer o que se contrata. */
-const FORMALIDADES = new Set("realizar executar constitui licitacao registro preco futura eventual futuro pessoa juridica fisica continuado continua regime execucao objeto presente tem como pregao eletronico".split(" ").flatMap(termos));
+const FORMALIDADES = new Set("realizar executar constitui licitacao registro preco futura eventual futuro pessoa juridica fisica continuado continua regime execucao objeto presente tem como pregao concorrencia eletronico formalizacao constituicao abertura processo licitatorio procedimento srp ata parcelada objetivando finalidade selecao proposta vantajosa".split(" ").flatMap(termos));
 const TAMANHO_NUCLEO = 7, ALCANCE = 12;
 const COMPRA = new Set(["aquisicao", "compra", "fornecimento", "fornecedora"].flatMap(termos));
 
@@ -43,13 +44,23 @@ export function aderenciaTermo(termo: string, texto: string[]): number {
   return cabe(t.length + 1) ? 1 : cabe(ALCANCE) ? 0.7 : 0;
 }
 
-const equivalentes = new Map(Object.entries(EQUIVALENCIAS).map(([k, v]) => [termos(k).join(" "), v]));
+interface Equivalente { expressoes: string[]; abre: Set<string>; padrao?: RegExp; exceto?: RegExp; bens: boolean }
+const chave = (t: string) => termos(t).join(" ");
+const equivalentes = new Map<string, Equivalente>([
+  ...Object.entries(EQUIVALENCIAS).map(([k, expressoes]): [string, Equivalente] => [chave(k), { expressoes, abre: new Set(), bens: false }]),
+  ...CONCEITOS.flatMap((c) => c.chaves.map((k): [string, Equivalente] => [chave(k), { expressoes: c.expressoes ?? [], abre: new Set((c.abre ?? []).flatMap(termos)), padrao: c.padrao, exceto: c.exceto, bens: c.bens ?? false }])),
+]);
+/** Palavras que podem vir antes da que abre o objeto: "obra comum de reforma", "engenharia para construção". */
+const ANTES = new Set(["obra", "comum", "engenharia", "continuada", "fornecimento", "aquisicao"].flatMap(termos));
+
+/** Trechos de praxe que empurram o objeto real para fora do núcleo. */
+const PREAMBULO = /sistema de registro de pre[çc]os?|sele[çc][ãa]o d\w+ propostas?.{0,80}?vantajos\w+( para a administra[çc][ãa]o( p[úu]blica)?)?|(com |o )?(fornecimento|emprego|inclus[ãa]o) de (todos? os? )?materia\w+[^.;]{0,40}?m[ãa]o[- ]de[- ]obra|sob (o )?regime de (empreitada|execu[çc][ãa]o)[^,;.]*|servi[çc]os? t[ée]cnicos? (profissiona\w+ )?especializados?|contrata[çc][ãa]o (semi-?)?integrada/gi;
 
 /** Editais começam pelo que se contrata; depois vêm finalidade ("para…", "destinado a…") e atividades acessórias. */
 export function nucleoDoObjeto(objeto: string): string[] {
   const uteis = (s: string) => termosComPausa(s).filter((t) => t === PAUSA || (t.length > 2 && !/^\d+$/.test(t) && !FORMALIDADES.has(t)));
   let nucleo: string[] = [];
-  for (const parte of objeto.replace(/^\s*\[[^\]]*\]\s*/, "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\bservicos? integrad[oa]s?\b/, "").split(/\b(?=(?:para|destinad[oa]s?|visando)\b)/)) {
+  for (const parte of objeto.replace(/^\s*\[[^\]]*\]\s*-?/, "").replace(PREAMBULO, " ").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\bservicos? integrad[oa]s?\b/, "").split(/\b(?=(?:para|destinad[oa]s?|visando)\b)/)) {
     if (nucleo.filter((t) => t !== PAUSA).length >= 2) break;
     nucleo = [...nucleo, ...uteis(parte)];
   }
@@ -68,17 +79,25 @@ const INICIO = 2;
 const amploNoMeio = (t: string, nucleo: string[]) => { const x = termos(t); return x.length === 1 && GENERICOS.has(x[0]!) && !nucleo.filter((y) => y !== PAUSA).slice(0, INICIO).includes(x[0]!); };
 
 /** Ofertas da empresa reconhecidas no objeto, da mais para a menos aderente. `expressao` é o texto que casou. */
-function achar(oferta: string[], nucleo: string[], objeto: string[], texto: string[], livres: string[]) {
+function achar(oferta: string[], nucleo: string[], objeto: string[], texto: string[], livres: string[], original: string) {
+  const normal = normalizar(original), comeco = objeto.slice(0, ALCANCE), abertura = nucleo.filter((x) => x !== PAUSA).slice(0, 4), fim = abertura.findIndex((x) => !ANTES.has(x)), abre = abertura.slice(0, fim < 0 ? abertura.length : fim + 1);
+  const equivale = (t: string) => {
+    const q = equivalentes.get(chave(t));
+    if (!q || q.exceto?.test(normal)) return [];
+    const item = (e: string, f: number) => ({ t, expressao: e, f: f * 0.9, rotulo: `${e} (equivale a ${t})` });
+    const inicio = abre.some((x) => q.abre.has(x)) ? abre.find((x) => q.abre.has(x)) : undefined, marca = q.padrao?.exec(normal)?.[0];
+    return [...q.expressoes.map((e) => item(e, Math.max(aderenciaTermo(e, nucleo), / para /.test(e) && aderenciaTermo(e, comeco) === 1 ? 1 : 0))), ...(inicio ? [item(normal.split(" ").find((w) => radical(w) === inicio) ?? inicio, 1)] : []), ...(marca ? [item(marca.slice(0, 40), 1)] : [])];
+  };
   return oferta.flatMap((t) => {
     const direto = { t, expressao: t, f: !livres.includes(t) && amploNoMeio(t, nucleo) ? 0 : Math.max(aderenciaTermo(t, nucleo), aderenciaTermo(t, objeto) * 0.5, aderenciaTermo(t, texto) * 0.3), rotulo: t };
-    const outros = (equivalentes.get(termos(t).join(" ")) ?? []).map((e) => ({ t, expressao: e, f: aderenciaTermo(e, nucleo) * 0.9, rotulo: `${e} (equivale a ${t})` }));
+    const outros = equivale(t);
     const melhor = [direto, ...outros].reduce((m, x) => (x.f > m.f ? x : m));
     return melhor.f >= MENCAO_MINIMA ? [melhor] : [];
   }).sort((x, y) => y.f - x.f);
 }
 /** Expressões para buscar contratações semelhantes. Usa o mesmo reconhecimento da nota; menção fraca só entra se não houver outra. */
 export function termosDoObjeto(oferta: string[], objeto: string): string[] {
-  const o = termosComPausa(objeto), a = achar(oferta, nucleoDoObjeto(objeto), o, o, oferta), fortes = a.filter((x) => x.f > INDICIO_FRACO);
+  const o = termosComPausa(objeto), a = achar(oferta, nucleoDoObjeto(objeto), o, o, oferta, objeto), fortes = a.filter((x) => x.f > INDICIO_FRACO);
   return [...new Set((fortes.length ? fortes : a).flatMap((x) => [x.expressao, x.t]))];
 }
 
@@ -87,13 +106,14 @@ function servicos(p: Perfil, o: OportunidadeScore): Avaliacao {
   if (!oferta.length) return { fator: null, justificativa: "Cadastre serviços, produtos ou palavras-chave para avaliar." };
   const texto = termosComPausa(`${o.objeto}; ${o.informacaoComplementar ?? ""}`);
   const carga = texto.includes("carg");
-  const excluido = p.termosExcluidos.find((t) => aderenciaTermo(t, texto) >= 0.7 || (!carga && (equivalentes.get(termos(t).join(" ")) ?? []).some((e) => aderenciaTermo(e, texto) === 1)) || (termos(t).length === 1 && aderenciaTermo(t, texto) > 0));
+  const excluido = p.termosExcluidos.find((t) => aderenciaTermo(t, texto) >= 0.7 || (!carga && (equivalentes.get(chave(t))?.expressoes ?? []).some((e) => aderenciaTermo(e, texto) === 1)) || (termos(t).length === 1 && aderenciaTermo(t, texto) > 0));
   if (excluido) return { fator: 0, justificativa: `O objeto contém o termo excluído "${excluido}".` };
   const objeto = termosComPausa(o.objeto), nucleo = nucleoDoObjeto(o.objeto), compra = COMPRA.has(nucleo[0] ?? "");
   // numa compra de bens, o serviço citado é a finalidade ou a entrega, não o que se contrata
-  const achados = achar(oferta.filter((t) => !compra || p.produtos.includes(t) || p.palavrasChave.includes(t)), nucleo, objeto, texto, p.palavrasChave); // palavra-chave é escolha explícita do cliente
+  const achados = achar(oferta.filter((t) => !compra || p.produtos.includes(t) || p.palavrasChave.includes(t) || equivalentes.get(chave(t))?.bens), nucleo, objeto, texto, p.palavrasChave, o.objeto); // palavra-chave é escolha explícita do cliente
   if (!achados.length) return { fator: 0, justificativa: "Nenhum serviço, produto ou palavra-chave seu é o foco do objeto." };
-  const fator = achados[0]!.f, lista = achados.slice(0, 4).map((x) => x.rotulo).join(", ");
+  const vistos = new Set<string>(), unicos = achados.filter((x) => { const k = chave(x.expressao); return !vistos.has(k) && !!vistos.add(k); });
+  const fator = achados[0]!.f, lista = unicos.slice(0, 4).map((x) => x.rotulo).join(", ");
   return { fator, justificativa: fator > INDICIO_FRACO ? `Encontrado no objeto: ${lista}.` : `Indício fraco, por termo amplo ou atividade acessória: ${lista}. Confira o objeto.` };
 }
 
@@ -118,7 +138,7 @@ function operacional(p: Perfil, o: OportunidadeScore): Avaliacao {
 }
 
 function documental(p: Perfil, o: OportunidadeScore, hoje: Date): Avaliacao {
-  const exigidos = o.documentosExigidos ?? [];
+  const exigidos = daHabilitacao(o.documentosExigidos ?? []);
   if (exigidos.length) {
     if (!p.certidoes.length) return { fator: null, justificativa: `O edital cita ${exigidos.length} documento(s) de habilitação. Cadastre suas certidões e atestados para comparar.` };
     const fim = o.encerramentoPropostas ? new Date(Math.max(Date.parse(o.encerramentoPropostas), hoje.getTime())) : hoje;

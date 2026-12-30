@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aderenciaTermo, calcularScore, cnpjValido, detectarMudancas, filtrosSchema, perfilSchema, termos, type Oportunidade } from "@licita/core";
+import { aderenciaTermo, calcularScore, cnpjValido, detectarMudancas, filtrosSchema, perfilSchema, sugestoes, termos, type Oportunidade } from "@licita/core";
 import { normalizarPncp } from "@licita/sources";
 import { pncp } from "./fixtures";
 
@@ -10,6 +10,29 @@ const op = (m: Partial<Oportunidade> = {}) => ({
 const perfil = (m = {}) => perfilSchema.parse({ servicos: ["Transporte rodoviário de cargas"], estados: ["SP"], maiorContratoExecutado: 1e6, valorMinimo: 1e5, valorMaximo: 2e6, ...m });
 
 describe("score", () => {
+  it("reconhece como cada ramo aparece nos editais sem puxar o ramo vizinho", () => {
+    const nota = (p: Record<string, unknown>, objeto: string) => calcularScore(perfilSchema.parse({ atendeBrasil: true, ...p }), op({ objeto }), hoje).score;
+    const obras = { servicos: ["Construção civil", "Reforma de prédios"] }, ti = { servicos: ["Desenvolvimento de software"], produtos: ["Computadores"] }, frota = { servicos: ["Manutenção de veículos"] };
+    for (const [p, objeto] of [
+      [obras, "Execução de obra de construção de creche no bairro Centro"], [obras, "Reforma do ginásio municipal"], [obras, "Contratação de empresa de engenharia para execução da reforma do CRAS"],
+      [ti, "Locação de sistema integrado de gestão pública"], [ti, "Registro de preços para aquisição de microcomputadores e monitores de vídeo"],
+      [{ produtos: ["Medicamentos"] }, "Azitromicina 500 mg comprimido"], [{ produtos: ["Material médico hospitalar"] }, "Registro de preços de cateter de angioplastia"],
+      [{ servicos: ["Fornecimento de refeições"] }, "Aquisição de marmitex para servidores em plantão"], [{ servicos: ["Vigilância patrimonial"] }, "Serviços contínuos de vigilância armada"],
+      [frota, "Manutenção preventiva e corretiva de viaturas policiais"], [{ servicos: ["Limpeza"] }, "Serviços de asseio e conservação predial"],
+    ] as const) expect([objeto, nota(p, objeto) >= 60]).toEqual([objeto, true]);
+    for (const [p, objeto] of [
+      [obras, "Reforma de cadeiras e poltronas"], [obras, "Aquisição de materiais para construção de cerca"], [ti, "Locação de sistema motobomba para drenagem"], [ti, "Constituição de sistema de registro de preços para aquisição de medicamentos"],
+      [{ servicos: ["Vigilância"] }, "Aquisição de mobiliário para a vigilância sanitária"], [{ servicos: ["Limpeza e conservação"] }, "Aquisição de material de limpeza"], [frota, "Locação de veículos sem motorista"], [frota, "Locação de aparelhos de ventilação mecânica"],
+    ] as const) expect([objeto, nota(p, objeto) < 60]).toEqual([objeto, true]);
+  });
+  it("sugere termos do mesmo ramo sem repetir o que a empresa já escreveu", () => {
+    const l = sugestoes(["Limpeza predial", "portaria"]), t = l.map((x) => x.termo);
+    expect(new Set(l.map((x) => x.ramo))).toEqual(new Set(["Limpeza e apoio"]));
+    expect(t).toContain("Jardinagem"); expect(t).not.toContain("Portaria"); expect(t).not.toContain("Limpeza e conservação");
+    expect(l.find((x) => x.termo === "Material de limpeza")?.campo).toBe("produtos");
+    expect(sugestoes([])).toEqual([]);
+    expect(sugestoes([], "Logística").map((x) => x.termo)).toContain("Armazenagem");
+  });
   it("pesos somam 100 e explicam cada critério", () => {
     const r = calcularScore(perfil(), op(), hoje);
     expect(r.criterios.reduce((s, c) => s + c.maximo, 0)).toBe(100);

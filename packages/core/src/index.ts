@@ -9,3 +9,4 @@ export * from "./exigencias";
 export * from "./alertas";
 export * from "./crm";
 export * from "./mercado";
+export * from "./vocabulario";

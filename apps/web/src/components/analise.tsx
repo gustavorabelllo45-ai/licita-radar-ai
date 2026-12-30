@@ -1,4 +1,4 @@
-import { CATEGORIAS, FATOS, type Analise, type ChaveFato, type Citacao, type Conferencia, type Diferencas, type ItemAnalise, type Trecho } from "@licita/core";
+import { CATEGORIAS, daHabilitacao, FASES, FATOS, type Analise, type ChaveFato, type Citacao, type Conferencia, type Diferencas, type Fase, type ItemAnalise, type LocalExigencia, type Trecho } from "@licita/core";
 import { data, dataHora, numero } from "@/lib/format";
 import { Acompanhar, PedirAnalise } from "./pedir-analise";
 
@@ -36,10 +36,14 @@ export function PainelAnalise({ id, dados, limite, ativa, demo, aberta }: { id: 
 }
 
 const SITUACAO = { consta: ["No cadastro", "text-marca"], vencido: ["Sem validade até o prazo", "text-critico"], nao_consta: ["Fora do cadastro", "text-alerta"] } as const;
+const Prova = ({ d }: { d: LocalExigencia }) => <details className="mt-1 text-sm"><summary className="inline-block font-medium text-marca underline underline-offset-2">{d.documento}, {local(d)}</summary><blockquote className="mt-2 break-words rounded-md bg-fundo px-3 py-2">“{d.trecho}”</blockquote></details>;
 export function DocumentosExigidos({ itens, temCadastro }: { itens: Conferencia[]; temCadastro: boolean }) {
+  const hab = daHabilitacao(itens), depois = (["proposta", "contratacao", "pagamento"] as Fase[]).map((fase) => ({ fase, l: itens.flatMap((d): (LocalExigencia & { id: string; nome: string })[] => d.fase === fase ? [d] : (d.outras ?? []).filter((o) => o.fase === fase).map((o) => ({ ...o, id: d.id, nome: d.nome }))) })).filter((x) => x.l.length);
   return <section className="cartao p-4"><h2>Documentos citados no edital</h2><p className="mt-1 text-sm text-suave">Localizados por busca de termos no texto e comparados com {temCadastro ? "o seu cadastro" : <>o seu cadastro, que ainda está vazio. <a className="link" href="/perfil">Cadastrar certidões</a></>}. Pode haver outras exigências.</p>
-    <ul className="mt-2 divide-y divide-linha">{itens.map((d) => <li key={d.id} className="py-2.5"><div className="flex items-baseline justify-between gap-4"><p className="font-medium">{d.nome}</p>{temCadastro && <p className={`shrink-0 text-right text-sm font-medium ${SITUACAO[d.situacao][1]}`}>{SITUACAO[d.situacao][0]}{d.situacao !== "nao_consta" && d.validade && ` (${data(`${d.validade}T12:00:00Z`)})`}</p>}</div>
-      <details className="mt-1 text-sm"><summary className="inline-block font-medium text-marca underline underline-offset-2">{d.documento}, {local(d)}</summary><blockquote className="mt-2 break-words rounded-md bg-fundo px-3 py-2">“{d.trecho}”</blockquote></details></li>)}</ul></section>;
+    <h3 className="mt-4 font-semibold">{FASES.habilitacao}</h3><p className="text-sm text-suave">Só estes contam na nota.</p>
+    {hab.length ? <ul className="mt-1 divide-y divide-linha">{hab.map((d) => <li key={d.id} className="py-2.5"><div className="flex items-baseline justify-between gap-4"><p className="font-medium">{d.nome}</p>{temCadastro && <p className={`shrink-0 text-right text-sm font-medium ${SITUACAO[d.situacao][1]}`}>{SITUACAO[d.situacao][0]}{d.situacao !== "nao_consta" && d.validade && ` (${data(`${d.validade}T12:00:00Z`)})`}</p>}</div>
+      <Prova d={d} /></li>)}</ul> : <p className="mt-1 text-sm">Não identificado no documento.</p>}
+    {depois.map(({ fase, l }) => <details key={fase} className="mt-3 border-t border-linha pt-3"><summary className="font-semibold">{FASES[fase]} ({l.length})</summary><ul className="mt-1 divide-y divide-linha">{l.map((d) => <li key={d.id} className="py-2.5"><p className="font-medium">{d.nome}</p><Prova d={d} /></li>)}</ul></details>)}</section>;
 }
 
 interface Versao { id: string; versao: number; status: string; paginas: number; paginas_ocr: number; avisos: string[]; trechos: Trecho[]; diferencas: Diferencas | null; baixado_em: string }

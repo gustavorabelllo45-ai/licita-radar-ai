@@ -5,7 +5,7 @@ import path from "node:path";
 import { strToU8, zipSync } from "fflate";
 import pino from "pino";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { conferirDocumentos, documentosExigidos, NAO_IDENTIFICADO, perfilSchema, respostaSchema, type PaginaLida, type RespostaIa } from "@licita/core";
+import { conferirDocumentos, daHabilitacao, documentosExigidos, NAO_IDENTIFICADO, perfilSchema, respostaSchema, type PaginaLida, type RespostaIa } from "@licita/core";
 import { AnaliseErro, LicitaAi, montarEntrada, verificar } from "@licita/ai";
 import { cadastrar, comTenant, detalharOportunidade, gravarDetalhes, ingerir, lerAnalise, recalcular, salvarPerfil, solicitarAnalise, versaoParaBaixar } from "@licita/db";
 import { abrir, comparar, extrair, guardar, localizarTrechos, semRepetidas } from "@licita/docs";
@@ -99,6 +99,20 @@ describe("leitura sem IA", () => {
     expect(d.removidos[0]).toBe("A sessão será em 10/02/2027.");
     expect(comparar(base("10/02/2027", "01/01"), base("10/02/2027", "09/09")).totalIncluidos).toBeLessThanOrEqual(1);
     expect(semRepetidas(base("x", "01/01"))[2]!.texto).not.toMatch(/Assinado/);
+  });
+  it("separa habilitação, contratação e pagamento e cita o trecho da fase certa", () => {
+    const doc = [pag("5. OBRIGAÇÕES DA CONTRATADA\n5.1. Entregar ao setor responsável pela fiscalização do contrato, junto com a Nota Fiscal para fins de pagamento, os documentos: a) Certidão de Regularidade do FGTS; b) Certidão Negativa de Débitos Trabalhistas CNDT."),
+      pag("9. HABILITAÇÃO\n9.1. Regularidade fiscal e trabalhista\n9.1.1. Prova de regularidade com o Fundo de Garantia do Tempo de Serviço (FGTS);\n9.2. Qualificação econômico-financeira\n9.2.1. Certidão negativa de falência expedida pelo distribuidor.", 2),
+      pag("12. ASSINATURA DO CONTRATO\n12.1. No ato da assinatura do contrato, a adjudicatária deverá apresentar registro no CREA da empresa e nova Certidão de Regularidade do FGTS.", 3)].map((p) => ({ ...p, documento: "Edital" }));
+    const e = Object.fromEntries(documentosExigidos(doc).map((x) => [x.id, x]));
+    expect(e.fgts).toMatchObject({ fase: "habilitacao", numero: 2 });
+    expect(e.fgts!.outras!.map((o) => [o.fase, o.numero])).toEqual(expect.arrayContaining([["pagamento", 1], ["contratacao", 3]]));
+    expect(e.falencia).toMatchObject({ fase: "habilitacao", numero: 2 });
+    expect(e.falencia!.outras).toBeUndefined();
+    expect(e.cndt).toMatchObject({ fase: "pagamento", numero: 1 });
+    expect(daHabilitacao(documentosExigidos(doc)).map((x) => x.id)).toEqual(["fgts", "falencia"]);
+    // registros gravados antes da separação continuam valendo
+    expect(daHabilitacao([{ id: "fgts", nome: "FGTS", documento: "Edital", unidade: "página", numero: 1, trecho: "x" }])).toHaveLength(1);
   });
   it("localiza cláusulas e exigências com página, sem confundir menção com exigência", () => {
     const ps = [pag(P1.join("\n")), pag(P2.join("\n"), 2), pag("O sistema valida o CRM de médicos. Exceto para atestados de capacidade técnica, valem os documentos da matriz. Centralização do CRF/FGTS.", 3)];

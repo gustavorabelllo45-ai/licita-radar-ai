@@ -1,4 +1,4 @@
-import type { DocumentoExigido, PaginaLida } from "./analise";
+import type { DocumentoExigido, Fase, LocalExigencia, PaginaLida } from "./analise";
 import { normalizar } from "./text";
 
 /**
@@ -27,19 +27,65 @@ function contexto(texto: string, normal: string, indice: number, tamanho: number
   return palavras.slice(i, inicio + n + 14).filter(Boolean).join(" ").slice(0, 400);
 }
 
-/** Busca por termos, sem IA: indica o que o texto cita como exigência e onde. */
-export function documentosExigidos(paginas: (PaginaLida & { documento: string })[]): DocumentoExigido[] {
-  const out = new Map<string, DocumentoExigido>();
-  for (const p of paginas) {
-    const normal = normalizar(p.texto);
-    for (const h of HABILITACAO) {
-      if (out.has(h.id)) continue;
-      const m = h.edital.exec(normal);
-      if (m) out.set(h.id, { id: h.id, nome: h.nome, documento: p.documento, unidade: p.unidade, numero: p.numero, trecho: contexto(p.texto, normal, m.index, m[0].length) });
-    }
-  }
-  return HABILITACAO.flatMap((h) => out.get(h.id) ?? []);
+/** Indícios bem ao lado da exigência: valem mais que o título da seção. */
+const AO_LADO: [Fase, RegExp][] = [
+  ["pagamento", /(fins|efeitos?|condicao|condicionad\w+|liberacao|realizacao|antes|por ocasiao|requisitos?|documentos?) (\w+ ){0,3}(de|do|para|ao|a) (o |cada )?pagamento|(junto|acompanhad\w+|apresentacao|emissao|emitir|apresentar|entregar) (\w+ ){0,6}(nota fiscal|notas fiscais|fatura)|nota fiscal (\w+ ){0,8}acompanhad\w+|setor responsavel pela fiscalizacao|pagamento (\w+ ){0,12}(mediante|condicionad\w+|cumpridos)|mensalmente|a cada medicao|liquidacao da despesa/],
+  ["contratacao", /assinatura d\w+ (termo de )?(contrato|ata)|assinar o (termo de )?contrato|celebracao do contrato|formaliza\w+ d\w+ contrat\w+|(retirada|emissao|recebimento) da nota de empenho|antes da (contratacao|assinatura|emissao)|manter (\w+ ){0,8}(durante|condicoes)|manutencao (\w+ ){0,3}(condicoes|regularidade)|durante (toda )?a (execucao|vigencia)|na vigencia d\w+ contrat|prorrogacao do contrato|fiscalizacao do cumprimento das obrigacoes|inicio da execucao|ordem de (inicio|servico)|(obrigacoes|deveres) d\w+ contratad\w+|\bcontratad[ao] (devera|deve|fica|se obriga)|sera consultad\w+|sera verificad\w+ .{0,60}(cadin|ceis)|para contratar/],
+  ["proposta", /(envelope|volume|conteudo|avaliacao|pontuacao|julgamento) (\w+ ){0,3}proposta tecnica|pontua\w+ .{0,60}atestado|junt\w+ (com|a) (a )?proposta/],
+];
+/** Títulos e frases que abrem uma seção. O mais próximo antes da exigência define a fase. */
+const SECOES: [Fase, RegExp][] = [
+  ["habilitacao", /habilitacao (juridica|fiscal|social|economic\w+|tecnica)|qualificacao (tecnic|economic)\w+|(documentos?|documentacao|exigencias|requisitos|criterios|condicoes|fase|fins|efeito) (\w+ ){0,2}(de|da|para|a) (a |sua )?habilitacao|\d (da )?habilitacao\b|regularidade fiscal (\w+ )?e trabalhista|prova de inscricao (no|na|estadual|municipal)|ato constitutivo|contrato social|registro comercial/],
+  ["pagamento", /\d (d[aeo]s? )?(condicoes (de|do) |forma de |prazo de )?pagamentos?\b|criterios de medicao|(prazo|forma|condicoes) (de|do|para) pagamento|\d (da )?liquidacao\b|liquidacao (da despesa|e pagamento)|setor responsavel pela fiscalizacao|fins de pagamento/],
+  ["contratacao", /\d (d[aeo]s? )?(obrigacoes|contratacao|gestao do contrato|fiscalizacao|garantia|sancoes|execucao|assinatura|instrumento contratual|termo de contrato|extincao|vigencia|alteracoes)\b|obrigacoes d\w+ contratad\w+|clausula (\w+ )(\w+ )?|gestao e fiscalizacao|no ato da assinatura/],
+  ["proposta", /\d (d[ao]s? )?(proposta tecnica|propostas? de precos?|preenchimento da proposta)\b/],
+];
+/** Fala do documento sem pedi-lo: exceções, regras de matriz e filial, prazo extra da microempresa, conferência do que já foi entregue. */
+const SO_MENCIONA = /(exceto|salvo|ressalvad\w+|dispensad\w+|a excecao|com excecao) (\w+ ){0,12}$|legitimidade d\w+ $|nao apresentacao (\w+ ){0,4}$|(restricao|regulariza\w+) (\w+ ){0,10}$|falsidade (\w+ ){0,6}$|substitu\w+ (\w+ ){0,5}$/;
+const ANTES = 230, DEPOIS = 110, SECAO = 9000;
+/** Última ocorrência antes do fim do texto. */
+const ultima = (r: RegExp, t: string) => { let i = -1; for (const m of t.matchAll(new RegExp(r.source, "g"))) i = m.index; return i; };
+/** "Certidões que tenham sido exigidas para fins de habilitação" é remissão, não título. Troca por x para manter as posições. */
+const REMISSAO = /exigid\w+ (\w+ ){0,6}habilitacao( na (contratacao|licitacao))?/g;
+function faseDe(corrido: string, inicio: number, fim: number): { fase: Fase; certa: boolean } {
+  const antes = corrido.slice(Math.max(0, inicio - ANTES), inicio), depois = corrido.slice(fim, fim + DEPOIS);
+  // um título de habilitação entre o indício e a exigência encerra o assunto anterior
+  const titulo = ultima(SECOES[0]![1], antes);
+  let perto: { fase: Fase; i: number } | null = null;
+  for (const [fase, r] of AO_LADO) { const i = ultima(r, antes + corrido.slice(inicio, fim)); if (i > titulo && i > (perto?.i ?? -1)) perto = { fase, i }; }
+  if (perto) return { fase: perto.fase, certa: true };
+  if (titulo < 0) for (const [fase, r] of AO_LADO) if (fase === "pagamento" && r.test(depois)) return { fase, certa: true };
+  const trecho = corrido.slice(Math.max(0, inicio - SECAO), inicio);
+  let secao: { fase: Fase; i: number } | null = null;
+  for (const [fase, r] of SECOES) { const i = ultima(r, trecho); if (i > (secao?.i ?? -1)) secao = { fase, i }; }
+  return { fase: secao?.fase ?? "habilitacao", certa: !!secao };
 }
+
+/** Busca por termos, sem IA: indica o que o texto cita como exigência, em que fase e onde. */
+export function documentosExigidos(paginas: (PaginaLida & { documento: string })[]): DocumentoExigido[] {
+  interface Achado extends LocalExigencia { fase: Fase; certa: boolean; menciona: boolean }
+  const achados = new Map<string, Achado[]>(), corridos = new Map<string, string>();
+  for (const p of paginas) {
+    const normal = normalizar(p.texto), anterior = corridos.get(p.documento) ?? "", corrido = `${anterior} ${normal.replace(REMISSAO, (x) => "x".repeat(x.length))}`, base = anterior.length + 1;
+    for (const h of HABILITACAO) for (const m of normal.matchAll(new RegExp(h.edital.source, "g"))) {
+      const l = achados.get(h.id) ?? achados.set(h.id, []).get(h.id)!, i = base + m.index;
+      const { fase, certa } = faseDe(corrido, i, i + m[0].length);
+      if (l.some((x) => x.fase === fase && x.certa >= certa && !x.menciona)) continue;
+      l.push({ fase, certa, menciona: SO_MENCIONA.test(corrido.slice(Math.max(0, i - 120), i)), documento: p.documento, unidade: p.unidade, numero: p.numero, trecho: contexto(p.texto, normal, m.index, m[0].length) });
+    }
+    corridos.set(p.documento, corrido.slice(-SECAO));
+  }
+  const peso = (x: Achado) => (x.menciona ? 4 : 0) + (x.fase === "habilitacao" ? 0 : 2) + (x.certa ? 0 : 1);
+  return HABILITACAO.flatMap((h) => {
+    const l = [...(achados.get(h.id) ?? [])].sort((a, b) => peso(a) - peso(b)), p = l[0];
+    if (!p) return [];
+    const local = ({ documento, unidade, numero, trecho }: Achado): LocalExigencia => ({ documento, unidade, numero, trecho });
+    const outras = l.filter((x, i) => x.fase !== p.fase && x.certa && !x.menciona && l.findIndex((y) => y.fase === x.fase && !y.menciona && y.certa) === i).map((x) => ({ ...local(x), fase: x.fase }));
+    return [{ id: h.id, nome: h.nome, ...local(p), fase: p.fase, ...(outras.length ? { outras } : {}) }];
+  });
+}
+/** Só o que decide a habilitação: é isto que conta na nota. */
+export const daHabilitacao = <T extends DocumentoExigido>(l: T[]) => l.filter((d) => (d.fase ?? "habilitacao") === "habilitacao");
 export interface Conferencia extends DocumentoExigido { situacao: "consta" | "vencido" | "nao_consta"; validade: string | null }
 /** Compara o que o edital cita com o que a empresa cadastrou. Não atesta habilitação: não lê as certidões. */
 export function conferirDocumentos(exigidos: DocumentoExigido[], certidoes: { nome: string; validade: string | null }[], ate: string): Conferencia[] {

@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { HABILITACAO, UFS, type Perfil } from "@licita/core";
+import { useRef, useState } from "react";
+import { HABILITACAO, RAMOS, sugestoes, UFS, type Perfil, type Sugestao } from "@licita/core";
 import { api, type ErroForm } from "@/lib/api";
 
 const linhas = (v: FormDataEntryValue | null) => String(v ?? "").split(/\n|;/).map((s) => s.trim()).filter(Boolean);
@@ -8,8 +8,21 @@ const digitos = (v: FormDataEntryValue | null) => String(v ?? "").split(/[\n;,]/
 const texto = (v: FormDataEntryValue | null) => String(v ?? "").trim() || null;
 const valor = (v: FormDataEntryValue | null) => (String(v ?? "") === "" ? null : Number(v));
 
+/** Termos reconhecidos pelo radar, a um clique. Não altera nada sem a empresa escolher. */
+function Sugestoes({ oferta, usar }: { oferta: string[]; usar: (s: Sugestao) => void }) {
+  const [ramo, setRamo] = useState(""), lista = sugestoes(oferta, ramo || undefined);
+  return <div className="sm:col-span-2 rounded-md bg-fundo p-3" role="group" aria-label="Sugestões de termos">
+    <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="font-medium">Sugestões para o seu ramo</p><p className="text-sm text-suave">Clique só no que a empresa realmente vende. O radar já procura os sinônimos de cada termo.</p></div>
+      <div><label className="rotulo" htmlFor="ramo">Ramo</label><select id="ramo" className="campo" value={ramo} onChange={(e) => setRamo(e.target.value)}><option value="">Pelo que já escrevi</option>{RAMOS.map((r) => <option key={r}>{r}</option>)}</select></div></div>
+    {lista.length ? <ul className="mt-3 flex flex-wrap gap-2">{lista.map((s) => <li key={`${s.ramo}${s.termo}`}><button type="button" onClick={() => usar(s)} className="min-h-9 rounded-md border border-[#8b9994] bg-papel px-3 text-sm font-medium hover:bg-marca-clara"><span aria-hidden="true">+ </span><span className="sr-only">Adicionar </span>{s.termo}</button></li>)}</ul>
+      : <p className="mt-3 text-sm text-suave">{ramo ? "Os termos deste ramo já estão no perfil." : "Escreva um serviço ou produto, ou escolha um ramo, para ver sugestões."}</p>}</div>;
+}
+
 export function FormPerfil({ inicial, versao: v0, podeEditar }: { inicial: Partial<Perfil>; versao: number; podeEditar: boolean }) {
-  const [versao, setVersao] = useState(v0);
+  const [versao, setVersao] = useState(v0), form = useRef<HTMLFormElement>(null);
+  const [oferta, setOferta] = useState([...(inicial.servicos ?? []), ...(inicial.produtos ?? []), ...(inicial.palavrasChave ?? [])]);
+  const lerOferta = () => { const f = new FormData(form.current!); setOferta(["servicos", "produtos", "palavrasChave"].flatMap((n) => linhas(f.get(n)))); };
+  const usar = ({ termo, campo }: Sugestao) => { const a = form.current!.elements.namedItem(campo) as HTMLTextAreaElement; a.value = [...linhas(a.value), termo].join("\n"); lerOferta(); };
   const [ufs, setUfs] = useState<string[]>(inicial.estados ?? []);
   const [brasil, setBrasil] = useState(inicial.atendeBrasil ?? false);
   const [certidoes, setCertidoes] = useState((inicial.certidoes ?? []).map((c, i) => ({ ...c, id: i })));
@@ -36,9 +49,9 @@ export function FormPerfil({ inicial, versao: v0, podeEditar }: { inicial: Parti
       {(m || o.dica) && <p id={`${n}-d`} className={`mt-1 text-sm ${m ? "text-critico" : "text-suave"}`}>{m ?? o.dica}</p>}</div>;
   };
   const bloco = (t: string, d: string, filhos: React.ReactNode) => <section className="cartao grid gap-4 p-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8 lg:p-6"><div><h2>{t}</h2><p className="mt-1 text-sm text-suave">{d}</p></div><div className="grid content-start gap-4 sm:grid-cols-2">{filhos}</div></section>;
-  return <form onSubmit={enviar} noValidate><fieldset disabled={!podeEditar} className="space-y-4">
+  return <form ref={form} onSubmit={enviar} noValidate onChange={(e) => { if ((e.target as unknown as { name?: string }).name?.match(/^(servicos|produtos|palavrasChave)$/)) lerOferta(); }}><fieldset disabled={!podeEditar} className="space-y-4">
     {!podeEditar && <p className="text-sm text-suave">Só administradores podem alterar o perfil.</p>}
-    {bloco("O que a empresa vende", "Vale 30 dos 100 pontos. Escreva como aparece nos editais, um item por linha.", <>{campo("servicos", "Serviços", { area: true })}{campo("produtos", "Produtos", { area: true })}{campo("palavrasChave", "Outras palavras-chave", { area: true })}{campo("termosExcluidos", "Não quero ver", { area: true, dica: "Ex.: transporte escolar. Objetos com estes termos ficam com nota baixa." })}</>)}
+    {bloco("O que a empresa vende", "Vale 30 dos 100 pontos. Escreva como aparece nos editais, um item por linha.", <>{campo("servicos", "Serviços", { area: true })}{campo("produtos", "Produtos", { area: true })}{campo("palavrasChave", "Outras palavras-chave", { area: true })}{campo("termosExcluidos", "Não quero ver", { area: true, dica: "Ex.: transporte escolar. Objetos com estes termos ficam com nota baixa." })}{podeEditar && <Sugestoes oferta={oferta} usar={usar} />}</>)}
     {bloco("Onde atende", "Vale 15 pontos.", <div className="space-y-4 sm:col-span-2"><label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-marca" checked={brasil} onChange={(e) => setBrasil(e.target.checked)} />Atende todo o Brasil</label>
       {!brasil && <><div role="group" aria-label="Estados atendidos" className="flex flex-wrap gap-1.5">{UFS.map((u) => { const a = ufs.includes(u); return <button key={u} type="button" aria-pressed={a} onClick={() => setUfs(a ? ufs.filter((x) => x !== u) : [...ufs, u])} className={`h-9 w-11 rounded-md border text-sm font-medium ${a ? "border-marca bg-marca text-white" : "border-[#8b9994] bg-papel hover:bg-fundo"}`}>{u}</button>; })}</div>
         {campo("municipios", "Municípios (opcional)", { area: true, dica: "Deixe em branco para atender o estado inteiro." })}</>}</div>)}

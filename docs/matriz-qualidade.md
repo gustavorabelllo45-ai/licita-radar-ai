@@ -91,3 +91,19 @@ Painel: [logistica.html](logistica.html). Refazer: `npm run validar:logistica` (
 - O sorteio de editais foi ampliado de 69 para 152 porque os primeiros traziam só 12 trechos. A decisão veio antes de ver qual regra acertava.
 - **Sem pista:** das 23.233 licitações sem palavra ligada ao ramo, 120 foram lidas ao acaso e nenhuma era de logística.
 - Nenhuma regra foi alterada depois desta medição. Um só rotulador (Claude).
+
+# Lista de contratação decidida pela cláusula (30/12/2026)
+
+Painel: [lista-contratacao.html](lista-contratacao.html). Refazer: `npm run validar:clausula` (usa as fases gravadas; sem IA e sem rede). Antes: regras de `eae35c8`. Depois: regras de `c4460ea`, congeladas antes da coleta.
+
+| Item | Antes | Depois | Margem de 95% (depois) |
+|---|---|---|---|
+| Fase certa na lista de contratação | 23/71 (32%) | 18/21 (86%) | 65–95% |
+| Trechos na lista por engano | 48 | 3 | |
+| Trechos em "Momento a conferir no edital" | não existia | 17, em 14 editais | |
+
+- **Método:** quando as expressões ao lado do trecho apontam contratação, `packages/core/src/clausulas.ts` olha a trilha de itens abertos no edital (item, item que o contém, título da cláusula, inclusive de uma página para a outra). Sem indício, ou com indícios que se contradizem, a fase vira `conferir`.
+- **Nota:** `conferir` não conta na nota. Dos 17 trechos, 7 eram de habilitação; antes estavam na lista de contratação e também não contavam.
+- **Amostra:** 228 editais sorteados de 841 licitações novas, sem dispensas e sem PDF digitalizado; 83 trechos rotulados sem ver a resposta de nenhuma das versões.
+- **Destino dos 71 trechos antigos:** 22 foram para a fase certa, 12 saíram porque o documento já aparece na fase certa com outro trecho, 16 continuam certos em contratação, 17 foram para conferir, 3 estão na fase errada e 1 exigência de contratação deixou de aparecer.
+- **Limites:** os 21 trechos vêm de 18 editais e há modelos de texto repetidos, então a margem real é maior. As listas de habilitação e de pagamento que não mudaram não foram medidas de novo. Um só rotulador (Claude). Nenhuma regra foi alterada depois desta medição.

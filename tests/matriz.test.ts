@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { constaNaPagina, perda, wilson } from "../scripts/validacao/matriz/calculo";
+import { clausula } from "../scripts/validacao/matriz/clausula";
 import { confirmar } from "../scripts/validacao/matriz/confirmar";
 import { logistica } from "../scripts/validacao/matriz/logistica";
 const ler = (n: string) => JSON.parse(readFileSync(new URL(`../scripts/validacao/matriz/${n}`, import.meta.url), "utf8"));
@@ -21,6 +22,8 @@ describe("matriz de qualidade", () => {
     const d = ler("amostra-logistica.json"), i = ler("gabarito-fases-logistica.json"), linhas = (l: string[]) => createHash("sha256").update(l.join("\n")).digest("hex");
     expect(linhas([...d.itens].sort((x: any, y: any) => (x.id < y.id ? -1 : 1)).map((x: any) => `${x.id}|${x.rotulo}`))).toBe(d.sha256Rotulos);
     expect(linhas(i.itens.map((x: any) => `${x.chave}|${x.fase}`))).toBe(i.sha256);
+    const j = ler("gabarito-fases-clausula.json");
+    expect(linhas(j.itens.map((x: any) => `${x.chave}|${x.fase}`).sort())).toBe(j.sha256);
   });
   it("calcula a margem da precisão", () => {
     const [a, b] = wilson(3, 8)!;
@@ -41,6 +44,11 @@ describe("matriz de qualidade", () => {
     const r = logistica(), p = (x: number) => Math.round(x * 100);
     expect([p(r.antes.perda), p(r.depois.perda), p(r.antes.falsos), p(r.depois.falsos), r.doRamo, r.achadas.antes, r.achadas.depois]).toEqual([52, 31, 26, 28, 66, 34, 49]);
     expect([r.fases.antes.certas, r.fases.antes.total, r.fases.depois.certas, r.fases.depois.total]).toEqual([14, 49, 14, 48]);
+  });
+  it("refaz os números publicados da lista de contratação decidida pela cláusula", () => {
+    const r = clausula();
+    expect([r.editais, r.antes.certos, r.antes.total, r.depois.certos, r.depois.total, r.conferir.total, r.conferir.editais]).toEqual([228, 23, 71, 18, 21, 17, 14]);
+    expect(r.destinos).toEqual({ corrigido: 22, repetido: 12, mantido: 16, conferir: 17, errado: 3, sumiu: 1 });
   });
   it("confere o trecho na página sem depender de pontuação nem de quebra de linha", () => {
     expect(constaNaPagina("… Regularidade do FGTS CRF; e", "4) Regularidade do\nFGTS – CRF; e 5)")).toBe(true);

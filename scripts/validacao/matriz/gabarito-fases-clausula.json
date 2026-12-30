@@ -1,0 +1,624 @@
+{
+ "coletadoEm": "2026-12-30",
+ "regras": "c4460ea",
+ "editais": 228,
+ "totais": {
+  "antes": {
+   "habilitacao": 1396,
+   "pagamento": 457,
+   "contratacao": 71
+  },
+  "depois": {
+   "habilitacao": 1397,
+   "pagamento": 470,
+   "contratacao": 21,
+   "conferir": 17
+  }
+ },
+ "sha256": "3922463bcd3d7cfe5744c72ab98fc8e5273b59e0710adebc3a30c584ab95ac29",
+ "itens": [
+  {
+   "chave": "45290418000119-1-000066/2026|conselho|Anexo_II_-_ETP.pdf|3|A empresa contratada deverá possuir registro no Conselho Regional de Engenharia e Agronomia (CREA) ou no Conselho de Arquitetura e Urbanismo (CAU),",
+   "trecho": "A empresa contratada deverá possuir registro no Conselho Regional de Engenharia e Agronomia (CREA) ou no Conselho de Arquitetura e Urbanismo (CAU),",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "00530279000115-1-000214/2026|cndt|EDITAL PE 90066 2026 (00200.014979 2025-11 - Fornecimento de equipamentos comutadores de rede e servicos).pdf|66|a Certidão Negativa de Débitos Trabalhistas (CNDT), sob pena de aplicação das penalidades específicas previstas na Cláusula Décima Primeira.",
+   "trecho": "a Certidão Negativa de Débitos Trabalhistas (CNDT), sob pena de aplicação das penalidades específicas previstas na Cláusula Décima Primeira.",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "88243688000181-1-000065/2026|fgts|Minuta-de-Contrato---SEI-4196713|8|Trabalhistas –http://www.tst.jus.br/certidao); c) prova de regularidade para com o Fundo de Garantia por Tempo de Serviço (Certificado de Regularidade do FGTS CRF https://webp.caixa.gov.br/cidadao/Crf/FgeCfSCriteriosPesquisa.asp);",
+   "trecho": "Trabalhistas –http://www.tst.jus.br/certidao); c) prova de regularidade para com o Fundo de Garantia por Tempo de Serviço (Certificado de Regularidade do FGTS CRF https://webp.caixa.gov.br/cidadao/Crf/FgeCfSCriteriosPesq",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "88243688000181-1-000065/2026|municipal|Minuta-de-Contrato---SEI-4196713|8|d) prova de regularidade para com a Fazenda Municipal (Certidão Negativa de ISSQN na hipótese do município de Porto Alegre http://siat.procempa.com.br/siat/ArrSolicitarCertidaoGeralDebTributarios_Internet.do)",
+   "trecho": "d) prova de regularidade para com a Fazenda Municipal (Certidão Negativa de ISSQN na hipótese do município de Porto Alegre http://siat.procempa.com.br/siat/ArrSolicitarCertidaoGeralDebTributarios_Internet.do)",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "01567601000143-1-000110/2026|sanitaria|15305205900412026000|26|sede da empresa proponente. 9.35. Alvará sanitário emitido pela Vigilância Sanitária. Qualificação Técnico-Operacional 9.36. Comprovação de aptidão para execução",
+   "trecho": "sede da empresa proponente. 9.35. Alvará sanitário emitido pela Vigilância Sanitária. Qualificação Técnico-Operacional 9.36. Comprovação de aptidão para execução",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "92902055000105-1-000121/2026|atestado|EDITAL.docx|31|Seguros Privados, fato que deverá ser atestado mediante apresentação, junto com a apólice, da Certidão de Regularidade expedida pela SUSEP. g) Sempre que houver alteração do valor do Contrato, de acordo com",
+   "trecho": "Seguros Privados, fato que deverá ser atestado mediante apresentação, junto com a apólice, da Certidão de Regularidade expedida pela SUSEP. g) Sempre que houver alteração do valor do Contrato, de acordo com",
+   "fase": "outro",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "88243688000181-1-000065/2026|cndt|Minuta-de-Contrato---SEI-4196713|8|para com a Justiça do Trabalho (Certidão Negativa de Débitos Trabalhistas –http://www.tst.jus.br/certidao); c) prova de regularidade para com o Fundo",
+   "trecho": "para com a Justiça do Trabalho (Certidão Negativa de Débitos Trabalhistas –http://www.tst.jus.br/certidao); c) prova de regularidade para com o Fundo",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "95589255000148-1-000075/2026|cndt|edital_73_2026_549_documento.pdf|84|inadimplidos perante a Justiça do Trabalho Certidão Negativa de Débitos Trabalhistas CNDT e demais certidões; d) Cópia da folha de pagamento dos empregados cadastrados na",
+   "trecho": "inadimplidos perante a Justiça do Trabalho Certidão Negativa de Débitos Trabalhistas CNDT e demais certidões; d) Cópia da folha de pagamento dos empregados cadastrados na",
+   "fase": "pagamento",
+   "antes": "pagamento",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "87344016000108-1-000492/2026|conselho|PREG_O_ELETR_NICO_38-2026_-_VIDEOMONITORAMENTO_ESCOLAS_com_TR.pdf|47|Comprovação de registro da licitante junto ao CREA e/ou CFT, bem como comprovação de que possui, em seu quadro permanente ou",
+   "trecho": "Comprovação de registro da licitante junto ao CREA e/ou CFT, bem como comprovação de que possui, em seu quadro permanente ou",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "00530279000115-1-000282/2026|cndt|Edital PE 90083 2026 (00200.013027 2026-53 - Substituicao do Piso Elevado da TV Senado) - ALTERADO 2.pdf|52|a Certidão Negativa de Débitos Trabalhistas (CNDT), sob pena de aplicação das penalidades específicas previstas na Cláusula Décima Segunda. PARÁGRAFO QUARTO",
+   "trecho": "a Certidão Negativa de Débitos Trabalhistas (CNDT), sob pena de aplicação das penalidades específicas previstas na Cláusula Décima Segunda. PARÁGRAFO QUARTO",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "27174085000180-1-000103/2026|atestado|Edital_-_Banheiros_do_Balne_rio.pdf|50|os seguintes documentos para fins de comprovação da qualificação técnico-profissional: 11.14.1. Atestado(s) de capacidade técnico-profissional, emitido(s) por pessoa jurídica de direito público ou",
+   "trecho": "os seguintes documentos para fins de comprovação da qualificação técnico-profissional: 11.14.1. Atestado(s) de capacidade técnico-profissional, emitido(s) por pessoa jurídica de direito público ou",
+   "fase": "habilitacao",
+   "antes": "habilitacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "06977747000180-1-000103/2026|fgts|Edital - PE.EPE.90.010-2026 (PE 109-2026).zip|24|em relação aos seguintes documentos: i. Certificado de Regularidade do FGTS; ii. Certidão Negativa ou Positiva com efeitos de Negativa, de Débitos relativos a Créditos",
+   "trecho": "em relação aos seguintes documentos: i. Certificado de Regularidade do FGTS; ii. Certidão Negativa ou Positiva com efeitos de Negativa, de Débitos relativos a Créditos",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "95589255000148-1-000075/2026|atestado|edital_73_2026_549_documento.pdf|12|antes da assinatura do contrato. b) Comprovação de aptidão da empresa mediante apresentação de atestado(s) de capacidade técnica emitido(s) por pessoa jurídica de direito público ou privado,",
+   "trecho": "antes da assinatura do contrato. b) Comprovação de aptidão da empresa mediante apresentação de atestado(s) de capacidade técnica emitido(s) por pessoa jurídica de direito público ou privado,",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "chave": "15461510000133-1-000105/2026|cndt|Edital  PE 331-26.pdf|64|licitação, incluindo comprovantes de regularidade fiscal, certidões negativas de débitos tributários, trabalhistas e previdenciários, bem como documentos de habilitação que comprovem sua capacidade técnica e financeira",
+   "trecho": "licitação, incluindo comprovantes de regularidade fiscal, certidões negativas de débitos tributários, trabalhistas e previdenciários, bem como documentos de habilitação que comprovem sua capacidade técnica e financeira",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "88243688000181-1-000065/2026|conselho|Minuta-de-Contrato---SEI-4196713|2|sejam atendidos todos os requisitos de registro no CREA e também de responsabilidade técnica. Parágrafo primeiro Na hipótese de subcontratação dos serviços do",
+   "trecho": "sejam atendidos todos os requisitos de registro no CREA e também de responsabilidade técnica. Parágrafo primeiro Na hipótese de subcontratação dos serviços do",
+   "fase": "outro",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "11361243000171-1-000168/2026|sanitaria|EDITAL|27|RDC ANVISA nº 222/2018. Apresentar licença sanitária vigente antes do início de cada diária, quando solicitado pelo fiscal do contrato. Comunicar",
+   "trecho": "RDC ANVISA nº 222/2018. Apresentar licença sanitária vigente antes do início de cada diária, quando solicitado pelo fiscal do contrato. Comunicar",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "17309790000194-1-000111/2026|atestado|Edital|13|9.1.17. DOCUMENTO H.17: COMPROVAÇÃO DE APTIDÃO DE DESEMPENHO TÉCNICO DA LICITANTE por meio de atestado(s) ou certidão(ões), fornecidos por pessoa jurídica de direito público ou privado, em",
+   "trecho": "9.1.17. DOCUMENTO H.17: COMPROVAÇÃO DE APTIDÃO DE DESEMPENHO TÉCNICO DA LICITANTE por meio de atestado(s) ou certidão(ões), fornecidos por pessoa jurídica de direito público ou privado, em",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "62463005000108-1-000001/2027|conselho|PRE 90023_26 Proc_024_25 Instalacoes Eletricas Pescado 2026.zip|21|dos serviços; g.2) Registro ou inscrição no CREA em nome do(s) responsável(is) técnico(s), detentor(es) dos atestados de responsabilidade",
+   "trecho": "dos serviços; g.2) Registro ou inscrição no CREA em nome do(s) responsável(is) técnico(s), detentor(es) dos atestados de responsabilidade",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": false
+  },
+  {
+   "chave": "76175884000187-1-000367/2026|conselho|CO_041_2026_SAM_245_EDITAL_MINUTA_CONTRATO.pdf|55|início do contrato, efetuará o seu registro no referido Conselho; 10) Que para fins do disposto no inciso IV do art. 63 da Lei",
+   "trecho": "início do contrato, efetuará o seu registro no referido Conselho; 10) Que para fins do disposto no inciso IV do art. 63 da Lei",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "18192898000102-1-000169/2026|fgts|EDITAL__CONCORR_NCIA_ELETR_NICA__-_Asfalto_Ruas_Diversas.pdf|74|apresentar, quando concluídos os serviços, o “Certificado de Recolhimento do FGTS”, sob pena de exercer a contratante o direito de retenção das importâncias ainda devidas,",
+   "trecho": "apresentar, quando concluídos os serviços, o “Certificado de Recolhimento do FGTS”, sob pena de exercer a contratante o direito de retenção das importâncias ainda devidas,",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "41522210000127-1-000019/2026|cndt|CE_005.2026_-_Estrada_Vicinal.pdf|68|de obras de característica unidimensional; XX Certidão Negativa de Débitos Trabalhistas CNDT; 11.3. Os documentos especificados nos incisos II, III, IV, V e VII",
+   "trecho": "de obras de característica unidimensional; XX Certidão Negativa de Débitos Trabalhistas CNDT; 11.3. Os documentos especificados nos incisos II, III, IV, V e VII",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "82940776000156-1-000516/2026|cndt|EDITAL202610.pdf|26|de inidoneidade, de impedimento e de débitos trabalhistas e para serem juntadas ao respectivo processo (Art. 91, 4º da Lei nº 14.133/2021).",
+   "trecho": "de inidoneidade, de impedimento e de débitos trabalhistas e para serem juntadas ao respectivo processo (Art. 91, 4º da Lei nº 14.133/2021).",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "01612441000107-1-000119/2026|fgts|Edital Pregão 047/2026|22|deverá possuir a documentação obrigatória atualizada (Certidão Negativa Federal, Certidão Negativa Estadual, Certidão Negativa do FGTS, Certidão negativa de débitos trabalhistas (CNDT) emitida pelo TST, Certidão Negativa Municipal, e estar",
+   "trecho": "deverá possuir a documentação obrigatória atualizada (Certidão Negativa Federal, Certidão Negativa Estadual, Certidão Negativa do FGTS, Certidão negativa de débitos trabalhistas (CNDT) emitida pelo TST, Certidão Negativa",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "45764732000196-1-000018/2026|conselho|EDITAL - CONCORRENCIA 005-2026|51|Registro ou inscrição na entidade profissional competente da Empresa e de seus Responsáveis Técnicos. 9.5.1.4.2. A",
+   "trecho": "Registro ou inscrição na entidade profissional competente da Empresa e de seus Responsáveis Técnicos. 9.5.1.4.2. A",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "88243688000181-1-000069/2026|estadual|Minuta-de-Contrato-SEI-4205793|12|e) prova de regularidade para com a Fazenda Estadual de sua sede relativamente ao Imposto Sobre Circulação de Mercadorias e Serviços (ICMS); Parágrafo",
+   "trecho": "e) prova de regularidade para com a Fazenda Estadual de sua sede relativamente ao Imposto Sobre Circulação de Mercadorias e Serviços (ICMS); Parágrafo",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "45755238000165-1-000079/2026|fgts|Edital_ConcorrenciaEletronica006.2026_ReformaGalpa.pdf|25|os documentos de cobrança, prova de regularidade relativa ao FGTS (CRF), bem como as Certidões Negativas ou Positivas com Efeitos de Negativa referentes aos",
+   "trecho": "os documentos de cobrança, prova de regularidade relativa ao FGTS (CRF), bem como as Certidões Negativas ou Positivas com Efeitos de Negativa referentes aos",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "88577416000118-1-000147/2026|conselho|EDITAL-COMPLETO|32|6.1.9.1. Registro ou inscrição na entidade profissional competente com o visto regional, quando assim exigir a entidade, caso a licitante tenha",
+   "trecho": "6.1.9.1. Registro ou inscrição na entidade profissional competente com o visto regional, quando assim exigir a entidade, caso a licitante tenha",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "87613170000120-1-000066/2026|sanitaria|2143_PREGAO ELETRONICO 026-2026 - EDITALCESTAS BASICAS.pdf|8|5.3 QUALIFICAÇÃO TÉCNICA a) Alvará Sanitário Vigente. 5.4 HABILITAÇÃO ECONÔMICO-FINANCEIRA a) Certidão negativa de falência expedida pelo distribuidor",
+   "trecho": "5.3 QUALIFICAÇÃO TÉCNICA a) Alvará Sanitário Vigente. 5.4 HABILITAÇÃO ECONÔMICO-FINANCEIRA a) Certidão negativa de falência expedida pelo distribuidor",
+   "fase": "habilitacao",
+   "antes": "habilitacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "41522210000127-1-000019/2026|estadual|CE_005.2026_-_Estrada_Vicinal.pdf|67|Procuradoria- Geral da Fazenda Nacional; X Certidão Negativa de Débitos relativos a tributos estaduais e à Dívida Ativa do Estado; XI Certidão Negativa de Débitos junto ao governo",
+   "trecho": "Procuradoria- Geral da Fazenda Nacional; X Certidão Negativa de Débitos relativos a tributos estaduais e à Dívida Ativa do Estado; XI Certidão Negativa de Débitos junto ao governo",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "87613170000120-1-000066/2026|sanitaria|2143_PREGAO ELETRONICO 026-2026 - ETP - CESTAS BASICAS.pdf|2|vigente; A empresa contratada deverá apresentar Alvará Sanitário válido, expedido pelo órgão competente de vigilância sanitária, compatível com o objeto da contratação,",
+   "trecho": "vigente; A empresa contratada deverá apresentar Alvará Sanitário válido, expedido pelo órgão competente de vigilância sanitária, compatível com o objeto da contratação,",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "chave": "88227764000165-1-000870/2026|conselho|Concorrencia 17  Edital  Assinado|3|direta de profissional legalmente habilitado, com registro no CREA/RS ou no CAU/RS, cabendo à empresa contratada: Emitir Anotação de Responsabilidade Técnica",
+   "trecho": "direta de profissional legalmente habilitado, com registro no CREA/RS ou no CAU/RS, cabendo à empresa contratada: Emitir Anotação de Responsabilidade Técnica",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "95589255000148-1-000075/2026|cndt|edital_73_2026_549_documento.pdf|84|medição. e. Prova de inexistência de débitos inadimplidos perante a Justiça do Trabalho Certidão Negativa de Débitos Trabalhistas CNDT e demais certidões; d)",
+   "trecho": "medição. e. Prova de inexistência de débitos inadimplidos perante a Justiça do Trabalho Certidão Negativa de Débitos Trabalhistas CNDT e demais certidões; d)",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "76175884000187-1-000346/2026|conselho|CO_035_edital (1).pdf|55|início do contrato, efetuará o seu registro no referido Conselho; 10) Que para fins do disposto no inciso IV do art. 63 da Lei",
+   "trecho": "início do contrato, efetuará o seu registro no referido Conselho; 10) Que para fins do disposto no inciso IV do art. 63 da Lei",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "46634291000170-1-001042/2026|cndt|17b25c135ae9428f89cb10682ad4b159CE 26.2026 CONSTRUCAO PISTA DE SKATE.pdf|25|de inidoneidade, de impedimento e de débitos trabalhistas e juntá-las ao respectivo processo. 18. HIPÓTESES DE REABERTURA DA SESSÃO PÚBLICA 18.1.",
+   "trecho": "de inidoneidade, de impedimento e de débitos trabalhistas e juntá-las ao respectivo processo. 18. HIPÓTESES DE REABERTURA DA SESSÃO PÚBLICA 18.1.",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "76175884000187-1-000345/2026|conselho|CO_037_2026_SAM_242_EDITAL_MINUTA_CONTRATO.pdf|55|início do contrato, efetuará o seu registro no referido Conselho; 10) Que para fins do disposto no inciso IV do art. 63 da Lei",
+   "trecho": "início do contrato, efetuará o seu registro no referido Conselho; 10) Que para fins do disposto no inciso IV do art. 63 da Lei",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "41522210000127-1-000019/2026|fgts|CE_005.2026_-_Estrada_Vicinal.pdf|67|contratada, na forma da lei; XII Certificado de Regularidade do FGTS CRF; XIII cópia do seguro-garantia, quando couber;",
+   "trecho": "contratada, na forma da lei; XII Certificado de Regularidade do FGTS CRF; XIII cópia do seguro-garantia, quando couber;",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "76175884000187-1-000345/2026|atestado|CO_037_2026_SAM_242_EDITAL_MINUTA_CONTRATO.pdf|13|antes da assinatura do contrato. b) Comprovação de possuir em nome da empresa, atestado fornecido por pessoa jurídica de direito público ou privado, de responsabilidade técnica com comprovação",
+   "trecho": "antes da assinatura do contrato. b) Comprovação de possuir em nome da empresa, atestado fornecido por pessoa jurídica de direito público ou privado, de responsabilidade técnica com comprovação",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "chave": "05097946000131-1-000007/2026|federal|edital_unificado_com_T.R.pdf|15|formalização do Contrato as certidões de regularidade de débito da Adjudicatária perante a Justiça do Trabalho, a Fazenda Federal, Estadual e Municipal, e o Fundo de Garantia por Tempo de Serviço (FGTS), estiverem",
+   "trecho": "formalização do Contrato as certidões de regularidade de débito da Adjudicatária perante a Justiça do Trabalho, a Fazenda Federal, Estadual e Municipal, e o Fundo de Garantia por Tempo de Serviço (FGTS), estiverem",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "83102491000109-1-000306/2026|conselho|Anexo III  Termo de Referencia|3|empresa contratada deverá apresentar: Prova de registro da empresa no Conselho Regional de Engenharia e Agronomia CREA e/ou Conselho de Arquitetura e Urbanismo CAU.",
+   "trecho": "empresa contratada deverá apresentar: Prova de registro da empresa no Conselho Regional de Engenharia e Agronomia CREA e/ou Conselho de Arquitetura e Urbanismo CAU.",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "76175884000187-1-000367/2026|atestado|CO_041_2026_SAM_245_EDITAL_MINUTA_CONTRATO.pdf|13|b) Comprovação de possuir em nome da empresa, atestado fornecido por pessoa jurídica de direito público ou privado, de responsabilidade técnica com comprovação",
+   "trecho": "b) Comprovação de possuir em nome da empresa, atestado fornecido por pessoa jurídica de direito público ou privado, de responsabilidade técnica com comprovação",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "chave": "88243688000181-1-000065/2026|federal|Minuta-de-Contrato---SEI-4196713|8|documentos da CONTRATADA: a) prova de regularidade para com a Fazenda Nacional e a Seguridade Social (Certidão Conjunta de Débitos Relativos a Tributos Federais e à",
+   "trecho": "documentos da CONTRATADA: a) prova de regularidade para com a Fazenda Nacional e a Seguridade Social (Certidão Conjunta de Débitos Relativos a Tributos Federais e à",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "06977747000180-1-000103/2026|cndt|Edital - PE.EPE.90.010-2026 (PE 109-2026).zip|24|PASEP-Importação e COFINS-Importação). iii. Certidão Negativa de Débitos Trabalhistas (CNDT). c) estiver em estado falimentar, recuperação judicial ou extrajudicial, insolvência notória ou situação",
+   "trecho": "PASEP-Importação e COFINS-Importação). iii. Certidão Negativa de Débitos Trabalhistas (CNDT). c) estiver em estado falimentar, recuperação judicial ou extrajudicial, insolvência notória ou situação",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "18192898000102-1-000169/2026|fgts|EDITAL__CONCORR_NCIA_ELETR_NICA__-_Asfalto_Ruas_Diversas.pdf|92|apresentar, quando concluídos os serviços, o “Certificado de Recolhimento do FGTS seu e das subcontratadas, sob pena de exercer a contratante o direito de retenção",
+   "trecho": "apresentar, quando concluídos os serviços, o “Certificado de Recolhimento do FGTS seu e das subcontratadas, sob pena de exercer a contratante o direito de retenção",
+   "fase": "contratacao",
+   "antes": null,
+   "depois": "contratacao"
+  },
+  {
+   "chave": "88243688000181-1-000065/2026|conselho|Termo-de-Referencia--SEI-4186551|4|sejam atendidos todos os requisitos de registro no CREA e de responsabilidade técnica previstos na legislação aplicável. As equipes poderão ser remanejadas entre",
+   "trecho": "sejam atendidos todos os requisitos de registro no CREA e de responsabilidade técnica previstos na legislação aplicável. As equipes poderão ser remanejadas entre",
+   "fase": "outro",
+   "antes": null,
+   "depois": "contratacao"
+  },
+  {
+   "chave": "34841267000123-1-000139/2026|cndt|194181_editais_1784285883.zip|49|autenticidade, que comprove a inexistência de débitos inadimplidos perante a Justiça do Trabalho através da Certidão Negativa de Débitos Trabalhistas CNDT, vigente, fornecida",
+   "trecho": "autenticidade, que comprove a inexistência de débitos inadimplidos perante a Justiça do Trabalho através da Certidão Negativa de Débitos Trabalhistas CNDT, vigente, fornecida",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "27174085000180-1-000103/2026|atestado|Edital_-_Banheiros_do_Balne_rio.pdf|50|disponibilizará todas as informações necessárias à comprovação da legitimidade dos atestados, apresentando, quando solicitado pela Administração, cópia do contrato que deu suporte à contratação, endereço",
+   "trecho": "disponibilizará todas as informações necessárias à comprovação da legitimidade dos atestados, apresentando, quando solicitado pela Administração, cópia do contrato que deu suporte à contratação, endereço",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "chave": "27174085000180-1-000103/2026|fgts|Edital_-_Banheiros_do_Balne_rio.pdf|49|Justiça do Trabalho; 11.3.6. Certidão de Regularidade perante o FGTS Regime de Execução 11.4. O regime de execução do contrato será indireto e",
+   "trecho": "Justiça do Trabalho; 11.3.6. Certidão de Regularidade perante o FGTS Regime de Execução 11.4. O regime de execução do contrato será indireto e",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "88243688000181-1-000069/2026|federal|Minuta-de-Contrato-SEI-4205793|11|documentos da CONTRATADA: a) prova de regularidade para com a Fazenda Nacional e a Seguridade Social (Certidão Conjunta de Débitos Relativos a Tributos Federais e à",
+   "trecho": "documentos da CONTRATADA: a) prova de regularidade para com a Fazenda Nacional e a Seguridade Social (Certidão Conjunta de Débitos Relativos a Tributos Federais e à",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "00530352000159-1-000213/2026|fgts|PE 161_26 - 1251119_25 - RP Fornecimento de cadeiras giratorias.pdf|48|por meio das seguintes certidões: a) Certificado de Regularidade do Fundo de Garantia do Tempo de Serviço (CRF);",
+   "trecho": "por meio das seguintes certidões: a) Certificado de Regularidade do Fundo de Garantia do Tempo de Serviço (CRF);",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "17220203000196-1-000137/2026|sanitaria|ETP153015_000040_2026_5.pdf|2|aplicável: a. Alvará de funcionamento; b. Licença da vigilância sanitária; c. Certificação do Corpo de Bombeiros; 4.5. Condições Comerciais 4.5.1 Definição",
+   "trecho": "aplicável: a. Alvará de funcionamento; b. Licença da vigilância sanitária; c. Certificação do Corpo de Bombeiros; 4.5. Condições Comerciais 4.5.1 Definição",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "chave": "00530352000159-1-000213/2026|federal|PE 161_26 - 1251119_25 - RP Fornecimento de cadeiras giratorias.pdf|49|b) Certidão de Débitos Relativos a Créditos Tributários Federais e à Dívida Ativa da União; c) Certidão Negativa de Débitos Trabalhistas (CNDT). 7.4.1. As certidões acima mencionadas",
+   "trecho": "b) Certidão de Débitos Relativos a Créditos Tributários Federais e à Dívida Ativa da União; c) Certidão Negativa de Débitos Trabalhistas (CNDT). 7.4.1. As certidões acima mencionadas",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "10145225000190-1-000004/2026|fgts|192834_editais_1783512102.zip|56|pagamento acompanhadas do protocolo (PCND); b) Certificado de Regularidade de Situação/CRS, junto ao FGTS; c) Habite-se, caso seja definido como tarefa da CONTRATADA; d) AS BUILT aprovado",
+   "trecho": "pagamento acompanhadas do protocolo (PCND); b) Certificado de Regularidade de Situação/CRS, junto ao FGTS; c) Habite-se, caso seja definido como tarefa da CONTRATADA; d) AS BUILT aprovado",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "88243688000181-1-000069/2026|cndt|Minuta-de-Contrato-SEI-4205793|8|Tribunal Superior do Trabalho quanto a débitos trabalhistas. d) Acompanhar e fiscalizar os serviços através dos servidores designados para gestão e fiscalização",
+   "trecho": "Tribunal Superior do Trabalho quanto a débitos trabalhistas. d) Acompanhar e fiscalizar os serviços através dos servidores designados para gestão e fiscalização",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "67360438000151-1-000025/2026|conselho|Edital_Concorrncia_Eletrnica_011__2026_Amplicao_Escola_Padre_Caetano|17|da assinatura do contrato, registro ou inscrição no Conselho de Arquitetura e Urbanismo (CAU) ou Conselho Regional de Engenharia e Agronomia (CREA), atualizado,",
+   "trecho": "da assinatura do contrato, registro ou inscrição no Conselho de Arquitetura e Urbanismo (CAU) ou Conselho Regional de Engenharia e Agronomia (CREA), atualizado,",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "05097946000131-1-000007/2026|estadual|edital_unificado_com_T.R.pdf|15|formalização do Contrato as certidões de regularidade de débito da Adjudicatária perante a Justiça do Trabalho, a Fazenda Federal, Estadual e Municipal, e o Fundo de Garantia por Tempo de Serviço (FGTS), estiverem com",
+   "trecho": "formalização do Contrato as certidões de regularidade de débito da Adjudicatária perante a Justiça do Trabalho, a Fazenda Federal, Estadual e Municipal, e o Fundo de Garantia por Tempo de Serviço (FGTS), estiverem com",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "00530352000159-1-000213/2026|cndt|PE 161_26 - 1251119_25 - RP Fornecimento de cadeiras giratorias.pdf|49|à Dívida Ativa da União; c) Certidão Negativa de Débitos Trabalhistas (CNDT). 7.4.1. As certidões acima mencionadas poderão ser substituídas por consulta no",
+   "trecho": "à Dívida Ativa da União; c) Certidão Negativa de Débitos Trabalhistas (CNDT). 7.4.1. As certidões acima mencionadas poderão ser substituídas por consulta no",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "76175884000187-1-000367/2026|atestado|CO_041_2026_SAM_245_EDITAL_MINUTA_CONTRATO.pdf|13|esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "trecho": "esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "fase": "habilitacao",
+   "antes": "habilitacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "76208495000100-1-000076/2026|atestado|EDITAL PREGAO REFORMA GINASIO DE ESPORTES - SAM 56.pdf|12|b) Comprovação de possuir em nome da empresa, atestado fornecido por pessoa jurídica de direito público ou privado, de responsabilidade técnica com comprovação",
+   "trecho": "b) Comprovação de possuir em nome da empresa, atestado fornecido por pessoa jurídica de direito público ou privado, de responsabilidade técnica com comprovação",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "chave": "34841267000123-1-000139/2026|cndt|194181_editais_1784285883.zip|50|autenticidade, que comprove a inexistência de débitos inadimplidos perante a Justiça do Trabalho através da Certidão Negativa de Débitos Trabalhistas CNDT, vigente, fornecida",
+   "trecho": "autenticidade, que comprove a inexistência de débitos inadimplidos perante a Justiça do Trabalho através da Certidão Negativa de Débitos Trabalhistas CNDT, vigente, fornecida",
+   "fase": "pagamento",
+   "antes": "pagamento",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "76175884000187-1-000345/2026|atestado|CO_037_2026_SAM_242_EDITAL_MINUTA_CONTRATO.pdf|13|esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "trecho": "esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "fase": "habilitacao",
+   "antes": "habilitacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "26461699000180-1-000178/2026|cndt|EDITAL CONAB-PI 135345 N06-2026.pdf|11|Empresas Inidôneas e Suspensas CEIS, a CNDT, ao Cadastro Nacional de Condenações Cíveis por Atos de Improbidade Administrativa e à Lista",
+   "trecho": "Empresas Inidôneas e Suspensas CEIS, a CNDT, ao Cadastro Nacional de Condenações Cíveis por Atos de Improbidade Administrativa e à Lista",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "82777301000190-1-000173/2026|conselho|TERMO DE REFERENCIA.pdf|12|Lopes Carsten, Arquiteto e Urbanista, com registro no CAU 93808-4, matrícula nº 1823801. GESTOR DO CONTRATO 6.19 Cabe ao gestor do",
+   "trecho": "Lopes Carsten, Arquiteto e Urbanista, com registro no CAU 93808-4, matrícula nº 1823801. GESTOR DO CONTRATO 6.19 Cabe ao gestor do",
+   "fase": "outro",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "52356268000245-1-000032/2026|sanitaria|EDITAL_-_leites_e_derivados_-_RETIFICADO.docx|86|dela decorrentes, o alvará ou a licença sanitária e os demais registros, autorizações e documentos exigidos para o exercício de suas atividades",
+   "trecho": "dela decorrentes, o alvará ou a licença sanitária e os demais registros, autorizações e documentos exigidos para o exercício de suas atividades",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "41522210000127-1-000019/2026|conselho|CE_005.2026_-_Estrada_Vicinal.pdf|47|manter responsável técnico legalmente habilitado, com registro no CREA, acompanhando permanentemente a obra e emitindo as Anotações de Responsabilidade Técnica (ART) pertinentes. A",
+   "trecho": "manter responsável técnico legalmente habilitado, com registro no CREA, acompanhando permanentemente a obra e emitindo as Anotações de Responsabilidade Técnica (ART) pertinentes. A",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "27174085000180-1-000103/2026|conselho|Edital_-_Banheiros_do_Balne_rio.pdf|49|é necessário que a Contratada tenha registro no CREA/ES. 11.11.Sociedades empresárias estrangeiras atenderão à exigência por meio da apresentação, no",
+   "trecho": "é necessário que a Contratada tenha registro no CREA/ES. 11.11.Sociedades empresárias estrangeiras atenderão à exigência por meio da apresentação, no",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "06977747000180-1-000103/2026|federal|Edital - PE.EPE.90.010-2026 (PE 109-2026).zip|24|em relação aos seguintes documentos: i. Certificado de Regularidade do FGTS; ii. Certidão Negativa ou Positiva com efeitos de Negativa, de Débitos relativos a Créditos Tributários Federais e à Dívida Ativa da União para fins de comprovação de regularidade com a Seguridade Social. o Quando a Certidão",
+   "trecho": "em relação aos seguintes documentos: i. Certificado de Regularidade do FGTS; ii. Certidão Negativa ou Positiva com efeitos de Negativa, de Débitos relativos a Créditos Tributários Federais e à Dívida Ativa da União para ",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "15126437000305-1-002472/2026|falencia|SEI_23529.018164_2025_04.pdf|14|social; 8.3.1.2. b) certidão negativa de feitos sobre falência expedida pelo distribuidor da sede do licitante, cuja validade será de 180 dias da",
+   "trecho": "social; 8.3.1.2. b) certidão negativa de feitos sobre falência expedida pelo distribuidor da sede do licitante, cuja validade será de 180 dias da",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "41522210000127-1-000019/2026|federal|CE_005.2026_-_Estrada_Vicinal.pdf|67|responsável pela fiscalização; IX Prova de regularidade fiscal perante a Fazenda Nacional, mediante apresentação de certidão expedida conjuntamente pela Secretaria da Receita Federal do Brasil (RFB)",
+   "trecho": "responsável pela fiscalização; IX Prova de regularidade fiscal perante a Fazenda Nacional, mediante apresentação de certidão expedida conjuntamente pela Secretaria da Receita Federal do Brasil (RFB)",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "03567930000110-1-000016/2026|cndt|EDITAL-CONCORRENCIA-N--06-2026.pdf|43|comprovação pela CONTRATADA, da inexistência de débitos trabalhistas em relação aos empregados que atuaram na execução doobjeto contratado. 11.11 Caso ocorra",
+   "trecho": "comprovação pela CONTRATADA, da inexistência de débitos trabalhistas em relação aos empregados que atuaram na execução doobjeto contratado. 11.11 Caso ocorra",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "13100995000104-1-000123/2025|atestado|TERMO_DE_REFERENCIA___ESCOLAS,_CRECHES_E_QUADRAS.pdf|18|sua região, CREA ou CAU, com apresentação de Atestados de Capacidade Técnica devidamente registrados no órgão de controle referente ao serviço. 8.42. O(s)",
+   "trecho": "sua região, CREA ou CAU, com apresentação de Atestados de Capacidade Técnica devidamente registrados no órgão de controle referente ao serviço. 8.42. O(s)",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "27174085000180-1-000103/2026|cndt|Edital_-_Banheiros_do_Balne_rio.pdf|49|11.3.5. Certidão Negativa de Débitos perante a Justiça do Trabalho; 11.3.6. Certidão de Regularidade perante o FGTS Regime",
+   "trecho": "11.3.5. Certidão Negativa de Débitos perante a Justiça do Trabalho; 11.3.6. Certidão de Regularidade perante o FGTS Regime",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "01612441000107-1-000119/2026|cndt|Edital Pregão 047/2026|22|(Certidão Negativa Federal, Certidão Negativa Estadual, Certidão Negativa do FGTS, Certidão negativa de débitos trabalhistas (CNDT) emitida pelo TST, Certidão Negativa Municipal, e estar quite em todas as certidões",
+   "trecho": "(Certidão Negativa Federal, Certidão Negativa Estadual, Certidão Negativa do FGTS, Certidão negativa de débitos trabalhistas (CNDT) emitida pelo TST, Certidão Negativa Municipal, e estar quite em todas as certidões",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "conferir"
+  },
+  {
+   "chave": "76208495000100-1-000076/2026|atestado|EDITAL PREGAO REFORMA GINASIO DE ESPORTES - SAM 56.pdf|12|esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "trecho": "esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "fase": "habilitacao",
+   "antes": "habilitacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "80257355000108-1-000384/2026|atestado|[26]-3229560_Anexo_ETP___Corrigido.pdf|6|CAT Certidão de Acervo Técnico, com Atestado fornecido por pessoa jurídica de direito público ou privado, de execução de obra com comprovação",
+   "trecho": "CAT Certidão de Acervo Técnico, com Atestado fornecido por pessoa jurídica de direito público ou privado, de execução de obra com comprovação",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "03567930000110-1-000016/2026|cndt|EDITAL-CONCORRENCIA-N--06-2026.pdf|47|de inidoneidade, de impedimento e de débitos trabalhistas e juntá-las ao respectivo processo. CLÁUSULA DÉCIMA SÉTIMA MATRIZ DE RISCOS 17.1",
+   "trecho": "de inidoneidade, de impedimento e de débitos trabalhistas e juntá-las ao respectivo processo. CLÁUSULA DÉCIMA SÉTIMA MATRIZ DE RISCOS 17.1",
+   "fase": "contratacao",
+   "antes": null,
+   "depois": "contratacao"
+  },
+  {
+   "chave": "76208495000100-1-000076/2026|conselho|EDITAL PREGAO REFORMA GINASIO DE ESPORTES - SAM 56.pdf|51|início do contrato, efetuará o seu registro no referido Conselho; 10) Que para fins do disposto no inciso IV do art. 63 da Lei",
+   "trecho": "início do contrato, efetuará o seu registro no referido Conselho; 10) Que para fins do disposto no inciso IV do art. 63 da Lei",
+   "fase": "contratacao",
+   "antes": "contratacao",
+   "depois": "contratacao"
+  },
+  {
+   "chave": "95589255000148-1-000075/2026|atestado|edital_73_2026_549_documento.pdf|12|esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "trecho": "esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "fase": "habilitacao",
+   "antes": "habilitacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "76175884000187-1-000346/2026|atestado|CO_035_edital (1).pdf|13|esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "trecho": "esse fim, a simples apresentação de atestados emitidos por terceiros vinculados a Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica",
+   "fase": "habilitacao",
+   "antes": "habilitacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "76175884000187-1-000346/2026|atestado|CO_035_edital (1).pdf|13|antes da assinatura do contrato. b) Comprovação de possuir em nome da empresa, atestado fornecido por pessoa jurídica de direito público ou privado, de responsabilidade técnica com comprovação",
+   "trecho": "antes da assinatura do contrato. b) Comprovação de possuir em nome da empresa, atestado fornecido por pessoa jurídica de direito público ou privado, de responsabilidade técnica com comprovação",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": "habilitacao"
+  },
+  {
+   "chave": "88243688000181-1-000069/2026|municipal|Minuta-de-Contrato-SEI-4205793|11|d) prova de regularidade para com a Fazenda Municipal (Certidão Negativa de ISSQN na hipótese do município de Porto Alegre http://siat.procempa.com.br/siat/ArrSolicitarCertidaoGeralDebTributarios_Internet.do);",
+   "trecho": "d) prova de regularidade para com a Fazenda Municipal (Certidão Negativa de ISSQN na hipótese do município de Porto Alegre http://siat.procempa.com.br/siat/ArrSolicitarCertidaoGeralDebTributarios_Internet.do);",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": "pagamento"
+  },
+  {
+   "chave": "03567930000110-1-000016/2026|atestado|EDITAL-CONCORRENCIA-N--06-2026.pdf|14|MODELO) 8.5.4.5 Os atestado(s) ou certidão (ões), deverão estar registradps no CREA ou CAU, fornecidos por pessoas jurídicas de direito público ou privado, com identificação do signatário e assinatura",
+   "trecho": "MODELO) 8.5.4.5 Os atestado(s) ou certidão (ões), deverão estar registradps no CREA ou CAU, fornecidos por pessoas jurídicas de direito público ou privado, com identificação do signatário e assinatura",
+   "fase": "habilitacao",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "45755238000165-1-000079/2026|federal|Edital_ConcorrenciaEletronica006.2026_ReformaGalpa.pdf|25|ao FGTS (CRF), bem como as Certidões Negativas ou Positivas com Efeitos de Negativa referentes aos tributos federais, estaduais e municipais, inclusive débitos trabalhistas, na forma da legislação vigente. 13.3. Nenhum",
+   "trecho": "ao FGTS (CRF), bem como as Certidões Negativas ou Positivas com Efeitos de Negativa referentes aos tributos federais, estaduais e municipais, inclusive débitos trabalhistas, na forma da legislação vigente. 13.3. Nenhum",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  },
+  {
+   "chave": "88243688000181-1-000069/2026|fgts|Minuta-de-Contrato-SEI-4205793|11|Trabalhistas –http://www.tst.jus.br/certidao); c) prova de regularidade para com o Fundo de Garantia por Tempo de Serviço (Certificado de Regularidade do FGTS CRF https://webp.caixa.gov.br/cidadao/Crf/FgeCfSCriteriosPesquisa.asp);",
+   "trecho": "Trabalhistas –http://www.tst.jus.br/certidao); c) prova de regularidade para com o Fundo de Garantia por Tempo de Serviço (Certificado de Regularidade do FGTS CRF https://webp.caixa.gov.br/cidadao/Crf/FgeCfSCriteriosPesq",
+   "fase": "pagamento",
+   "antes": "contratacao",
+   "depois": null,
+   "coberto": true
+  }
+ ]
+}

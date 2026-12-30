@@ -27,6 +27,21 @@ describe("score", () => {
       [{ servicos: ["Vigilância"] }, "Aquisição de mobiliário para a vigilância sanitária"], [{ servicos: ["Limpeza e conservação"] }, "Aquisição de material de limpeza"], [frota, "Locação de veículos sem motorista"], [frota, "Locação de aparelhos de ventilação mecânica"],
     ] as const) expect([objeto, nota(p, objeto) < 60]).toEqual([objeto, true]);
   });
+  it("não confunde o lugar, a obra ou o departamento com o serviço", () => {
+    const nota = (p: Record<string, unknown>, objeto: string) => calcularScore(perfilSchema.parse({ atendeBrasil: true, ...p }), op({ objeto }), hoje).score >= 60;
+    const log = { servicos: ["Transporte de cargas", "Transporte rodoviário", "Armazenagem", "Movimentação de mercadorias"] }, lim = { servicos: ["Limpeza e conservação", "Portaria", "Recepção", "Jardinagem"] }, ti = { servicos: ["Desenvolvimento de software", "Suporte técnico de informática"], produtos: ["Computadores"] };
+    for (const [p, objeto, esperado] of [
+      [log, "Reforma estrutural do almoxarifado central", false], [log, "Departamento de almoxarifado e patrimônio fornecedor: Fulano Ltda", false], [log, "Equipamentos para movimentação de materiais", false],
+      [log, "Transporte rodoviário, hospedagem e alimentação para viagem de 45 idosos", false], [log, "Transporte de materiais radioativos", false],
+      [log, "Serviços de operação de almoxarifado e movimentação de cargas, com sistema informatizado", true], [log, "Locação de caminhões para transporte de cargas com motorista", true],
+      [lim, "Reforma da recepção e dos acessos do hotel de trânsito", false], [lim, "Recepção e destinação final de resíduos sólidos", false], [lim, "Medicamentos constantes na portaria 1.555/13", false], [lim, "Limpeza e higienização completa do veículo oficial", false],
+      [lim, "Serviços de recepção para a sede regional", true], [lim, "Serviços de limpeza, conservação e higienização, com fornecimento de mão de obra", true],
+      [ti, "Aquisição de material de processamento de dados", true], [ti, "Aquisição de insumos de TIC", true], [ti, "Aquisição de discos rígidos para a infraestrutura de backup", true], [ti, "Aquisição de materiais permanentes de tecnologia da informação", true],
+      [ti, "Manutenção preventiva e corretiva de nobreaks", false], [ti, "Aquisição de material de expediente, limpeza e não TIC", false],
+    ] as const) expect([objeto, nota(p, objeto)]).toEqual([objeto, esperado]);
+    expect(nota({ servicos: ["Transporte de cargas fracionadas"] }, "Transporte de mobiliário entre unidades")).toBe(true);
+    expect(nota({ servicos: ["Armazenagem"], palavrasChave: ["almoxarifado"] }, "Reforma do almoxarifado central")).toBe(true); // palavra-chave é escolha explícita
+  });
   it("sugere termos do mesmo ramo sem repetir o que a empresa já escreveu", () => {
     const l = sugestoes(["Limpeza predial", "portaria"]), t = l.map((x) => x.termo);
     expect(new Set(l.map((x) => x.ramo))).toEqual(new Set(["Limpeza e apoio"]));

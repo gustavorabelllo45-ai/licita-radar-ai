@@ -29,10 +29,20 @@ function contexto(texto: string, normal: string, indice: number, tamanho: number
 
 /** Indícios bem ao lado da exigência: valem mais que o título da seção. */
 const AO_LADO: [Fase, RegExp][] = [
-  ["pagamento", /(fins|efeitos?|condicao|condicionad\w+|liberacao|realizacao|antes|por ocasiao|requisitos?|documentos?) (\w+ ){0,3}(de|do|para|ao|a) (o |cada )?pagamento|(junto|acompanhad\w+|apresentacao|emissao|emitir|apresentar|entregar) (\w+ ){0,6}(nota fiscal|notas fiscais|fatura)|nota fiscal (\w+ ){0,8}acompanhad\w+|setor responsavel pela fiscalizacao|pagamento (\w+ ){0,12}(mediante|condicionad\w+|cumpridos)|mensalmente|a cada medicao|liquidacao da despesa/],
-  ["contratacao", /assinatura d\w+ (termo de )?(contrato|ata)|assinar o (termo de )?contrato|celebracao do contrato|formaliza\w+ d\w+ contrat\w+|(retirada|emissao|recebimento) da nota de empenho|antes da (contratacao|assinatura|emissao)|manter (\w+ ){0,8}(durante|condicoes)|manutencao (\w+ ){0,3}(condicoes|regularidade)|durante (toda )?a (execucao|vigencia)|na vigencia d\w+ contrat|prorrogacao do contrato|fiscalizacao do cumprimento das obrigacoes|inicio da execucao|ordem de (inicio|servico)|(obrigacoes|deveres) d\w+ contratad\w+|\bcontratad[ao] (devera|deve|fica|se obriga)|sera consultad\w+|sera verificad\w+ .{0,60}(cadin|ceis)|para contratar/],
+  ["pagamento", /(fins|efeitos?|condicao|condicionad\w+|liberacao|realizacao|antes|por ocasiao|requisitos?|documentos?) (\w+ ){0,3}(d[eo]s?|para|ao|a) (o |cada |demais )?pagamentos?|pedidos? de pagamento|valor a ser pago|(fatura|nota fiscal|pagamento) (\w+ ){0,22}(sicaf|deve(ra)? ser consultada)|(junto|acompanhad\w+|apresentacao|emissao|emitir|apresentar|entregar) (\w+ ){0,6}(nota fiscal|notas fiscais|fatura)|nota fiscal (\w+ ){0,8}acompanhad\w+|setor responsavel pela (fi)? ?s ?calizacao|pagamentos? (\w+ ){0,12}(mediante|condicionad\w+|cumpridos)|mensalmente|fiscalizacao mensal|a cada medicao|liquidacao da despesa/],
+  ["contratacao", /assinatura d\w+ (termo de )?(contrato|ata)|(assinar|subscrever|firmar) o (termo de )?contrato|convocad\w+ (\w+ ){0,4}contrato|(ato|momento|ocasiao) da assinatura|assinatura do termo contratual|celebracao do contrato|formaliza\w+ d\w+ contrat\w+|(retirada|emissao|recebimento) da nota de empenho|antes da (contratacao|assinatura|emissao)|manter (\w+ ){0,8}(durante|condicoes)|manutencao (\w+ ){0,3}(condicoes|regularidade)|durante (toda )?a (execucao|vigencia)|na vigencia d\w+ contrat|prorrogacao do contrato|fiscalizacao do cumprimento das obrigacoes|inicio da execucao|ordem de (inicio|servico)|(obrigacoes|deveres) d\w+ contratad\w+|sera consultad\w+|sera verificad\w+ .{0,60}(cadin|ceis)|para contratar/],
+  ["habilitacao", /\b(licitantes?|proponentes?) (devera\w*|apresent\w+)|(documentacao|qualificacao|capacitacao|capacidade) tecnic\w+|analise economico financeira|abertura d\w+ (certame|licitacao|sessao)/],
   ["proposta", /(envelope|volume|conteudo|avaliacao|pontuacao|julgamento) (\w+ ){0,3}proposta tecnica|pontua\w+ .{0,60}atestado|junt\w+ (com|a) (a )?proposta/],
 ];
+/** "A contratada deverá": aparece em toda parte, só decide quando não há outro indício por perto nem título. */
+const FRACO = /\bcontratad[ao] (devera|deve|fica|se obriga)/;
+/** "…deverá apresentar os seguintes documentos:" governa a lista inteira, mesmo com o item longe da frase. */
+const ABRE_LISTA = /(serao exigid\w+|seguintes documentos|documentos abaixo|documentacao abaixo|(apresentar|apresentacao) (\w+ ){0,6}(seguintes?|abaixo))|\b(devera|deverao|se obriga a) apresentar(?= \d)/g;
+const LISTA = 2500;
+/** Atestado de capacidade e balanço provam a capacidade de quem disputa: fora daí, só com indício ao lado. */
+const DE_QUEM_DISPUTA = new Set(["atestado", "balanco"]);
+/** Usa o nome do documento para outra coisa: papel que o órgão emite, vistoria, documento de subcontratado, certificação de produto. */
+const NAO_PEDE = /\b(inmetro|underwriters) (\w+ ){0,12}$|desobriga (\w+ ){0,12}$|\bcujos? $|subcontratad\w+ (\w+ ){0,12}$|\bzelar (\w+ ){0,45}$|(certifica\w+ d\w+ produtos?|laboratorio (\w+ ){0,3}acreditado) (\w+ ){0,12}$|\blaudo (\w+ ){0,12}$/;
 /** Títulos e frases que abrem uma seção. O mais próximo antes da exigência define a fase. */
 const SECOES: [Fase, RegExp][] = [
   ["habilitacao", /habilitacao (juridica|fiscal|social|economic\w+|tecnica)|qualificacao (tecnic|economic)\w+|(documentos?|documentacao|exigencias|requisitos|criterios|condicoes|fase|fins|efeito) (\w+ ){0,2}(de|da|para|a) (a |sua )?habilitacao|\d (da )?habilitacao\b|regularidade fiscal (\w+ )?e trabalhista|prova de inscricao (no|na|estadual|municipal)|ato constitutivo|contrato social|registro comercial/],
@@ -46,8 +56,8 @@ const ANTES = 230, DEPOIS = 110, SECAO = 9000;
 /** Última ocorrência antes do fim do texto. */
 const ultima = (r: RegExp, t: string) => { let i = -1; for (const m of t.matchAll(new RegExp(r.source, "g"))) i = m.index; return i; };
 /** "Certidões que tenham sido exigidas para fins de habilitação" é remissão, não título. Troca por x para manter as posições. */
-const REMISSAO = /exigid\w+ (\w+ ){0,6}habilitacao( na (contratacao|licitacao))?/g;
-function faseDe(corrido: string, inicio: number, fim: number): { fase: Fase; certa: boolean } {
+const REMISSAO = /exigid\w+ (?!(\w+ ){0,4}(momento|fase))(\w+ ){0,6}habilitacao( na (contratacao|licitacao))?/g;
+function faseDe(id: string, corrido: string, inicio: number, fim: number): { fase: Fase; certa: boolean } {
   const antes = corrido.slice(Math.max(0, inicio - ANTES), inicio), depois = corrido.slice(fim, fim + DEPOIS);
   // um título de habilitação entre o indício e a exigência encerra o assunto anterior
   const titulo = ultima(SECOES[0]![1], antes);
@@ -55,9 +65,21 @@ function faseDe(corrido: string, inicio: number, fim: number): { fase: Fase; cer
   for (const [fase, r] of AO_LADO) { const i = ultima(r, antes + corrido.slice(inicio, fim)); if (i > titulo && i > (perto?.i ?? -1)) perto = { fase, i }; }
   if (perto) return { fase: perto.fase, certa: true };
   if (titulo < 0) for (const [fase, r] of AO_LADO) if (fase === "pagamento" && r.test(depois)) return { fase, certa: true };
+  if (titulo < 0) {
+    // item de lista: vale a frase que abriu a lista, se nenhum título de habilitação veio depois dela
+    const longe = corrido.slice(Math.max(0, inicio - LISTA), inicio), abertura = [...longe.matchAll(ABRE_LISTA)].at(-1);
+    if (abertura && ultima(SECOES[0]![1], longe.slice(abertura.index)) < 0) {
+      const frase = longe.slice(Math.max(0, abertura.index - 160), abertura.index + 110);
+      let dona: { fase: Fase; i: number } | null = null;
+      for (const [fase, r] of AO_LADO) { const i = ultima(r, frase); if (i > (dona?.i ?? -1)) dona = { fase, i }; }
+      if (dona) return { fase: dona.fase, certa: true };
+    }
+  }
+  if (DE_QUEM_DISPUTA.has(id)) return { fase: "habilitacao", certa: titulo >= 0 };
   const trecho = corrido.slice(Math.max(0, inicio - SECAO), inicio);
   let secao: { fase: Fase; i: number } | null = null;
   for (const [fase, r] of SECOES) { const i = ultima(r, trecho); if (i > (secao?.i ?? -1)) secao = { fase, i }; }
+  if (secao?.fase !== "habilitacao" && FRACO.test(antes)) return { fase: secao?.fase === "pagamento" ? "pagamento" : "contratacao", certa: true };
   return { fase: secao?.fase ?? "habilitacao", certa: !!secao };
 }
 
@@ -68,8 +90,10 @@ export function documentosExigidos(paginas: (PaginaLida & { documento: string })
   for (const p of paginas) {
     const normal = normalizar(p.texto), anterior = corridos.get(p.documento) ?? "", corrido = `${anterior} ${normal.replace(REMISSAO, (x) => "x".repeat(x.length))}`, base = anterior.length + 1;
     for (const h of HABILITACAO) for (const m of normal.matchAll(new RegExp(h.edital.source, "g"))) {
-      const l = achados.get(h.id) ?? achados.set(h.id, []).get(h.id)!, i = base + m.index;
-      const { fase, certa } = faseDe(corrido, i, i + m[0].length);
+      const i = base + m.index;
+      if (NAO_PEDE.test(corrido.slice(Math.max(0, i - 320), i)) || /^atestados? de (conformidade|vistoria|visita|execucao|recebimento)/.test(m[0])) continue;
+      const l = achados.get(h.id) ?? achados.set(h.id, []).get(h.id)!;
+      const { fase, certa } = faseDe(h.id, corrido, i, i + m[0].length);
       if (l.some((x) => x.fase === fase && x.certa >= certa && !x.menciona)) continue;
       l.push({ fase, certa, menciona: SO_MENCIONA.test(corrido.slice(Math.max(0, i - 120), i)), documento: p.documento, unidade: p.unidade, numero: p.numero, trecho: contexto(p.texto, normal, m.index, m[0].length) });
     }

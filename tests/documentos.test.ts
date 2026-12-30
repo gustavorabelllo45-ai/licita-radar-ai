@@ -100,6 +100,14 @@ describe("leitura sem IA", () => {
     expect(comparar(base("10/02/2027", "01/01"), base("10/02/2027", "09/09")).totalIncluidos).toBeLessThanOrEqual(1);
     expect(semRepetidas(base("x", "01/01"))[2]!.texto).not.toMatch(/Assinado/);
   });
+  it("na lista de contratação só entra o que se pede a quem vai assinar", () => {
+    const fases = (texto: string) => documentosExigidos([{ ...pag(texto), documento: "Edital" }]).map((x) => [x.id, x.fase]);
+    expect(fases("18.4 Quando convocada a subscrever o contrato, a adjudicatária deverá apresentar: 18.4.1 Certificado de regularidade do FGTS; 18.4.2 Certidão Negativa de Débitos Trabalhistas")).toEqual([["fgts", "contratacao"], ["cndt", "contratacao"]]);
+    expect(fases("A situação da empresa junto ao SICAF será conferida em cada fatura, com a nota fiscal. Junto com a nota fiscal, a contratada deverá encaminhar a certidão de regularidade do FGTS")).toEqual([["fgts", "pagamento"]]);
+    expect(fases("Documentos de habilitação: 28. Da documentação técnica. A licitante deverá apresentar atestados emitidos por pessoa jurídica")).toEqual([["atestado", "habilitacao"]]);
+    for (const x of ["data aposta no atestado de conformidade emitido pelo responsável pelo recebimento", "a declaração desobriga a licitante da apresentação do atestado de vistoria emitido pelo departamento",
+      "poderá solicitar documentação de pretendente subcontratado: 1.1. Certificado de regularidade fiscal junto ao FGTS"]) expect(fases(x)).toEqual([]);
+  });
   it("separa habilitação, contratação e pagamento e cita o trecho da fase certa", () => {
     const doc = [pag("5. OBRIGAÇÕES DA CONTRATADA\n5.1. Entregar ao setor responsável pela fiscalização do contrato, junto com a Nota Fiscal para fins de pagamento, os documentos: a) Certidão de Regularidade do FGTS; b) Certidão Negativa de Débitos Trabalhistas CNDT."),
       pag("9. HABILITAÇÃO\n9.1. Regularidade fiscal e trabalhista\n9.1.1. Prova de regularidade com o Fundo de Garantia do Tempo de Serviço (FGTS);\n9.2. Qualificação econômico-financeira\n9.2.1. Certidão negativa de falência expedida pelo distribuidor.", 2),

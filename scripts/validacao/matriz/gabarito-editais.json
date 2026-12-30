@@ -1,0 +1,561 @@
+{
+ "codigo": "4c2ab12",
+ "sha256": "4db0504ce59280e0d10eb2ad2d9c2f6d3d5bf451ff29c611035a3ad7e79ce079",
+ "editais": [
+  {
+   "id": "42498600000171-1-004752/2026",
+   "segmento": "SAU",
+   "objeto": "Aquisição de papel grau cirúrgico, em bobinas de diferentes dimensões, destinado à esterilização em autoclave a vapor de artigos médico-hospitalares utilizados nos ambulatórios da Policlínica Universitária Piquet Carneiro.",
+   "arquivos": [
+    "Prg 323 2026 PPC AQUIS DE PAPEL GRAU CIRURGICO EM BOBINAS.docx"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt",
+    "falencia",
+    "balanco",
+    "atestado",
+    "sanitaria"
+   ],
+   "prazos": {
+    "sessao": "0?17\\s*/\\s*0?11\\s*/\\s*2026|17 de novembro de 2026",
+    "pagamento": "30 (dias)|30 \\(trinta\\) dias",
+    "contratual": "12 (meses|\\(doze\\) meses)"
+   },
+   "pncp": {
+    "abre": "2026-11-05T09:05:00",
+    "fecha": "2026-11-17T09:59:00"
+   },
+   "sessaoData": "2026-11-17"
+  },
+  {
+   "id": "00509018000113-1-002036/2026",
+   "segmento": "LOG",
+   "objeto": "Contratação de empresa para prestação de serviço de agenciamento de transporte de carga porta a porta, em caráter contingencial, abrangendo a coleta nas cidades de Belém/PA, Ananindeua/PA e/ou Santarém/PA e a entrega nos cartórios das zonas eleitorais do Estado do Pará, a ser realizado nos meses de setembro e outubro de 2026, incluindo todos os custos diretos e indiretos necessários à execução do serviço.",
+   "arquivos": [
+    "PE-120-26.zip"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "municipal",
+    "cndt",
+    "falencia"
+   ],
+   "prazos": {
+    "sessao": "0?18\\s*/\\s*0?9\\s*/\\s*2026|18 de setembro de 2026",
+    "pagamento": "10 \\(dez\\) dias [uú]teis",
+    "contratual": "31/12/2026"
+   },
+   "pncp": {
+    "abre": "2026-09-03T08:00:00",
+    "fecha": "2026-09-18T09:00:00"
+   },
+   "sessaoData": "2026-09-18"
+  },
+  {
+   "id": "22256879000170-1-000042/2026",
+   "segmento": "TI",
+   "objeto": "Contratação de subscrições de licenciamento Microsoft 365 Business Premium, incluindo Microsoft Teams, Microsoft Teams Premium e Exchange Online Archiving for Exchange Online, na modalidade Cloud Solution Provider (CSP), com compromisso anual e pagamento anual, pelo período de 12 (doze) meses, destinadas a assegurar a continuidade dos serviços de produtividade, comunicação, colaboração e segurança da informação do Conselho Regional de Medicina do Estado de Minas Gerais – CRM-MG.",
+   "arquivos": [
+    "Edital e Anexos.pdf"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "municipal",
+    "cndt",
+    "falencia",
+    "balanco",
+    "atestado"
+   ],
+   "prazos": {
+    "sessao": "0?23\\s*/\\s*0?11\\s*/\\s*2026|23 de novembro de 2026",
+    "pagamento": "10 \\(dez\\) dias [uú]teis",
+    "contratual": "12 \\(doze\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-11-05T10:00:00",
+    "fecha": "2026-11-23T14:00:00"
+   },
+   "sessaoData": "2026-11-23"
+  },
+  {
+   "id": "27165182000107-1-000361/2026",
+   "segmento": "TI",
+   "objeto": "Aquisição de equipamentos de informática e peças de reposição para atender as necessidades das Secretarias Municipais.",
+   "arquivos": [
+    "EDITAL_055-2026_-_EQUIPAMENTOS_DE_INFORMATICA_assi"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt",
+    "falencia"
+   ],
+   "prazos": {
+    "sessao": "0?17\\s*/\\s*0?9\\s*/\\s*2026|17 de setembro de 2026",
+    "pagamento": "30 \\(trinta\\) dias",
+    "contratual": "12 \\(doze\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-09-17T07:59:00",
+    "fecha": "2026-09-17T07:59:00"
+   },
+   "sessaoData": "2026-09-17"
+  },
+  {
+   "id": "07954480000179-1-022852/2026",
+   "segmento": "LIM",
+   "objeto": "Licitação para contratação de mão de obra terceirizada para atender ao IPEM-CE, em relação a asseio e conservação, além de mão de obra administrativa.",
+   "arquivos": [
+    "ANEXO DE ITENS_PREGAO_20260002.pdf",
+    "PE20260002IPEM.pdf",
+    "RESPOSTA PEDIDO ESCLARECIMENTO.pdf",
+    "RESPOSTA PEDIDO ESCLARECIMENTO.pdf",
+    "RESPOSTA PEDIDO ESCLARECIMENTO.pdf",
+    "DESPACHO IMPUGNACAO.pdf"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt",
+    "falencia",
+    "balanco",
+    "atestado"
+   ],
+   "prazos": {
+    "sessao": "0?28\\s*/\\s*0?9\\s*/\\s*2026|28 de setembro de 2026",
+    "pagamento": "15 \\(quinze\\) dias [uú]teis",
+    "contratual": "12 \\(doze\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-09-14T08:00:00",
+    "fecha": "2026-09-28T09:00:00"
+   },
+   "sessaoData": "2026-09-28"
+  },
+  {
+   "id": "00530352000159-1-000259/2026",
+   "segmento": "LOG",
+   "objeto": "Prestação de serviços continuados na área de logística interna, com regime de dedicação exclusiva de mão de obra, disponibilização de equipamentos e fornecimento de materiais de consumo sob demanda, pelo período de 30 (trinta) meses.",
+   "arquivos": [
+    "Anexo 3 - Orcamento Estimado.zip",
+    "PE 211_26 - 533796_25 - terceirizacao de de postos de trabalho na area.pdf",
+    "Modelo da Proposta PE 211_26.docx"
+   ],
+   "habilitacao": [
+    "falencia",
+    "balanco",
+    "atestado"
+   ],
+   "indireto": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt"
+   ],
+   "prazos": {
+    "sessao": "0?8\\s*/\\s*0?10\\s*/\\s*2026|8 de outubro de 2026",
+    "pagamento": "30 \\(trinta\\) dias",
+    "contratual": "30 \\(trinta\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-09-24T08:00:00",
+    "fecha": "2026-10-08T10:00:00"
+   },
+   "sessaoData": "2026-10-08"
+  },
+  {
+   "id": "00766691000139-1-000055/2026",
+   "segmento": "SAU",
+   "objeto": "[Portal de Compras Públicas] - Registro de Preços para aquisição de medicamentos da farmácia básica e insumos hospitalares e correlatos, para atendimento das necessidades do Fundo Municipal de Saúde de Nazaré-TO",
+   "arquivos": [
+    "PE_01___FMS_-_EDITAL_MEDICAMENTO.pdf",
+    "1.1.3_-ESTUDO_TCNICO_PRELIMINAR_-_medicamentos.pdf",
+    "Ata_Final_092845_201026.zip",
+    "Ata_Parcial_092914_201026.zip"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt",
+    "falencia",
+    "balanco",
+    "atestado",
+    "conselho",
+    "sanitaria"
+   ],
+   "prazos": {
+    "sessao": "0?18\\s*/\\s*0?9\\s*/\\s*2026|18 de setembro de 2026",
+    "pagamento": "30º \\(trinta\\) dias",
+    "contratual": "12 \\(doze\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-09-08T07:59:00",
+    "fecha": "2026-09-18T07:59:00"
+   },
+   "sessaoData": "2026-09-18"
+  },
+  {
+   "id": "00509018000113-1-002234/2026",
+   "segmento": "LIM",
+   "objeto": "Contratação de empresa especializada para prestação de serviços continuados de limpeza e conservação com fornecimento de materiais de limpeza, para os Cartórios Eleitorais da Região Centro-Oeste e Sul do Estado do Espírito Santo.",
+   "arquivos": [
+    "DFD 29.pdf",
+    "ETP 29.pdf",
+    "TR 29.pdf",
+    "Pregao Eletronico 90029-2026 Limpeza  -3756-37.2026.zip"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "falencia",
+    "balanco",
+    "atestado"
+   ],
+   "prazos": {
+    "sessao": "0?23\\s*/\\s*0?12\\s*/\\s*2026|23 de dezembro de 2026",
+    "pagamento": "30 \\(trinta\\) dias",
+    "contratual": "60 \\(sessenta\\) meses|5 \\(cinco\\) anos"
+   },
+   "pncp": {
+    "abre": "2026-12-03T12:00:00",
+    "fecha": "2026-12-23T14:00:00"
+   },
+   "sessaoData": "2026-12-23"
+  },
+  {
+   "id": "10792928000100-1-000202/2026",
+   "segmento": "VIG",
+   "objeto": "Contratação de serviços contínuos de vigilância ostensiva armada patrimonial, mediante disponibilização de mão de obra especializada para atuação nas dependências do Instituto Federal de Educação, Ciência e Tecnologia do Amazonas – IFAM Campus Manaus Centro, compreendendo a disponibilização de profissionais habilitados, uniformes, equipamentos, materiais, instrumentos e demais recursos necessários à adequada execução do objeto, a serem executados com regime de dedicação exclusiva de mão de obra, nos termos da tabela abaixo, conforme condições e exigências estabelecidas neste Edital e seus anexos.",
+   "arquivos": [
+    "EDITAL158445_000004_2026_PNCP.pdf",
+    "I - Catalogo_CATSER.pdf",
+    "II - Relatorio_CBO.pdf",
+    "III - Declaracao_Inexistencia_Nepotismo_IFAM.pdf",
+    "IV - Planilha estimativa de custos_vigilancia armada - Posto diurno e noturno.xlsx",
+    "V - Nota_tecnica_12-2026_-_retificada_assinado.pdf"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "municipal",
+    "cndt",
+    "falencia",
+    "balanco",
+    "atestado"
+   ],
+   "prazos": {
+    "sessao": "0?23\\s*/\\s*0?11\\s*/\\s*2026|23 de novembro de 2026",
+    "pagamento": "dez dias [uú]teis",
+    "contratual": "24 meses"
+   },
+   "pncp": {
+    "abre": "2026-11-05T09:00:00",
+    "fecha": "2026-11-23T08:59:00"
+   },
+   "sessaoData": "2026-11-23"
+  },
+  {
+   "id": "00394460000141-1-000549/2026",
+   "segmento": "VIG",
+   "objeto": "Contratação de serviços contínuos de vigilância patrimonial orgânica, armada, diurna e noturna, com disponibilização de mão de obra em regime de dedicação exclusiva -para atendimento das unidades da SRRF09, no estado do PR, em Capanema, Cascavel, Curitiba, Londrina, Maringá, Paranaguá, Ponta Grossa, São José dos Pinhais, Santo Antônio do Sudoeste, Foz do Iguaçu, Guaíra, conforme condições, quantidades e exigências estabelecidas no Edital e seus anexos.",
+   "arquivos": [
+    "PORTARIA COPOL N 24896, DE 10 DE DEZEMBRO DE 2020.pdf",
+    "PCA 2026- UASG 170156.pdf",
+    "ENDERECOS VIGILANCIA ORGANICA.pdf",
+    "PCFP.pdf",
+    "Anexo 1 - Termo de Referencia.pdf",
+    "Edital - Anexo 2 - Minuta-de-termo-de-contrato-servico.pdf"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "municipal",
+    "cndt",
+    "falencia",
+    "balanco",
+    "atestado"
+   ],
+   "prazos": {
+    "sessao": null,
+    "pagamento": "dez dias [uú]teis",
+    "contratual": "24 \\(vinte e quatro\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-09-23T08:00:00",
+    "fecha": "2026-10-13T09:00:00"
+   },
+   "sessaoData": null
+  },
+  {
+   "id": "95440517000108-1-000283/2026",
+   "segmento": "FRO",
+   "objeto": "Registro de Preços para futuras aquisições parceladas de filtros automotivos.",
+   "arquivos": [
+    "EDITAL E ANEXOS (EDI)  (813521)",
+    "EDITAL E ANEXOS (EDI)  (813523)",
+    "ESTUDO TECNICO PRELIMINAR (813673)",
+    "ATAS (ARD) (821666)",
+    "ATAS (ARD) (821667)",
+    "ATAS (ARD) (821668)"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt"
+   ],
+   "prazos": {
+    "sessao": "0?8\\s*/\\s*0?10\\s*/\\s*2026|8 de outubro de 2026",
+    "pagamento": "15 \\(quinze\\) dias [uú]teis",
+    "contratual": "12 \\(doze\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-10-08T08:15:00",
+    "fecha": "2026-10-08T08:15:00"
+   },
+   "sessaoData": "2026-10-08"
+  },
+  {
+   "id": "44547305000193-1-000100/2026",
+   "segmento": "FRO",
+   "objeto": "Aquisição de Pneus, Câmaras e Protetores, para Frota Municipal",
+   "arquivos": [
+    "PE04826.pdf.pdf",
+    "etp.pdf.pdf",
+    "tr.pdf.pdf"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt",
+    "falencia"
+   ],
+   "prazos": {
+    "sessao": "0?21\\s*/\\s*0?9\\s*/\\s*2026|21 de setembro de 2026",
+    "pagamento": "30 \\(trinta\\) dias",
+    "contratual": "12 \\(doze\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-09-03T09:00:00",
+    "fecha": "2026-09-21T08:59:00"
+   },
+   "sessaoData": "2026-09-21"
+  },
+  {
+   "id": "17203837000130-1-000054/2026",
+   "segmento": "ENG",
+   "objeto": "Contratação de empresa especializada para prestação de serviços técnicos especializados de natureza predominantemente intelectual, compreendendo a elaboração, desenvolvimento, compatibilização e aprovação de projetos de arquitetura e engenharia para reforma, ampliação, modernização e adequação da sede do Conselho Regional de Farmácia do Estado de Minas Gerais - CRF/MG, o apoio técnico à licitação da obra e a fiscalização, supervisão e gerenciamento da execução, incluindo controle de qualidade, medições, gestão de prazos e custos, recebimento, verificação de as built e encerramento técnico do empreendimento.",
+   "arquivos": [
+    "EDITAL E ANEXOS.zip"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt",
+    "falencia",
+    "balanco",
+    "atestado",
+    "conselho"
+   ],
+   "prazos": {
+    "sessao": "0?8\\s*/\\s*0?12\\s*/\\s*2026|8 de dezembro de 2026",
+    "pagamento": "5 \\(cinco\\) dias [uú]teis",
+    "contratual": "24 \\(vinte e quatro\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-10-15T09:00:00",
+    "fecha": "2026-12-08T09:00:00"
+   },
+   "sessaoData": "2026-12-08"
+  },
+  {
+   "id": "01485531000184-1-000049/2026",
+   "segmento": "ALI",
+   "objeto": "REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA FORNECIMENTO DE REFEIÇÕES TIPO MARMITEX, SELF SERVICE E AFINS PARA ATENDER AS DEMANDAS DAS SECRETARIAS MUNICIPAIS DE OURO VERDE DE GOIÁS.",
+   "arquivos": [
+    "Edital Nº 005 -2026 -.docx",
+    "DFD",
+    "ESTUDO TECNICO PRELIMINAR",
+    "Parecer jurídico Nova Lei - Inicial - Pregão Eletrônico 005.2026 - Aquisição de marmitex"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt",
+    "falencia",
+    "balanco",
+    "atestado",
+    "sanitaria"
+   ],
+   "prazos": {
+    "sessao": "0?27\\s*/\\s*0?10\\s*/\\s*2026|27 de outubro de 2026",
+    "pagamento": "30 \\(trinta\\) dias",
+    "contratual": "12 (\\(doze\\) )?meses"
+   },
+   "pncp": {
+    "abre": "2026-10-14T08:30:00",
+    "fecha": "2026-10-27T08:30:00"
+   },
+   "sessaoData": "2026-10-27"
+  },
+  {
+   "id": "46374500000194-1-006533/2026",
+   "segmento": "ALI",
+   "objeto": "AQUISIÇÃO DE CAFÉ EM PÓ (500 g), AÇÚCAR EM SACHÊ, BISCOITO DOCE E SALGADO.",
+   "arquivos": [
+    "22. EDITAL - ASSINADO PARA PUBLICACAO.pdf",
+    "4. TERMO DE REFERENCIA - 33_2026.pdf"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "cndt",
+    "falencia"
+   ],
+   "prazos": {
+    "sessao": "0?31\\s*/\\s*0?8\\s*/\\s*2026|31 de agosto de 2026",
+    "pagamento": "30 \\(trinta\\) dias",
+    "contratual": null
+   },
+   "pncp": {
+    "abre": "2026-08-13T09:00:00",
+    "fecha": "2026-08-31T09:00:00"
+   },
+   "sessaoData": "2026-08-31"
+  },
+  {
+   "id": "91618439000138-1-000902/2026",
+   "segmento": "ENG",
+   "objeto": "SERVIÇO DE REFORMA E ADEQUAÇÃO DO PÁTIO FRONTAL DA EMEI PRIMEIROS PASSOS",
+   "arquivos": [
+    "Edital e Anexos",
+    "Anexo XI - Documento de Formalizacao de Demanda",
+    "Anexo XII - Estudo Tecnico Preliminar",
+    "Anexo XIII - Termo de Referencia",
+    "Anexo XIV - Mapa de Riscos",
+    "Anexo XV - Dotacao e Emenda"
+   ],
+   "habilitacao": [
+    "fgts",
+    "federal",
+    "estadual",
+    "municipal",
+    "cndt",
+    "falencia",
+    "atestado",
+    "conselho"
+   ],
+   "prazos": {
+    "sessao": "0?24\\s*/\\s*0?9\\s*/\\s*2026|24 de setembro de 2026",
+    "pagamento": "30 \\(trinta\\) dias",
+    "contratual": "12 \\(doze\\) meses"
+   },
+   "pncp": {
+    "abre": "2026-09-04T09:00:00",
+    "fecha": "2026-09-24T08:55:00"
+   },
+   "sessaoData": "2026-09-24"
+  }
+ ],
+ "nota": "sha256 cobre 'editais', rotulado antes de rodar o leitor. 'faseDoTrecho' e 'certidoesForaDaHabilitacao' foram conferidos depois, trecho a trecho.",
+ "faseDoTrecho": {
+  "42498600000171-1-004752/2026": {
+   "fgts": "excecao",
+   "estadual": "excecao",
+   "cndt": "excecao"
+  },
+  "07954480000179-1-022852/2026": {
+   "fgts": "pagamento",
+   "federal": "pagamento",
+   "cndt": "pagamento"
+  },
+  "00530352000159-1-000259/2026": {
+   "fgts": "pagamento",
+   "federal": "pagamento",
+   "cndt": "pagamento"
+  },
+  "00509018000113-1-002234/2026": {
+   "cndt": "sem_relacao"
+  },
+  "10792928000100-1-000202/2026": {
+   "fgts": "pagamento",
+   "federal": "pagamento",
+   "cndt": "pagamento"
+  },
+  "00394460000141-1-000549/2026": {
+   "fgts": "pagamento",
+   "federal": "pagamento",
+   "cndt": "pagamento"
+  },
+  "17203837000130-1-000054/2026": {
+   "atestado": "proposta_tecnica"
+  }
+ },
+ "certidoesForaDaHabilitacao": {
+  "42498600000171-1-004752/2026": {
+   "fase": "pagamento",
+   "pagina": 47
+  },
+  "00509018000113-1-002036/2026": {
+   "fase": "pagamento",
+   "pagina": 5
+  },
+  "22256879000170-1-000042/2026": {
+   "fase": "pagamento",
+   "pagina": 53
+  },
+  "07954480000179-1-022852/2026": {
+   "fase": "pagamento",
+   "pagina": 35
+  },
+  "00530352000159-1-000259/2026": {
+   "fase": "pagamento",
+   "pagina": 105
+  },
+  "00766691000139-1-000055/2026": {
+   "fase": "pagamento",
+   "pagina": 24
+  },
+  "00509018000113-1-002234/2026": {
+   "fase": "contratação e pagamento",
+   "pagina": 24
+  },
+  "10792928000100-1-000202/2026": {
+   "fase": "pagamento",
+   "pagina": 43
+  },
+  "00394460000141-1-000549/2026": {
+   "fase": "pagamento",
+   "pagina": 18
+  },
+  "95440517000108-1-000283/2026": {
+   "fase": "pagamento",
+   "pagina": 22
+  },
+  "46374500000194-1-006533/2026": {
+   "fase": "contratação",
+   "pagina": 16
+  }
+ }
+}

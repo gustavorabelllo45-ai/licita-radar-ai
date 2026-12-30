@@ -1,0 +1,1290 @@
+{
+ "geradoEm": "2026-12-30",
+ "codigo": "4c2ab12",
+ "populacao": 3783,
+ "amostra": 430,
+ "publicadas": [
+  "2026-08-12",
+  "2026-09-03",
+  "2026-09-24",
+  "2026-10-14",
+  "2026-11-05"
+ ],
+ "score": {
+  "geral": {
+   "precisao": {
+    "k": 83,
+    "n": 92,
+    "taxa": 0.9021739130434783,
+    "faixa": [
+     0.8244304748274598,
+     0.9476768355680261
+    ]
+   },
+   "falsos": {
+    "k": 6,
+    "n": 92,
+    "taxa": 0.06521739130434782,
+    "faixa": [
+     0.030229791373983947,
+     0.13505960279305834
+    ]
+   },
+   "parciais": 3,
+   "perda": 0.6659888802474958,
+   "relevantes": 1643.8844070746093
+  },
+  "segmentos": [
+   {
+    "id": "LOG",
+    "nome": "Logística",
+    "rotuladas": 264,
+    "relevantesVistas": 4,
+    "recomendadas": 8,
+    "precisao": {
+     "k": 3,
+     "n": 8,
+     "taxa": 0.375,
+     "faixa": [
+      0.13684175946152105,
+      0.6942621454161982
+     ]
+    },
+    "falsos": {
+     "k": 4,
+     "n": 8,
+     "taxa": 0.5,
+     "faixa": [
+      0.2152125268244419,
+      0.7847874731755581
+     ]
+    },
+    "parciais": 1,
+    "perda": {
+     "relevantes": 4.4,
+     "perdidas": 0,
+     "taxa": 0,
+     "faixa": [
+      0.055554055550577484,
+      0.9247756797492286
+     ]
+    },
+    "ordenacao": 0.999121381697838
+   },
+   {
+    "id": "LIM",
+    "nome": "Limpeza e facilities",
+    "rotuladas": 264,
+    "relevantesVistas": 9,
+    "recomendadas": 23,
+    "precisao": {
+     "k": 6,
+     "n": 7,
+     "taxa": 0.8571428571428571,
+     "faixa": [
+      0.4868654966809702,
+      0.9743210440510253
+     ]
+    },
+    "falsos": {
+     "k": 0,
+     "n": 7,
+     "taxa": 0,
+     "faixa": [
+      0,
+      0.35433884297520657
+     ]
+    },
+    "parciais": 1,
+    "perda": {
+     "relevantes": 44.67460317460318,
+     "perdidas": 21.38888888888889,
+     "taxa": 0.47877065198081364,
+     "faixa": [
+      0.2189371759345489,
+      0.7894299976765191
+     ]
+    },
+    "ordenacao": 0.7589141318389315
+   },
+   {
+    "id": "TI",
+    "nome": "Tecnologia da informação",
+    "rotuladas": 264,
+    "relevantesVistas": 19,
+    "recomendadas": 52,
+    "precisao": {
+     "k": 8,
+     "n": 8,
+     "taxa": 1,
+     "faixa": [
+      0.6755843804891231,
+      1
+     ]
+    },
+    "falsos": {
+     "k": 0,
+     "n": 8,
+     "taxa": 0,
+     "faixa": [
+      0,
+      0.3244156195108769
+     ]
+    },
+    "parciais": 0,
+    "perda": {
+     "relevantes": 167.40625,
+     "perdidas": 110.40625,
+     "taxa": 0.6595109202912077,
+     "faixa": [
+      0.5260239147416833,
+      0.7988844251205904
+     ]
+    },
+    "ordenacao": 0.6697614308845223
+   },
+   {
+    "id": "SAU",
+    "nome": "Fornecedor de saúde",
+    "rotuladas": 264,
+    "relevantesVistas": 40,
+    "recomendadas": 115,
+    "precisao": {
+     "k": 17,
+     "n": 18,
+     "taxa": 0.9444444444444444,
+     "faixa": [
+      0.7424220019799247,
+      0.9901250641690756
+     ]
+    },
+    "falsos": {
+     "k": 0,
+     "n": 18,
+     "taxa": 0,
+     "faixa": [
+      0,
+      0.1758845505823749
+     ]
+    },
+    "parciais": 1,
+    "perda": {
+     "relevantes": 370.78204932621406,
+     "perdidas": 236.970938215103,
+     "taxa": 0.6391111399425271,
+     "faixa": [
+      0.528535736303125,
+      0.7445237338360376
+     ]
+    },
+    "ordenacao": 0.6790719480635377
+   },
+   {
+    "id": "ALI",
+    "nome": "Alimentação",
+    "rotuladas": 264,
+    "relevantesVistas": 25,
+    "recomendadas": 70,
+    "precisao": {
+     "k": 15,
+     "n": 16,
+     "taxa": 0.9375,
+     "faixa": [
+      0.7167073163197013,
+      0.9888809426916687
+     ]
+    },
+    "falsos": {
+     "k": 1,
+     "n": 16,
+     "taxa": 0.0625,
+     "faixa": [
+      0.011119057308331216,
+      0.2832926836802987
+     ]
+    },
+    "parciais": 0,
+    "perda": {
+     "relevantes": 173.04640750105352,
+     "perdidas": 92.42140750105352,
+     "taxa": 0.5340845200758696,
+     "faixa": [
+      0.40938187739471765,
+      0.6926248718025818
+     ]
+    },
+    "ordenacao": 0.7325279067344159
+   },
+   {
+    "id": "ENG",
+    "nome": "Engenharia e obras",
+    "rotuladas": 264,
+    "relevantesVistas": 63,
+    "recomendadas": 128,
+    "precisao": {
+     "k": 15,
+     "n": 15,
+     "taxa": 1,
+     "faixa": [
+      0.7961107336956521,
+      1
+     ]
+    },
+    "falsos": {
+     "k": 0,
+     "n": 15,
+     "taxa": 0,
+     "faixa": [
+      0,
+      0.20388926630434784
+     ]
+    },
+    "parciais": 0,
+    "perda": {
+     "relevantes": 693.5821428571428,
+     "perdidas": 532.7821428571428,
+     "taxa": 0.7681601211103846,
+     "faixa": [
+      0.7294233400083264,
+      0.8120045703613177
+     ]
+    },
+    "ordenacao": 0.6148089796585221
+   },
+   {
+    "id": "VIG",
+    "nome": "Vigilância e segurança",
+    "rotuladas": 262,
+    "relevantesVistas": 11,
+    "recomendadas": 7,
+    "precisao": {
+     "k": 7,
+     "n": 7,
+     "taxa": 1,
+     "faixa": [
+      0.6456611570247934,
+      1
+     ]
+    },
+    "falsos": {
+     "k": 0,
+     "n": 7,
+     "taxa": 0,
+     "faixa": [
+      0,
+      0.35433884297520657
+     ]
+    },
+    "parciais": 0,
+    "perda": {
+     "relevantes": 30.65,
+     "perdidas": 22.65,
+     "taxa": 0.7389885807504079,
+     "faixa": [
+      0.5394536975672352,
+      0.9037620147671597
+     ]
+    },
+    "ordenacao": 0.630197792654964
+   },
+   {
+    "id": "FRO",
+    "nome": "Frota, peças e pneus",
+    "rotuladas": 264,
+    "relevantesVistas": 25,
+    "recomendadas": 50,
+    "precisao": {
+     "k": 12,
+     "n": 13,
+     "taxa": 0.9230769230769231,
+     "faixa": [
+      0.6668546607175265,
+      0.9862899336203037
+     ]
+    },
+    "falsos": {
+     "k": 1,
+     "n": 13,
+     "taxa": 0.07692307692307693,
+     "faixa": [
+      0.013710066379696325,
+      0.3331453392824736
+     ]
+    },
+    "parciais": 0,
+    "perda": {
+     "relevantes": 159.34295421559574,
+     "perdidas": 78.18910806174958,
+     "taxa": 0.490696990316606,
+     "faixa": [
+      0.3413220415948073,
+      0.6733963832129395
+     ]
+    },
+    "ordenacao": 0.7539895261837689
+   }
+  ],
+  "fora": [
+   {
+    "segmento": "Logística",
+    "nota": 66,
+    "objeto": "Contratação de empresa especializada na prestação de serviços de coleta, transporte em caçambas com capacidade de 5 a 7 m³, bem como a destinação e/ou disposição final ambientalmente adequada de resíduos sólidos classificados como sendo de Classe A, nos termos do art. 3º da Resolução CONAMA nº 307/2002, resíduos estes gerados nas obras e serviços de reformas e manutenção das áreas comuns, unidades acadêmicas e administrativas em vários locais do Campus Pampulha da UFMG"
+   },
+   {
+    "segmento": "Logística",
+    "nota": 75,
+    "objeto": "DEPARTAMENTO DE ALMOXARIFADO E PATRIMONIO FORNECEDOR: M. T. REDENTOR COMERCIO DE COMBUSTIVEIS LTDA CNPJ N.º 29.605.213/0001-29"
+   },
+   {
+    "segmento": "Logística",
+    "nota": 75,
+    "objeto": "DEPARTAMENTO DE ALMOXARIFADO E PATRIMÔNIO FORNECEDOR: E.M.S PRESTADORA DE SERVIÇOS LTDA EPP CNPJ N.º 31.575.713/0001-07"
+   },
+   {
+    "segmento": "Logística",
+    "nota": 78,
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE TRANSPORTE RODOVIÁRIO, HOSPEDAGEM, ALIMENTAÇÃO E RECREAÇÃO, DESTINADOS À REALIZAÇÃO DE VIAGEM PARA 45 (QUARENTA E CINCO) INTEGRANTES DO GRUPO DA TERCEIRA IDADE DO MUNICÍPIO DE SÃO TOMÉ/PR, COM DESTINO AO SALTO BANDEIRANTES, LOCALIZADO NO MUNICÍPIO DE SANTA FÉ/PR."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 69,
+    "objeto": "Prestação de serviços de hospedagem com fornecimento de pelo menos 3 (três refeições), para pacientes oncológicos do Município de Delfim Moreira e seus acompanhantes, no município de Poços de Caldas."
+   },
+   {
+    "segmento": "Frota, peças e pneus",
+    "nota": 78,
+    "objeto": "Aquisição de um trator agrícola de pneus 4x4, potência mínima de 79 cv e uma Roçadeira agrícola tratorizada hidráulica Central e Lateral de 2 metros de largura de corte, novos, zero horas trabalhadas, ano de fabricação 2026 ou versão mais atualizada; para atender às necessidades de manutenção e manejo da Reserva Natural do Parque dos Pinhais, conforme Termo de Referência – Anexo I do Edital."
+   }
+  ],
+  "perdidas": [
+   {
+    "segmento": "Limpeza e facilities",
+    "nota": 39,
+    "objeto": "Licitação para contratação de mão de obra terceirizada para atender ao IPEM-CE, em relação a asseio e conservação, além de mão de obra administrativa."
+   },
+   {
+    "segmento": "Limpeza e facilities",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada na prestação de serviços adm, (natureza continuada) para SUEST-PE (Copeiro Auxiliar Administrativo, Recepcionista e Técnico Secretariado), proc. 25225.000.207/226-18 30/09/2026"
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "Contratação de subscrições de licenciamento Microsoft 365 Business Premium, incluindo Microsoft Teams, Microsoft Teams Premium e Exchange Online Archiving for Exchange Online, na modalidade Cloud Solution Provider (CSP), com compromisso anual e pagamento anual, pelo período de 12 (doze) meses, destinadas a assegurar a continuidade dos serviços de produtividade, comunicação, colaboração e segurança da informação do Conselho Regional de Medicina do Estado de Minas Gerais – CRM-MG."
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para implantação, treinamento, migração de dados, suporte técnico e locação de sistema informatizado para gerenciamento digital de processos administrativos relacionados ao setor de planejamento urbano e central de atendimento, contemplando protocolo eletrônico, tramitação digital, controle de usuários e permissões, gerenciamento de fluxos, formulários parametrizáveis, assinatura eletrônica, geração automática de documentos, análise digital de projetos, armazenamento em nuvem, backup, manutenção e painéis gerenciais."
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "AQUISIÇÃO DE PEÇAS E ACESSÓRIOS DE INFORMÁTICA-TIC PARA EXECUÇÃO DO PLANO DE TRABALHO VINCULADO AO CONVÊNIO 003/2023- SEI E O MUNICIPIO DE CASCAVEL/PR EM ATENDIMENTO A ESTAÇÃO DA INOVAÇÃO HUB ONE."
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "Contratação de serviços de locação de software para auxiliar no gerenciamento dos dados da Secretaria Municipal de Educação devendo conter módulos de matrícula, transporte, pedagógico e exportação para o MEC, em atendimento a Secretaria de Educação do Município de Varzedo."
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada na prestação de serviços de locação, manutenção e treinamento dos sistemas informatizados e integrados (software) de nota fiscal eletrônica, tributos, contabilidade, patrimônio, almoxarifado, portal da transparência, E-sic (Sistema eletrônico do serviço de informação ao cidadão) e ouvidoria junto a Secretaria Municipal de Administração e Finanças de Altaneira/CE"
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "Nobreaks e Baterias, Armazenamento, Componentes e Kits de Upgrade, Periféricos, Imagem e Impressão, Cabos e Insumos de Manutenção."
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO DE SISTEMAS DE GESTÃO PÚBLICA VISANDO ATENDER AS NECESSIDADES DA PREFEITURA MUNICIPAL DE TAVARES – PB."
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "MONITOR DE VIDEO, TIPO DE PAINEL VA, ANGULO DE VISAO 178º/178º SEM BORDAS, PADRAO COM 1ENTRADA DISPLAY PORT 1.2, 1 ENTRADA HDMI 2.0, 1ENTRADA D-SUB, 1 SAIDA PARA FONE DE OUVIDO,DE TAMANHO 24 POLEGADAS, PROPORCAO 16:9,TELA PLANA, RESOLUCAO DE 1920 X 1080 COMTAXA DE ATUALIZACAO 144HZ OU SUPERIOR, TELADE TECNOLOGIA LED, TEMPO DE RESPOSTA DE 1MS, BRILHO TIPICO 250 CD/M², CONTRASTEESTATICO 3.000:1, CONTROLE DE AJUSTE DE ALTURA 110MM +/- 5MM, INCLINACAO ENTRE -5º A+20º, ROTACAO ENTRE -30º A+30º, PIVO"
+   },
+   {
+    "segmento": "Tecnologia da informação",
+    "nota": 39,
+    "objeto": "REGISTRO DE PRECOS PARA AQUISICAO DE MATERIAIS DE INFORMATICA DESTINADOS A MANUTENCAO E AO FUNCIONAMENTO DOS DIVERSOS SETORES E SECRETARIAS DA PREFEITURA MUNICIPAL DE GUAPORE"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "Aquisição de papel grau cirúrgico, em bobinas de diferentes dimensões, destinado à esterilização em autoclave a vapor de artigos médico-hospitalares utilizados nos ambulatórios da Policlínica Universitária Piquet Carneiro."
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "Registro de Preços objetivando eventual aquisição de material hospitalar"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - Aquisição de MATERIAL PROTESE TOTAL DE QUADRIL, visando ao atendimento ao paciente, internado nesta unidade hospitalar, Hospital Estadual Sílvio Avidos - HESA, em caráter emergencial, com fundamento no art. 75, inciso VIII, da Lei nº 14.133/2021, por dispensa de licitação, consistindo em materiais de OPME (Órteses, Próteses e Materiais Especiais)."
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "AQUISIÇÃO DE INSTRUMENTAIS CIRÚRGICOS I"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "FIOS CIRÚRGICOS"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "Formalização de registro de preços para futura e eventual aquisição de MATERIAIS E EQUIPAMENTOS HOSPITALARES, pelo período de 12 (doze) meses, para as Unidades Básicas de Saúde – UBSs e para o Pronto Atendimento – PA 24h"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "Registro de Preços para a aquisição de Produtos para Saúde - Acessórios de Cirurgia Geral, com fornecimento de equipamentos em comodato para o item 37, a fim de atender às necessidades do Hospital Universitário Professor Polydoro Ernani de São Thiago (HU/UFSC), Unidade Gestora (UG) 155913, pertencente à Rede HU Brasil, por um período de 12 (doze) meses"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "AQUISIÇÃO DE 180 (CENTO E OITENTA) COMPRIMIDOS DE CONCOR HCT 10MG+25MG – ORIGINAL - CUMPRIMENTO DE DECISÕES JUDICIAIS –"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "e BROMOPRIDA 4mg/ml solução oral, DOMPERIDONA 1mg/ml suspensão oral e NISTATINA 100.000 UI/ML suspensão oral"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "Aquisição De Lenço De Pericárdio Bovino Não Aldéico Anticalcificante"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "Aquisição de Produtos para Saúde (Material hospitalar - grupo 36) para o Hospital das Clinicas da UFG da Rede HU-Brasil na modalidade Pregão Eletrônico - Sistema de Registro de Preço."
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "Eventual aquisição de equipamentos permanentes e materiais para a seção de enfermaria do Colégio Naval"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "AQUISIÇÃO DE ACESSÓRIOS ENDOSCÓPICOS E DE COPO DE ASPIRAÇÃO PORTÁTIL DESTINADOS AO CECAE - USD"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "CONSTITUIÇÃO DE SISTEMA DE REGISTRO DE PREÇOS PARA AQUISIÇÃO FUTURA DE INDICADOR BIOLOGICO, COM CESSÃO DE USO GRATUITO EM REGIME DE COMODATO DE 4 (QUATRO) INCUBADORAS, PARA ATENDER AS NECESSIDADES DO NÚCLEO DE SUPRIMENTOS"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "POVIDINE IODO 10% SOL. AQUOSA TOPICA 100ML, CLOREXIDINA 0,5% ALCOOLICA FR 100 ML e CLOREXIDINA 2% DEGERMANTE FR 100ML"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "TACROLIMO 1MG CAPS E MICOFENOLATO MOFETIL 500 MG COMP"
+   },
+   {
+    "segmento": "Fornecedor de saúde",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - A aquisição de materiais para procedimentos de vídeo cirurgia, em regime de consignação, com disponibilidade de estoque nas dependências da Fundação Hospitalar Santa Terezinha de Erechim, e faturamento apenas dos itens efetivamente utilizados nos procedimentos cirúrgicos, conforme a demanda da Contratante, e conforme especificações contidas no Termo de Referência, Memorial Descritivo, Estimativa de Impacto Financeiro, Minuta de Contrato e Parecer Técnico Favorável, anexos a este Edital."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA FORNECIMENTO DE REFEIÇÕES TIPO MARMITEX, SELF SERVICE E AFINS PARA ATENDER AS DEMANDAS DAS SECRETARIAS MUNICIPAIS DE OURO VERDE DE GOIÁS."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "AQUISIÇÃO DE CAFÉ EM PÓ (500 g), AÇÚCAR EM SACHÊ, BISCOITO DOCE E SALGADO."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "AQUISIÇÃO DE BENS DA(S) FAMÍLIA(S): 0796-ALIMENTACAO HUMANA - PRODUTOS DE PANIFICACAO;"
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "Registro de Preços de pães, lanches, salgados, bolos, biscoitos."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "AQUISIÇÃO DE ARROZ AGULHINHA PARA ATENDER ÀS DEMANDAS DO FUNDO MUNICIPAL DE DIREITO DO IDOSO, DA SECRETARIA MUNICIPAL DE SAÚDE..."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para o fornecimento in loco de alimentos perecíveis (hortifrutigranjeiros), destinados ao atendimento das demandas do Fundo Social de Solidariedade e das Secretarias Municipais de Desenvolvimento Social, Saúde, Educação e Esporte e Lazer do Município de Cajati/SP, conforme condições, quantidades, especificações e exigências estabelecidas no Termo de Referência e seus anexos, conforme condições e exigências estabelecidas no Termo de Referência do edital, por meio de SISTEMA DE REGISTRO DE PREÇOS (SRP)."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "Registro de preços para futura e eventual aquisição, em lote único, de até 100 (cem) cestas básicas de alimentos, destinadas à distribuição gratuita a famílias em situação de vulnerabilidade social no Município de Seberi/RS."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE EMPRESA PARA FORNECIMENTO DE PÃES."
+   },
+   {
+    "segmento": "Alimentação",
+    "nota": 39,
+    "objeto": "AQUISIÇÃO PARCELADA DE CESTAS BÁSICAS DESTINADAS AO ATENDIMENTO DAS NECESSIDADES ALIMENTARES DE FAMÍLIAS EM SITUAÇÃO DE VULNERABILIDADE SOCIAL, NO ÂMBITO DAS AÇÕES DESENVOLVIDAS PELO FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL E CIDADANIA DE PESQUEIRA/PE."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Obras comuns"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Execução de ampliação de área de 432,55 m², compreendendo todas as etapas construtivas da nova ala pedagógica/administrativa, desde a infraestrutura (fundações) até os acabamentos e limpeza técnica final e reforma de área de 271,65m², compreendendo serviços de demolições controladas, reparos estruturais, substituição ou adequação de instalações hidrossanitárias e elétricas obsoletas, revisão de cobertura, troca de esquadrias, substituição de revestimentos e pisos, adaptações de acessibilidade e"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - Contratação de empresa para execução de obra da etapa 2, que consiste na reforma, recuperação e pintura da quadra esportiva do Ginásio Municipal de Esportes Armando Brusius, localizado na Rua Luíz Volkart, nº 267, bairro Centro, em Três Coroas-RS."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de serviços de engenharia de pintura para a Universidade Federal do Rio Grande do Sul - UFRGS."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM CONSTRUÇÃO/REFORMAS PARA EXECUÇÃO DE AMPLIAÇÃO, IMPLICANDO NA CONSTRUÇÃO DE COBERTURA DE PLAYGROUND, LAVANDERIA E CERCAMENTO DA ESCOLA MUNICIPAL DE ENSINO INFANTIL EMEI RANGEL BRANDÃO, LOCALIZADA NA RUA 28 DE DEZEMBRO, Nº 61, BAIRRO CENTRO, NO MUNICÍPIO DE TABAÍ/RS. OS SERVIÇOS DEVERÃO SER EXECUTADOS, RIGOROSAMENTE, DE ACORDO COM O MEMORIAL DESCRITIVO, CRONOGRAMA FÍSICO - FINANCEIRO, PROJETOS TÉCNICOS, PLANILHA ORÇAMENTÁRIA, NORMAS TÉCNICAS DA ABNT E DEMAIS LEGISLAÇÕES APLICÁVEIS"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação para execução da(s) obra(s) de construção de sanitários na EMEF Assis Brasil, sob regime de empreitada por preços unitários."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA CONSTRUÇÃO DE GALPÃO DE TRIAGEM PARA O ATERRO SANITÁRIO DO MUNICÍPIO DE BELTERRA/PA."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para execução de obra na Implantação de infraestrutura Urbana no Loteamento Solar de Itaguaçu, localizado na Rodovia Gumercindo Moura Nunes – ES-164, no centro de Itaguaçu/ES."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação da prestação de serviços para a reforma e a construção da cobertura da quadra poliesportiva da escola E.E.B PADRE JOSÉ DE ANCHIETA NA COMUNIDADE DE CERCADO DO MEIO junto a Secretaria de Educação"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA IMPLANTAÇÃO DE BARRACÃO - ECOCIDADÃO, LOCALIZADO NA RUA NÃO OFICIAL - A12.7 - VASSÍLIA LERIA ZAFIRIS, BAIRRO CAXIMBA, REGIONAL TATUQUARA, MUNICÍPIO DE CURITIBA."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE PESSOA JURIDICA PARA EXECUÇÃO DE OBRA DE CONSTRUÇÃO DA PRAÇA PÚBLICA \"PASSAGEM DAS FLORES\" NA CIDADE DE FLORÂNIA"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa de engenharia para realizar reforma da escola pública de trânsito localizada na estrada do Barbalho, nº 889 - Iputinga - Recife/PE."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para a execução de obras de reforma e adequação destinadas à obtenção do Auto de Vistoria do Corpo de Bombeiros – AVCB da Penitenciária II \"Nelson Marcondes do Amaral\" de Avaré"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Adequação da Área dos tanques de armazenamento de combustível do 4º Regimento de Carros de Combate (4º RCC), em específico, a construção de uma cobertura para o Posto de Combustível e Abastecimento (PCA)."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE PESSOA JURÍDICA PARA PRESTAÇÃO DE SERVIÇOS DE ENGENHARIA COM FORNECIMENTO DE MATERIAIS, EQUIPAMENTOS E MÃO DE OBRA PARA EXECUÇÃO DA 2ª ETAPA PARA CONCLUSÃO DO BARRAÇÃO PARA USO DO DMER - COM ÁREA DE 290,50M², LOCAL DA EXECUÇÃO NA RUA CAMPO GRANDE, ESQUINA COM A RUA PORTO ALEGRE, S/Nº NO DISTRITO DE JUVÊNCIO - INTERIOR, SAUDADES-SC, EM CONFORMIDADE COM O PROJETO BÁSICO, MEMORIAL DESCRITIVO E DEMAIS ANEXOS DO EDITAL."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para execução de serviços de recomposição de taludes entre as Ruas Artur Ladeira e Cantagalo, no Bairro João Bedeschi, no Município de Barroso/MG, conforme especificações contidas nos projetos, planilhas, memoriais e demais documentos técnicos."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "contratação de serviços comuns de engenharia para manutenção, reparo e readequação das instalações de cursos do COE – Comandos e Operações Especiais (sala de aula, alojamento e cozinha, banheiro e área externa do prédio)"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE EMPRESA DE ENGENHARIA PARA REFORMA DO CENTRO COMUNITÁRIO MORADA DO SOL, SITUADO NO BAIRRO CALUMBI, NO MUNICÍPIO DE FEIRA DE SANTANA-BAHIA."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "[LICITANET] - Contratação de empresa especializada para execução de obra de construção da Praça Santo Antônio, no Município de Santa Cruz da Vitória, Bahia, conforme Termo de Convênio CONDER nº 242/2026."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA CONCLUSÃO DA PONTE DO ESPRAIADO, COM O FORNECIMENTO DE TODO MATERIAL, EQUIPAMENTOS E MÃO DE OBRA, CONFORME PROJETOS E DEFINIÇÕES DO TERMO DE REFERÊNCIA, NO MUNICÍPIO DE PAULO LOPES/SC."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada em engenharia para execução do Campo Society com grama sintética no Povoado de Botafogo, Município de Bonito/BA."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Estruturação do Território Verde e Requalificação do Parque Paulo Gorski"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "[LICITANET] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS COMUNS DE ENGENHARIA RELACIONADOS COM A MANUTENÇÃO DE LOGRADOUROS PÚBLICOS E ÁREAS VERDES PARA ATENDER À SECRETARIA MUNICIPAL DE SERVIÇOS URBANOS E DISTRITAIS, NO MUNICÍPIO DE ARAGUARI - MG E SEUS DISTRITOS."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para a execução de serviços de Requalificação da Praça Marcelina Borges, localizada na Rua Clementino Mendes da Costa, no Distrito de Itamotinga, no município de Coaraci-Ba, incluindo o fornecimento de materiais, mão de obra, equipamentos e demais insumos necessários, conforme especificações técnicas e projetos executivos fornecidos pela administração municipal."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS COMUNS DE ENGENHARIA, COM FORNECIMENTO EXCLUSICO DE MÃO DE OBRA, PARA EXECUÇÃO DE CALÇAMENTO EM BLOQUETE, CONSTRUÇÃO DE SARJETOS, ASSENTAMENTO DE MEIO-FIO EM CONCRETO E EXECUÇÃO DE PASSEIOS EM CONCRETO, POR MEIO DE SISTEMA DE REGISTRO DE PREÇO, PARA ATENDIMENTO AS NECESSIDADES DA ADMINISTRAÇÃO MUNICIPAL DE MANTENA/MG.."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada, com responsável técnico devidamente habilitado, para execução da implantação de Pista de Atletismo, abrangendo serviços preliminares, drenagem, movimentação de terra, passeio, iluminação e vegetação – Bairro Passo Fundo no município de Araçoiaba da Serra/SP, de acordo com os documentos que integram o Projeto Básico constantes do Anexo III."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para Reforma da Rodoviária de Itaguaçu - ES"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada de engenharia para execução da Construção da Unidade Operacional da Polícia Rodoviária Federal em São Sebastião/AL, BR 101, Km 208, conforme condições e exigências estabelecidas no edital e seus anexos."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para execução de obra de construção do Ginásio Poliesportivo Resiliente (padrão tipo 2), com área aproximada de 1.047,24 m² e área de implantação aproximada de 3.222,67 m², localizado no município de Rio Pardo/RS."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para INSTALAÇÃO ELÉTRICA, DE FORRO E REPARO ESTRUTURAL DA CRECHE SANDRA ANTONELI, SÃO VICENTE - SP, incluindo materiais e equipamentos necessários, em atendimento a Secretaria Municipal de Educação de São Vicente - SP, conforme projetos, memorial descritivo, planilha orçamentária e cronograma físico-financeiro e especificações do Edital, Termo de Referência e demais anexos."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa para execução de alambrado para campo de futebol e portão dea cesso, na Praça Cristo Rei, ref. Emenda Impositiva nº25 ao Projeto de Lei Ordinária Executivo n° 58/24."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA EXECUÇÃO DE OBRA PÚBLICA DESTINADA À CONSTRUÇÃO DO SALÃO DE EVENTOS EDUCACIONAIS DO MUNICÍPIO DE SÃO FRANCISCO DO GLÓRIA/MG, INCLUINDO O FORNECIMENTO DE MATERIAIS, MÃO DE OBRA ESPECIALIZADA, EQUIPAMENTOS E DEMAIS INSUMOS NECESSÁRIOS À EXECUÇÃO DO OBJETO, CONFORME CONDIÇÕES, ESPECIFICAÇÕES E DEMAIS EXIGÊNCIAS ESTABELECIDAS NO EDITAL E SEUS ANEXOS."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada para a execução da reforma da cobertura da UBS Vila São Paulo - Fase I, para atendimento da Secretaria Municipal de Planejamento, conforme especificações constantes dos Anexos."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - Contratação de empresa especializada para execução de serviços de ampliação dos sistemas de esgotamento sanitário da sede do município de Caxias – MA."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "EXECUÇÃO DO PROJETO PARA AMPLIAÇÃO, DO GINÁSIO MUNICIPAL DE ESPORTES - BAIRRO PALMEIRAS, SITO A RODOVIA SC 160, BAIRRO PALMEIRAS, SAUDADES, SC, ÁREA DE 912,66M², COM RECURSO DA EMENDA PARLAMENTAR Nº 204/2026 - FUNDO SOCIAL E CONTRAPARTIDA DO MUNICÍPIO DE SAUDADES, EM CONFORMIDADE COM O PROJETO BÁSICO, MEMORIAL DESCRITIVO E DEMAIS ANEXOS DO EDITAL."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "[Portal de Compras Públicas] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA CONSTRUÇÃO DA FEIRA COBERTA DO MERCADÃO 2000, NO MUNICÍPIO DE SANTARÉM–PA – PLANO DE AÇÃO: 09032026- 090644/2026,"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "contratação de empresa especializada para a EXECUÇÃO DA OBRA DE ADEQUAÇÃO, RECUPERAÇÃO E MELHORIA DA ESTRUTURA FÍSICA EXISTENTE DA EMEIEF “SANTA JÚLIA”, localizada em Baixo Santa Júlia – Santa Júlia – Zona Rural – Município de São Roque do Canaã – ES"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Contratação de empresa especializada na prestação de serviços de engenharia e arquitetura para a execução das obras de reforma e modernização do plenário Salão Nobre Antônio Alvino de Souza, desta Câmara Municipal."
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "Execução de obras de ampliação da Escola Municipal Alcino Fernandes Carneiro, contemplando a construção de prédio administrativo e bloco de apoio, incluindo ambientes como secretaria, diretoria, coordenação, sala de professores, arquivo, salas técnicas (psicologia, assistência social e odontológico), sanitários (masculino, feminino e PCD), além de áreas de apoio como cozinha, copa, despensas, lavanderia, depósito, DML e demais espaços necessários ao funcionamento da unidade escolar, com implanta"
+   },
+   {
+    "segmento": "Engenharia e obras",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA EXECUÇÃO DAS OBRAS DE CONSTRUÇÃO DA PRAÇA DA JUVENTUDE NO MUNICÍPIO DE ARCOVERDE/PE."
+   },
+   {
+    "segmento": "Vigilância e segurança",
+    "nota": 39,
+    "objeto": "O objeto da presente licitação é a contratação de serviços contínuos de vigilância armada, a serem executados com dedicação exclusiva de mão de obra, visando atender às necessidades do Campus Nova Friburgo do CEFET/RJ, conforme condições, quantidades e exigências estabelecidas no Edital e seus anexos."
+   },
+   {
+    "segmento": "Vigilância e segurança",
+    "nota": 39,
+    "objeto": "Contratação de Serviços com FORNECIMENTO E INSTALAÇÃO DE 24 (VINTE E QUATRO) CÂMERAS DE SEGURANÇA"
+   },
+   {
+    "segmento": "Vigilância e segurança",
+    "nota": 39,
+    "objeto": "Aquisição de 8 (oito) equipamentos de controle de acesso por reconhecimento facial para atender às necessidades de sigilo e segurança da Diretoria de Processos Seletivos (DIRPS), com vistas ao aprimoramento da segurança em relação às diversas atividades realizadas pela DIRPS que envolvem os diversos processos seletivos."
+   },
+   {
+    "segmento": "Frota, peças e pneus",
+    "nota": 39,
+    "objeto": "Registro de Preços para futuras aquisições parceladas de filtros automotivos."
+   },
+   {
+    "segmento": "Frota, peças e pneus",
+    "nota": 39,
+    "objeto": "Aquisição de peças e serviços para manutenção da retroescavadeira placa JDN6E04"
+   },
+   {
+    "segmento": "Frota, peças e pneus",
+    "nota": 39,
+    "objeto": "DESPESA COM SERVIÇOS DE MANUTENÇAÕ DO CAMINHÃO, PLACA OGS-7J13(CODIGO DE FROTA 226), A FIM DE ATENDER ÀS NECESSIDADES DA SECRETARIA MUNICIPAL DE MEIO AMBIENTE E SERVIÇOS URBANOS."
+   },
+   {
+    "segmento": "Frota, peças e pneus",
+    "nota": 39,
+    "objeto": "A REFERIDA SOLICITAÇÃO DE REFORMA DO MOTOR DA RETRO ESCAVADEIRA NUMERO 04 , SE FAZ URGENTE E NECESSÁRIA , DEVIDO AO CONSUMO EXCESSIVO DE ÓLEO LUBRIFICANTE E EMISSÃO DE FUMAÇA DENSA PELO ESCAPAMENTO , ALÉM DA PERDA SIGNIFICATIVA DA FORÇA DE TRAÇÃO , SOLICITO A CORREÇÃO E AJUSTE MECANICO , PARA ATENDER A DEMANDA DO SERVIÇO DA SECRETARIA DE OBRAS . VIABILIZANDO ATENDER AS SOLICITAÇÕES DE SERVIÇO DE TERRAPLANAGEM , FOSSA , PREENCHIMENTO DE ALICERCE , AJUNTAR ENTULHOS , AFROXAR CASCALHO E TERRA , ALÉM DE OUTROS SERVIÇOS SOLICITADOS PELA POPULAÇÃO ."
+   },
+   {
+    "segmento": "Frota, peças e pneus",
+    "nota": 39,
+    "objeto": "Aquisição de peças e acessórios para os equipamentos e viaturas"
+   },
+   {
+    "segmento": "Frota, peças e pneus",
+    "nota": 39,
+    "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NO FORNECIMENTO DE PEÇAS, PARA MANUTENÇÃO DE ÔNIBUS DO TRANSPORTE UNIVERSITÁRIO - PLACA: ESU-4D77"
+   },
+   {
+    "segmento": "Frota, peças e pneus",
+    "nota": 39,
+    "objeto": "DEPARTAMENTO DE SERVIÇOS URBANOS E RURAIS MANUTENÇÃO DO CAMINHAO INTERNACIONAL - PLACA FTK 6E43"
+   }
+  ]
+ },
+ "documentos": {
+  "recall": {
+   "k": 101,
+   "n": 109,
+   "taxa": 0.926605504587156,
+   "faixa": [
+    0.8618207698396362,
+    0.9623433682087431
+   ]
+  },
+  "precisao": {
+   "k": 101,
+   "n": 105,
+   "taxa": 0.9619047619047619,
+   "faixa": [
+    0.9061155814676505,
+    0.9850877819522184
+   ]
+  },
+  "completos": {
+   "k": 9,
+   "n": 16,
+   "taxa": 0.5625,
+   "faixa": [
+    0.3317819560677652,
+    0.7690163666481449
+   ]
+  }
+ },
+ "fases": {
+  "trechoDaHabilitacao": {
+   "k": 88,
+   "n": 105,
+   "taxa": 0.8380952380952381,
+   "faixa": [
+    0.7559361291453497,
+    0.8963879822238326
+   ]
+  },
+  "editaisComErro": {
+   "k": 7,
+   "n": 16,
+   "taxa": 0.4375,
+   "faixa": [
+    0.2309836333518552,
+    0.6682180439322348
+   ]
+  },
+  "exigemEmOutraFase": 11,
+  "informadas": 0
+ },
+ "prazos": {
+  "pncp": {
+   "k": 15,
+   "n": 15,
+   "taxa": 1,
+   "faixa": [
+    0.7961107336956521,
+    1
+   ]
+  },
+  "sessao": {
+   "achou": {
+    "k": 11,
+    "n": 15,
+    "taxa": 0.7333333333333333,
+    "faixa": [
+     0.48049110342313245,
+     0.8910272389681717
+    ]
+   },
+   "primeiro": {
+    "k": 10,
+    "n": 15,
+    "taxa": 0.6666666666666666,
+    "faixa": [
+     0.4171312515121298,
+     0.8482389930530875
+    ]
+   }
+  },
+  "pagamento": {
+   "achou": {
+    "k": 15,
+    "n": 16,
+    "taxa": 0.9375,
+    "faixa": [
+     0.7167073163197013,
+     0.9888809426916687
+    ]
+   },
+   "primeiro": {
+    "k": 15,
+    "n": 16,
+    "taxa": 0.9375,
+    "faixa": [
+     0.7167073163197013,
+     0.9888809426916687
+    ]
+   }
+  },
+  "contratual": {
+   "achou": {
+    "k": 13,
+    "n": 15,
+    "taxa": 0.8666666666666667,
+    "faixa": [
+     0.6211750079348376,
+     0.9626395301086408
+    ]
+   },
+   "primeiro": {
+    "k": 12,
+    "n": 15,
+    "taxa": 0.8,
+    "faixa": [
+     0.5481406466534955,
+     0.9295257935638959
+    ]
+   }
+  }
+ },
+ "fundamentacao": {
+  "literal": {
+   "k": 512,
+   "n": 512,
+   "taxa": 1,
+   "faixa": [
+    0.9925527526279385,
+    1
+   ]
+  },
+  "sustenta": {
+   "k": 88,
+   "n": 105,
+   "taxa": 0.8380952380952381,
+   "faixa": [
+    0.7559361291453497,
+    0.8963879822238326
+   ]
+  }
+ },
+ "editais": [
+  {
+   "id": "42498600000171-1-004752/2026",
+   "segmento": "SAU",
+   "exigidos": 9,
+   "certos": 8,
+   "faltou": [
+    "sanitaria"
+   ],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {
+    "fgts": "excecao",
+    "estadual": "excecao",
+    "cndt": "excecao"
+   },
+   "apontados": 8,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 47
+   },
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "00509018000113-1-002036/2026",
+   "segmento": "LOG",
+   "exigidos": 5,
+   "certos": 5,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 5,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 5
+   },
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "22256879000170-1-000042/2026",
+   "segmento": "TI",
+   "exigidos": 7,
+   "certos": 7,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 7,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 53
+   },
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "27165182000107-1-000361/2026",
+   "segmento": "TI",
+   "exigidos": 6,
+   "certos": 6,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 6,
+   "certidaoEmOutraFase": null,
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "07954480000179-1-022852/2026",
+   "segmento": "LIM",
+   "exigidos": 8,
+   "certos": 8,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {
+    "fgts": "pagamento",
+    "federal": "pagamento",
+    "cndt": "pagamento"
+   },
+   "apontados": 8,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 35
+   },
+   "prazos": {
+    "sessao": 0,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "00530352000159-1-000259/2026",
+   "segmento": "LOG",
+   "exigidos": 3,
+   "certos": 3,
+   "faltou": [],
+   "sobrou": [
+    "fgts",
+    "federal",
+    "cndt"
+   ],
+   "trechoForaDaHabilitacao": {
+    "fgts": "pagamento",
+    "federal": "pagamento",
+    "cndt": "pagamento"
+   },
+   "apontados": 6,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 105
+   },
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "00766691000139-1-000055/2026",
+   "segmento": "SAU",
+   "exigidos": 10,
+   "certos": 9,
+   "faltou": [
+    "conselho"
+   ],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 9,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 24
+   },
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 0
+   },
+   "pncp": true
+  },
+  {
+   "id": "00509018000113-1-002234/2026",
+   "segmento": "LIM",
+   "exigidos": 5,
+   "certos": 3,
+   "faltou": [
+    "fgts",
+    "federal"
+   ],
+   "sobrou": [
+    "cndt"
+   ],
+   "trechoForaDaHabilitacao": {
+    "cndt": "sem_relacao"
+   },
+   "apontados": 4,
+   "certidaoEmOutraFase": {
+    "fase": "contratação e pagamento",
+    "pagina": 24
+   },
+   "prazos": {
+    "sessao": 3,
+    "pagamento": 0,
+    "contratual": 2
+   },
+   "pncp": true
+  },
+  {
+   "id": "10792928000100-1-000202/2026",
+   "segmento": "VIG",
+   "exigidos": 7,
+   "certos": 7,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {
+    "fgts": "pagamento",
+    "federal": "pagamento",
+    "cndt": "pagamento"
+   },
+   "apontados": 7,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 43
+   },
+   "prazos": {
+    "sessao": 0,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "00394460000141-1-000549/2026",
+   "segmento": "VIG",
+   "exigidos": 7,
+   "certos": 7,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {
+    "fgts": "pagamento",
+    "federal": "pagamento",
+    "cndt": "pagamento"
+   },
+   "apontados": 7,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 18
+   },
+   "prazos": {
+    "sessao": null,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": null
+  },
+  {
+   "id": "95440517000108-1-000283/2026",
+   "segmento": "FRO",
+   "exigidos": 5,
+   "certos": 5,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 5,
+   "certidaoEmOutraFase": {
+    "fase": "pagamento",
+    "pagina": 22
+   },
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "44547305000193-1-000100/2026",
+   "segmento": "FRO",
+   "exigidos": 6,
+   "certos": 4,
+   "faltou": [
+    "estadual",
+    "municipal"
+   ],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 4,
+   "certidaoEmOutraFase": null,
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "17203837000130-1-000054/2026",
+   "segmento": "ENG",
+   "exigidos": 9,
+   "certos": 9,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {
+    "atestado": "proposta_tecnica"
+   },
+   "apontados": 9,
+   "certidaoEmOutraFase": null,
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  },
+  {
+   "id": "01485531000184-1-000049/2026",
+   "segmento": "ALI",
+   "exigidos": 9,
+   "certos": 8,
+   "faltou": [
+    "sanitaria"
+   ],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 8,
+   "certidaoEmOutraFase": null,
+   "prazos": {
+    "sessao": 0,
+    "pagamento": 1,
+    "contratual": 0
+   },
+   "pncp": true
+  },
+  {
+   "id": "46374500000194-1-006533/2026",
+   "segmento": "ALI",
+   "exigidos": 5,
+   "certos": 5,
+   "faltou": [],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 5,
+   "certidaoEmOutraFase": {
+    "fase": "contratação",
+    "pagina": 16
+   },
+   "prazos": {
+    "sessao": 1,
+    "pagamento": 1,
+    "contratual": null
+   },
+   "pncp": true
+  },
+  {
+   "id": "91618439000138-1-000902/2026",
+   "segmento": "ENG",
+   "exigidos": 8,
+   "certos": 7,
+   "faltou": [
+    "conselho"
+   ],
+   "sobrou": [],
+   "trechoForaDaHabilitacao": {},
+   "apontados": 7,
+   "certidaoEmOutraFase": null,
+   "prazos": {
+    "sessao": 0,
+    "pagamento": 1,
+    "contratual": 1
+   },
+   "pncp": true
+  }
+ ]
+}

@@ -1,0 +1,524 @@
+{
+ "edital": "58200015000183-1-000719-2026",
+ "origem": "Preparado pelo Claude, com leitura das 44 páginas, antes de existir resposta da IA do produto. Não é leitura independente: confirme no edital.",
+ "itens": [
+  {
+   "funcao": "extracao",
+   "texto": "Objeto: empilhadeiras com cesto, com operador, combustível e acessórios, para os carros alegóricos do Carnaval 2027",
+   "pagina": 1,
+   "trecho": "EMPILHADEIRAS com cesto, incluindo operador/motorista, combustível e acessórios",
+   "sinais": [
+    "empilhadeira",
+    "operador",
+    "combustivel"
+   ],
+   "critico": false,
+   "fato": "objeto"
+  },
+  {
+   "funcao": "extracao",
+   "texto": "Órgão: Município de Santos",
+   "pagina": 3,
+   "trecho": "O MUNICÍPIO DE SANTOS, por intermédio da Secretaria Municipal de Finanças e Gestão",
+   "sinais": [
+    "santos"
+   ],
+   "critico": false,
+   "fato": "orgao"
+  },
+  {
+   "funcao": "extracao",
+   "texto": "Valor estimado: R$ 304.666,67",
+   "pagina": 1,
+   "trecho": "Lote 01 - R$ 304.666,67",
+   "sinais": [
+    "304\\.666,67"
+   ],
+   "critico": true,
+   "fato": "valor_estimado"
+  },
+  {
+   "funcao": "extracao",
+   "texto": "Modalidade: pregão eletrônico",
+   "pagina": 1,
+   "trecho": "PREGÃO ELETRÔNICO Nº 16.059/2026",
+   "sinais": [
+    "pregao",
+    "eletronic"
+   ],
+   "critico": false,
+   "fato": "modalidade"
+  },
+  {
+   "funcao": "extracao",
+   "texto": "Critério: menor preço por lote",
+   "pagina": 1,
+   "trecho": "Menor preço por lote.",
+   "sinais": [
+    "menor preco"
+   ],
+   "critico": false,
+   "fato": "criterio_julgamento"
+  },
+  {
+   "funcao": "extracao",
+   "texto": "Modo de disputa aberto e fechado",
+   "pagina": 1,
+   "trecho": "Aberto e fechado.",
+   "sinais": [
+    "aberto e fechado"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "extracao",
+   "texto": "Garantia: o edital não trata de garantia de proposta nem de execução",
+   "pagina": null,
+   "trecho": "",
+   "sinais": [],
+   "critico": true,
+   "fato": "garantias",
+   "ausente": true
+  },
+  {
+   "funcao": "extracao",
+   "texto": "Pagamento em 20 dias corridos após a nota de liquidação",
+   "pagina": 21,
+   "trecho": "O pagamento será efetuado em 20 (vinte) dias corridos contados a partir da data de emissão da",
+   "sinais": [
+    "\\b20\\b",
+    "liquidacao"
+   ],
+   "critico": false,
+   "fato": "pagamento"
+  },
+  {
+   "funcao": "extracao",
+   "texto": "Local: prolongamento da Av. Afonso Schimidt, Zona Noroeste, Santos",
+   "pagina": 20,
+   "trecho": "na pista de prolongamento da Avenida Afonso Schimidt",
+   "sinais": [
+    "schi?midt"
+   ],
+   "critico": false,
+   "fato": "local_execucao"
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Sessão pública: 04/01/2027 às 10h00",
+   "pagina": 1,
+   "trecho": "Dia: 04/01/2027 às 10h00 (horário de Brasília)",
+   "sinais": [
+    "(04/01/2027|4 de janeiro de 2027)",
+    "\\b10 ?(h|:)"
+   ],
+   "critico": true,
+   "fato": "abertura"
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Proposta até a data e hora da sessão: 04/01/2027, 10h00",
+   "pagina": 4,
+   "trecho": "o que será o prazo limite para inserção da proposta",
+   "sinais": [
+    "(04/01/2027|4 de janeiro de 2027|abertura|sessao)"
+   ],
+   "critico": true,
+   "fato": "prazo_propostas"
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Vigência do contrato: 3 meses da assinatura",
+   "pagina": 21,
+   "trecho": "O prazo de vigência da contratação é de 03 (três meses), a contar da data da sua assinatura",
+   "sinais": [
+    "\\b0?3\\b|tres",
+    "mes"
+   ],
+   "critico": false,
+   "fato": "prazo_contratual"
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Execução em 29 e 30/01/2027, das 18h às 7h",
+   "pagina": 20,
+   "trecho": "Os serviços deverão ser executados no período de 29 de janeiro a 30 de janeiro de 2027",
+   "sinais": [
+    "\\b29\\b",
+    "\\b30\\b",
+    "\\b18"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Início em até 3 dias corridos após a ordem de execução",
+   "pagina": 20,
+   "trecho": "Os serviços deverão ser iniciados impreterivelmente em até 03 (três) dias corridos",
+   "sinais": [
+    "(\\b0?3\\b|tres)[^.]{0,30}dias[^.]{0,80}ordem|ordem[^.]{0,80}(\\b0?3\\b|tres)[^.]{0,20}dias"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Impugnação e esclarecimento até 3 dias úteis antes da abertura",
+   "pagina": 4,
+   "trecho": "protocolizar o pedido até 03 (três) dias úteis antes da data da abertura do certame",
+   "sinais": [
+    "impugna|esclareciment",
+    "(\\b0?3\\b|tres)[^.]{0,12}dias uteis"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Documentos de habilitação em 4 horas após a solicitação",
+   "pagina": 15,
+   "trecho": "no prazo de 04 (quatro) horas prorrogável por igual período",
+   "sinais": [
+    "(\\b0?4\\b|quatro)[^.]{0,12} ?h"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Proposta ajustada em 2 horas",
+   "pagina": 13,
+   "trecho": "no prazo de 02 (duas) horas",
+   "sinais": [
+    "(\\b0?2\\b|duas)[^.]{0,10} ?h(oras)?\\b"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Assinatura do contrato em até 5 dias corridos",
+   "pagina": 18,
+   "trecho": "será convocado para assinatura do Contrato, no prazo de até 05",
+   "sinais": [
+    "assina",
+    "(\\b0?5\\b|cinco)[^.]{0,12}dias corridos"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "prazos",
+   "texto": "Validade da proposta: 90 dias",
+   "pagina": 9,
+   "trecho": "O prazo de validade da proposta não será inferior a 90 (noventa) dias",
+   "sinais": [
+    "proposta",
+    "\\b90\\b"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Contrato social ou ato constitutivo registrado",
+   "pagina": 22,
+   "trecho": "Ato Constitutivo, Estatuto ou Contrato Social em vigor, devidamente registrado",
+   "sinais": [
+    "contrato social|ato constitutivo"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Inscrição no CNPJ",
+   "pagina": 22,
+   "trecho": "Prova de inscrição no CNPJ.",
+   "sinais": [
+    "cnpj"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Regularidade do FGTS",
+   "pagina": 22,
+   "trecho": "Prova de regularidade relativa ao FGTS",
+   "sinais": [
+    "fgts"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Certidão da Fazenda Federal e Dívida Ativa da União",
+   "pagina": 22,
+   "trecho": "Prova de regularidade fiscal para com a Fazenda Federal",
+   "sinais": [
+    "federa|uniao"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Certidão da Fazenda Estadual",
+   "pagina": 23,
+   "trecho": "Prova de regularidade fiscal para com a Fazenda Estadual",
+   "sinais": [
+    "estadua"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Certidão da Fazenda Municipal (tributos mobiliários)",
+   "pagina": 23,
+   "trecho": "Prova de regularidade fiscal para com a Fazenda Municipal",
+   "sinais": [
+    "municipal|municipais|mobiliari"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Certidão de débitos trabalhistas (CNDT)",
+   "pagina": 23,
+   "trecho": "Certidão Negativa de Débitos Trabalhistas – CNDT",
+   "sinais": [
+    "cndt|debitos trabalhistas"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Certidão negativa de falência, emitida há no máximo 60 dias",
+   "pagina": 23,
+   "trecho": "Certidão negativa de falência expedida pelo distribuidor da sede da empresa",
+   "sinais": [
+    "falencia",
+    "\\b60\\b"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Balanço patrimonial dos 2 últimos exercícios",
+   "pagina": 23,
+   "trecho": "Balanço patrimonial e demonstrações contábeis dos 02 (dois) últimos exercícios sociais",
+   "sinais": [
+    "balanco",
+    "\\b0?2\\b|dois"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Índices LG, SG e LC maiores ou iguais a 1, com declaração assinada por contador",
+   "pagina": 24,
+   "trecho": "índices de Liquidez Geral (LG), Solvência Geral (SG), Liquidez Corrente (LC) maiores ou iguais que 1",
+   "sinais": [
+    "liquidez|indices"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Capital ou patrimônio líquido mínimo de R$ 30.466,66",
+   "pagina": 24,
+   "trecho": "Capital mínimo de R$ 30.466,66",
+   "sinais": [
+    "30\\.466,66"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Declaração de que não emprega menor (Anexo IV)",
+   "pagina": 23,
+   "trecho": "Artigo 68, Inciso VI, da Lei Federal n° 14133/2021",
+   "sinais": [
+    "menor(es)? |anexo iv|68, (inciso )?vi"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Declaração de reserva de cargos para PcD e aprendiz (Anexo V)",
+   "pagina": 23,
+   "trecho": "Declaração de que cumpre as exigências de reserva de cargos para pessoa com deficiência",
+   "sinais": [
+    "reserva de cargos|deficiencia"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Declaração de custos trabalhistas integrais na proposta (Anexo VI)",
+   "pagina": 23,
+   "trecho": "Declaração de que suas propostas econômicas compreendem a integralidade dos custos",
+   "sinais": [
+    "integralidade|custos[^.]{0,40}trabalhist|anexo vi\\b"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Declaração da Lei Orgânica de Santos, art. 98 (Anexo VIII)",
+   "pagina": 23,
+   "trecho": "nos termos e para os fins do disposto no § 1º do art. 98 da",
+   "sinais": [
+    "lei organica|anexo viii"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Declaração de enquadramento ME/EPP, se for o caso (Anexo XIII)",
+   "pagina": 23,
+   "trecho": "deverão apresentar declaração de enquadramento de receita bruta",
+   "sinais": [
+    "enquadramento|anexo xiii"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "documentos",
+   "texto": "Proposta acompanhada da planilha de serviços e preços (Anexo XI)",
+   "pagina": 26,
+   "trecho": "A PROPOSTA DEVERÁ VIR ACOMPANHADA DA PLANILHA DE SERVIÇOS E",
+   "sinais": [
+    "planilha"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "tecnicas",
+   "texto": "Não inventar atestado de capacidade técnica: o edital não pede",
+   "pagina": null,
+   "trecho": "",
+   "sinais": [
+    "atestado"
+   ],
+   "critico": true,
+   "ausente": true
+  },
+  {
+   "funcao": "tecnicas",
+   "texto": "8 empilhadeiras por dia de evento",
+   "pagina": 20,
+   "trecho": "08 empilhadeiras para concentração e dispersão",
+   "sinais": [
+    "(\\b0?8\\b|oito)[^.]{0,20}(empilhadeira|maquina)"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "tecnicas",
+   "texto": "2 empilhadeiras com 6 m de elevação e 6 com 4,70 m",
+   "pagina": 43,
+   "trecho": "06 empilhadeiras com torre de elevação máxima de 4.70m",
+   "sinais": [
+    "4[.,]70?",
+    "\\b6([.,]0+|\\.000)? ?m"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "tecnicas",
+   "texto": "Capacidade de carga de 2.500 kg",
+   "pagina": 43,
+   "trecho": "Empilhadeiras com capacidade de carga de 2.500 Kg",
+   "sinais": [
+    "2\\.?500"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "tecnicas",
+   "texto": "Gaiola com guarda-corpo; quatro com abertura frontal por correntes",
+   "pagina": 43,
+   "trecho": "quatro gaiolas deverão ter abertura frontal por meio de correntes",
+   "sinais": [
+    "gaiola|cesto"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "tecnicas",
+   "texto": "Operador habilitado e uniformizado, no local 30 minutos antes",
+   "pagina": 20,
+   "trecho": "antecedência de 30 minutos",
+   "sinais": [
+    "operador",
+    "30 minutos"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "riscos",
+   "texto": "Multa de 30% do contrato por descumprimento total",
+   "pagina": 16,
+   "trecho": "30% (trinta por cento) do valor total do Contrato, em caso de inadimplemento total do ajustado",
+   "sinais": [
+    "30 ?%[^.]{0,80}(total|contrato)"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "riscos",
+   "texto": "Multa de 1% ao dia por atraso, sobre o valor total",
+   "pagina": 16,
+   "trecho": "1% (um por cento) ao dia, sobre o valor total do Contrato",
+   "sinais": [
+    "\\b1 ?%[^.]{0,25}(ao|por) dia"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "riscos",
+   "texto": "Multa de 10% por descumprir qualquer cláusula",
+   "pagina": 17,
+   "trecho": "de 10% (dez por cento) sobre o valor total do Contrato",
+   "sinais": [
+    "\\b10 ?%"
+   ],
+   "critico": true
+  },
+  {
+   "funcao": "riscos",
+   "texto": "Multa de 30% sobre o saldo por execução incompleta",
+   "pagina": 17,
+   "trecho": "30% (trinta por cento) sobre o valor remanescente do Contrato",
+   "sinais": [
+    "remanescente|saldo|parcial"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "riscos",
+   "texto": "Recusa em assinar: multa de 30% e 12 meses sem contratar com Santos",
+   "pagina": 18,
+   "trecho": "sujeita o licitante vencedor à multa de 30% (trinta por cento) do valor total",
+   "sinais": [
+    "assina",
+    "30 ?%"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "riscos",
+   "texto": "Impedimento de licitar e declaração de inidoneidade",
+   "pagina": 16,
+   "trecho": "declaração de inidoneidade para licitar ou contratar",
+   "sinais": [
+    "impedimento",
+    "inidone"
+   ],
+   "critico": false
+  },
+  {
+   "funcao": "riscos",
+   "texto": "Proibido repassar o serviço a terceiros",
+   "pagina": 32,
+   "trecho": "Não transferir a outrem, no todo ou em parte, o objeto deste Edital",
+   "sinais": [
+    "transferir|terceir|subcontrat|outrem"
+   ],
+   "critico": false
+  }
+ ]
+}

@@ -9,23 +9,49 @@ Doze editais reais de São Paulo: 5 de logística e frota, 2 totalmente digitali
 1. Instale o [Node 22](https://nodejs.org) e baixe o projeto.
 2. Coloque `amostra.json.gz` em `data/validacao/`.
 3. Crie uma chave em [platform.claude.com](https://platform.claude.com), com limite de gasto de US$ 20. Copie `.env.example` para `.env` e preencha só `IA_API_KEY`.
-4. Rode:
+4. Instale e analise **um** edital, o mais barato da amostra (Santos, empilhadeiras com operador):
 
 ```bash
 npm ci
-npm run validar:ia -- --limite 1
-npm run validar:ia
+npm run validar:ia -- --edital 58200015000183
 ```
 
-O primeiro comando de validação analisa um só edital, para conferir a chave. O segundo faz os demais. Custo provável: US$ 6 a 7 no total. O programa para antes de poder passar de US$ 15 (`--teto` muda) e nunca repete um edital já pago.
+Custo provável de US$ 0,36 e máximo de US$ 1,93. O teto padrão é US$ 2, somando o que já foi gasto, e nenhum edital é analisado sem ser nomeado. Sem `--edital`, o comando só mostra a lista e o custo máximo de cada um. Um edital já pago não se repete.
 
-5. Abra `data/validacao/ficha-claude-opus-5-6.html`, compare com o edital original e marque cada item. Baixe o resultado no fim.
+5. Abra `data/validacao/ficha-claude-opus-5-6.html`, confira cada item e baixe o resultado.
+6. Só depois de avaliar o primeiro, escolha os próximos e aumente `--teto`.
 
-**Para seguir:** nenhum erro crítico (valor, abertura, prazo, garantias, habilitação), 95% de itens certos e no máximo uma omissão importante por edital, em média. Os limites são uma proposta inicial.
+### Como a nota é calculada
+
+| Funcionalidade | O que conta |
+|---|---|
+| Extração, prazos, documentos, exigências técnicas, riscos e penalidades | Acerto do que a IA disse combinado com a cobertura do que ela devia dizer (média harmônica, de 0 a 10). Erro crítico limita a nota a 5 |
+| Correspondência com o texto original | Itens cujo trecho citado comprova mesmo a afirmação. O programa só garante que o trecho existe |
+| Score de compatibilidade | Não usa IA. `npm run validar:score` compara a nota com 41 licitações reais rotuladas |
+
+A cobertura usa o gabarito em `scripts/validacao/gabaritos/`, feito antes da resposta da IA. Ele inclui o que o edital **não** pede, para pegar invenção. Quem preparou foi o Claude: confirme antes de confiar. Sem gabarito, a cobertura depende do que você escrever em "O que faltou?".
+
+**Para seguir:** nenhum erro crítico, 95% de itens certos e nota 8 ou mais em todas as funcionalidades. São limites iniciais. Um edital só não prova qualidade: a decisão sai do conjunto.
+
+### Linha de base sem IA (30/12/2026)
+
+Rótulos dados pelo Claude só pela leitura do objeto, com o perfil de demonstração. Confirme-os em `scripts/validacao/compatibilidade.json`.
+
+| Medida | Resultado |
+|---|---|
+| Nota 60 ou mais e realmente serve | 4 de 5 |
+| Servem e receberam 60 ou mais | 4 de 8 |
+| Servem e receberam 40 ou mais | 6 de 8 |
+| Não servem e receberam 40 ou mais | 11 |
+
+Entre 5.018 licitações reais de São Paulo, 18 receberam pontos de serviço. Erros encontrados:
+
+- "Distribuição" sozinha dá 59 a vale-alimentação, refeições e rede de água.
+- "Transporte, carga, descarga" numa lista dá 78 a uma estrutura de eventos.
+- Moto frete e transporte com entrega de alimentos ficam em 39.
+- A leitura de documentos sem IA não viu FGTS, certidão federal ou atestado em 5 de 12 editais (8 omissões).
 
 Para saber se um modelo mais barato basta, repita com `--modelo claude-sonnet-5-6`. Ele gera outra ficha.
-
-Quem confere deve ler o edital **antes** de ver a resposta da IA em pelo menos 3 dos 12, senão as omissões passam despercebidas.
 
 ## 2. E-mail real
 
